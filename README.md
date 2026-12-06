@@ -2,33 +2,22 @@
 
 Thông tin nộp bài theo yêu cầu giảng viên
 
-Tên học phần: HTTM (cuối kỳ)
+Tên học phần: Các hệ thống thông minh
 
-Lớp học phần: nhóm điền mã lớp HP
+Lớp học phần: 22Nh15
 
 Tên đề tài (bài báo): Training Large Language Models to Reason in a Continuous Latent Space (Hao et al., arXiv:2412.06769v3). Nhóm tái lập CoT so với Coconut trên ProsQA.
 
 Danh sách thành viên nhóm (kèm GitHub ID để monitor contribution)
-
 Đào Hữu Quý: daoquy123 (https://github.com/daoquy123)
 
-Thành viên 2: họ tên, github-id
-
-Thành viên 3: họ tên, github-id
-
-Thành viên 4: họ tên, github-id
-
-Nhóm điền đủ lớp HP và họ tên kèm GitHub ID mọi thành viên trước khi mời giảng viên ninhkhanhduy@gmail.com trong cửa sổ 07:00 đến 17:00 ngày 13/12/2026.
-
-Upstream: https://github.com/facebookresearch/coconut tại commit 27273cb8cca4bb763c041a63b036d0c3b7cbbb48
-
-Thiết bị chạy chính: NVIDIA GeForce RTX 4070 Ti SUPER 16 GB, Windows, PyTorch 2.6+cu124
+Nguyễn Hồng Nhung: shun2195, (https://github.com/shun2195)
 
 Repo nhóm: https://github.com/daoquy123/Coconut
 
 ## Phạm vi
 
-Thí nghiệm gồm hai nhánh CoT và Coconut, dataset ProsQA, backbone GPT-2. Demo giữa kỳ dùng Qwen qua Ollama chỉ để giới thiệu quá trình chọn đề tài, không phải thí nghiệm cuối kỳ.
+Thí nghiệm gồm hai nhánh CoT và Coconut, dataset ProsQA, backbone GPT-2
 
 ## Cài môi trường
 
@@ -72,6 +61,15 @@ Bốn nhóm ghép theo ID: cả hai đúng 257, chỉ CoT đúng 90, chỉ Cocon
 Bằng chứng gom sẵn trong report_evidence.md và report_package_budget_3k.zip (không chứa checkpoint).
 
 Demo: test-478 chỉ Coconut đúng, test-303 chỉ CoT đúng. Đề và output đầy đủ trong report_evidence.md.
+
+Website demo kết quả (tĩnh, không cần GPU):
+
+```powershell
+cd demo_site
+python -m http.server 8765
+```
+
+Mở http://localhost:8765 để xem thanh so sánh accuracy, bốn nhóm, và so đáp án thật từng câu (test-478, test-303, thêm mẫu mỗi nhóm).
 
 ```powershell
 python scripts/demo.py --id test-478 --cot results/predictions_cot.jsonl --coconut results/predictions_coconut.jsonl --replay-only

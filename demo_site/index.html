@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo CoT vs Coconut · ProsQA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="brand">HTTM · CoT vs Coconut · ProsQA</p>
+    <h1>Coconut đúng hơn CoT <em>+20 câu</em> trên cùng 500 mẫu test</h1>
+    <p class="lede">
+      Cùng GPT-2, cùng 3000 mẫu train, cùng 16 epoch. Coconut suy luận bằng latent thought thay vì viết từng bước chữ như CoT.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#explorer">Xem câu demo</a>
+      <a class="btn ghost" href="#scores">Xem số liệu</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="scores" class="section">
+      <h2>Độ chính xác trên test</h2>
+      <p class="section-note">Nguồn results/summary.csv và results/contingency_four_groups.json</p>
+
+      <div class="score-stage" id="score-stage">
+        <div class="score-row">
+          <div class="score-label">
+            <span class="method cot">CoT</span>
+            <span class="score-num" id="cot-acc">—</span>
+          </div>
+          <div class="bar-track"><div class="bar fill-cot" id="bar-cot"></div></div>
+          <span class="score-frac" id="cot-frac">—</span>
+        </div>
+        <div class="score-row">
+          <div class="score-label">
+            <span class="method coconut">Coconut</span>
+            <span class="score-num" id="coconut-acc">—</span>
+          </div>
+          <div class="bar-track"><div class="bar fill-coconut" id="bar-coconut"></div></div>
+          <span class="score-frac" id="coconut-frac">—</span>
+        </div>
+      </div>
+
+      <p class="delta" id="delta-line"></p>
+    </section>
+
+    <section id="groups" class="section">
+      <h2>Bốn nhóm khi ghép từng câu theo ID</h2>
+      <p class="section-note">McNemar exact two-sided ghi dưới đây. Nguồn results/contingency_four_groups.json</p>
+      <div class="group-grid" id="group-grid"></div>
+      <p class="mcnemar" id="mcnemar-line"></p>
+    </section>
+
+    <section id="explorer" class="section">
+      <h2>So đáp án thật trên từng câu</h2>
+      <p class="section-note">Chọn nhóm rồi chọn ID. Đề và output lấy từ predictions đã chạy, không sinh lại trên trình duyệt.</p>
+
+      <div class="filters" id="filters" role="tablist" aria-label="Lọc theo nhóm"></div>
+      <div class="id-list" id="id-list"></div>
+
+      <article class="sample" id="sample-panel" hidden>
+        <header class="sample-head">
+          <h3 id="sample-id"></h3>
+          <p class="sample-verdict" id="sample-verdict"></p>
+        </header>
+        <div class="sample-block">
+          <h4>Đề</h4>
+          <pre id="sample-question"></pre>
+        </div>
+        <div class="sample-block gold">
+          <h4>Đáp án chuẩn</h4>
+          <p id="sample-gold"></p>
+        </div>
+        <div class="compare">
+          <div class="col cot-col">
+            <h4>CoT</h4>
+            <p class="pred" id="sample-cot-pred"></p>
+            <details>
+              <summary>Output thô</summary>
+              <pre id="sample-cot-raw"></pre>
+            </details>
+          </div>
+          <div class="col coconut-col">
+            <h4>Coconut</h4>
+            <p class="pred" id="sample-coconut-pred"></p>
+            <details>
+              <summary>Output thô (có latent)</summary>
+              <pre id="sample-coconut-raw"></pre>
+            </details>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="setup" class="section setup">
+      <h2>Thiết lập lần chạy</h2>
+      <ul id="setup-list"></ul>
+      <p class="section-note">
+        Checkpoint không chạy trên web này. Mở lại demo CLI:
+        <code>python scripts/demo.py --id test-478 --cot results/predictions_cot.jsonl --coconut results/predictions_coconut.jsonl --replay-only</code>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Repo <a id="repo-link" href="https://github.com/daoquy123/Coconut">daoquy123/Coconut</a> · Bài gốc Hao et al. arXiv:2412.06769v3</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

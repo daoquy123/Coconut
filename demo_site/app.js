@@ -1,0 +1,173 @@
+(() => {
+  const data = window.DEMO_DATA;
+  if (!data) {
+    document.body.insertAdjacentHTML(
+      "afterbegin",
+      "<p style='padding:2rem;font-family:sans-serif'>Thiếu data.js. Mở lại từ thư mục demo_site.</p>"
+    );
+    return;
+  }
+
+  const t = data.table;
+  const testN = data.meta.test_n || 500;
+  const cotAcc = (t.cot_correct_total / testN) * 100;
+  const coconutAcc = (t.coconut_correct_total / testN) * 100;
+
+  const pct = (x) =>
+    x.toLocaleString("vi-VN", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + "%";
+
+  document.getElementById("cot-acc").textContent = pct(cotAcc);
+  document.getElementById("coconut-acc").textContent = pct(coconutAcc);
+  document.getElementById("cot-frac").textContent =
+    `${t.cot_correct_total} / ${testN}`;
+  document.getElementById("coconut-frac").textContent =
+    `${t.coconut_correct_total} / ${testN}`;
+
+  requestAnimationFrame(() => {
+    document.getElementById("bar-cot").style.width = `${cotAcc}%`;
+    document.getElementById("bar-coconut").style.width = `${coconutAcc}%`;
+  });
+
+  document.getElementById("delta-line").textContent =
+    `Coconut hơn CoT ${t.only_coconut_minus_only_cot} câu đúng (+${(coconutAcc - cotAcc).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} điểm phần trăm) trên cùng tập test.`;
+
+  const groups = [
+    { key: "both_correct", label: "Cả hai đúng", n: t.both_correct },
+    { key: "only_cot", label: "Chỉ CoT đúng", n: t.only_cot_correct },
+    { key: "only_coconut", label: "Chỉ Coconut đúng", n: t.only_coconut_correct },
+    { key: "both_wrong", label: "Cả hai sai", n: t.both_wrong },
+  ];
+
+  const grid = document.getElementById("group-grid");
+  grid.innerHTML = groups
+    .map(
+      (g, i) => `
+      <div class="group-cell ${g.key}" style="animation-delay:${0.08 + i * 0.06}s">
+        <p class="label">${g.label}</p>
+        <p class="n">${g.n}</p>
+        <p class="label">${((g.n / t.total) * 100).toLocaleString("vi-VN", { maximumFractionDigits: 1 })}% test</p>
+      </div>`
+    )
+    .join("");
+
+  document.getElementById("mcnemar-line").textContent =
+    `McNemar exact two-sided: p = ${t.mcnemar_exact_two_sided_p.toFixed(3)} (discordant n = ${t.mcnemar_discordant_n}). Chênh lệch có hướng thuận Coconut nhưng chưa đạt ngưỡng 0,05 trên 500 câu.`;
+
+  const setup = document.getElementById("setup-list");
+  const m = data.meta;
+  const hours = Math.floor(m.total_seconds / 3600);
+  const mins = Math.floor((m.total_seconds % 3600) / 60);
+  const secs = m.total_seconds % 60;
+  setup.innerHTML = [
+    `Bài báo: ${m.paper}`,
+    `Backbone: ${m.backbone}`,
+    `Train / val / test: ${m.train_n} / ${m.val_n} / ${m.test_n}, seed ${m.seed}`,
+    `Epoch mỗi nhánh: ${m.epochs}`,
+    `Thiết bị: ${m.device}`,
+    `Tổng thời gian: ${m.total_seconds} giây = ${hours} giờ ${mins} phút ${secs} giây`,
+  ]
+    .map((x) => `<li>${x}</li>`)
+    .join("");
+
+  document.getElementById("repo-link").href = m.repo;
+
+  const filterLabels = {
+    only_coconut: "Chỉ Coconut đúng",
+    only_cot: "Chỉ CoT đúng",
+    both_correct: "Cả hai đúng",
+    both_wrong: "Cả hai sai",
+  };
+
+  const filterOrder = ["only_coconut", "only_cot", "both_correct", "both_wrong"];
+  const filtersEl = document.getElementById("filters");
+  const idList = document.getElementById("id-list");
+  const panel = document.getElementById("sample-panel");
+
+  let activeGroup = "only_coconut";
+  let activeId = null;
+
+  function renderFilters() {
+    filtersEl.innerHTML = filterOrder
+      .map(
+        (key) => `
+      <button type="button" class="filter-btn" role="tab" data-group="${key}"
+        aria-selected="${key === activeGroup}">${filterLabels[key]}</button>`
+      )
+      .join("");
+  }
+
+  function renderIds() {
+    const samples = data.samples[activeGroup] || [];
+    if (!samples.length) {
+      idList.innerHTML = "<p class='section-note'>Không có mẫu trong nhóm này.</p>";
+      panel.hidden = true;
+      return;
+    }
+    if (!samples.some((s) => s.id === activeId)) {
+      activeId = samples[0].id;
+    }
+    idList.innerHTML = samples
+      .map(
+        (s) => `
+      <button type="button" class="id-btn" data-id="${s.id}"
+        aria-current="${s.id === activeId}">${s.id}</button>`
+      )
+      .join("");
+    showSample(samples.find((s) => s.id === activeId));
+  }
+
+  function mark(ok) {
+    return ok ? "ok" : "bad";
+  }
+
+  function showSample(s) {
+    if (!s) {
+      panel.hidden = true;
+      return;
+    }
+    panel.hidden = false;
+    document.getElementById("sample-id").textContent = s.id;
+    const verdict =
+      s.cot_correct && s.coconut_correct
+        ? "Cả hai đúng"
+        : s.cot_correct && !s.coconut_correct
+          ? "Chỉ CoT đúng"
+          : !s.cot_correct && s.coconut_correct
+            ? "Chỉ Coconut đúng"
+            : "Cả hai sai";
+    document.getElementById("sample-verdict").textContent = verdict;
+    document.getElementById("sample-question").textContent = s.question;
+    document.getElementById("sample-gold").textContent = s.gold;
+
+    const cotPred = document.getElementById("sample-cot-pred");
+    cotPred.textContent = s.cot_pred + (s.cot_correct ? " (đúng)" : " (sai)");
+    cotPred.className = "pred " + mark(s.cot_correct);
+
+    const cocoPred = document.getElementById("sample-coconut-pred");
+    cocoPred.textContent =
+      s.coconut_pred + (s.coconut_correct ? " (đúng)" : " (sai)");
+    cocoPred.className = "pred " + mark(s.coconut_correct);
+
+    document.getElementById("sample-cot-raw").textContent = s.cot_raw;
+    document.getElementById("sample-coconut-raw").textContent = s.coconut_raw;
+  }
+
+  filtersEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-group]");
+    if (!btn) return;
+    activeGroup = btn.dataset.group;
+    activeId = null;
+    renderFilters();
+    renderIds();
+  });
+
+  idList.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-id]");
+    if (!btn) return;
+    activeId = btn.dataset.id;
+    renderIds();
+  });
+
+  renderFilters();
+  renderIds();
+})();
