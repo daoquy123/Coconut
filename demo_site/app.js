@@ -107,11 +107,10 @@
       activeId = samples[0].id;
     }
     idList.innerHTML = samples
-      .map(
-        (s) => `
-      <button type="button" class="id-btn" data-id="${s.id}"
-        aria-current="${s.id === activeId}">${s.id}</button>`
-      )
+      .map((s) => {
+        const current = s.id === activeId ? ' aria-current="true"' : "";
+        return `<button type="button" class="id-btn" data-id="${s.id}"${current}>${s.id}</button>`;
+      })
       .join("");
     showSample(samples.find((s) => s.id === activeId));
   }
