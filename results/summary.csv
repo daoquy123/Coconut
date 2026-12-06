@@ -1,0 +1,5 @@
+run_id,method,seed,predictions,correct,total,accuracy,avg_generated_tokens,avg_latent_steps,peak_vram_mb,samples_per_sec,seconds
+smoke_cot_eval,cot,0,results\predictions_cot.jsonl,1,16,0.062500,56.375,0.0,3953.5263671875,25.623563428777558,2.4977010000147857
+smoke_coconut_eval,coconut,0,results\predictions_coconut.jsonl,9,16,0.562500,8.3125,6.0,4592.26220703125,3.957448499648922,16.172036099946126
+budget_cot_3k,cot,0,results\predictions_cot.jsonl,347,500,0.694000,55.03,0.0,6513.99658203125,35.779779834545785,83.84623980004108
+budget_coconut_3k,coconut,0,results\predictions_coconut.jsonl,367,500,0.734000,8.174,6.0,7172.7607421875,3.378202388870692,888.0462608999806

@@ -1,0 +1,46 @@
+{
+  "verification": {
+    "cot_lines": 500,
+    "cot_unique_ids": 500,
+    "cot_duplicate_id_overwrites": 0,
+    "coconut_lines": 500,
+    "coconut_unique_ids": 500,
+    "coconut_duplicate_id_overwrites": 0,
+    "union_ids": 500,
+    "intersection_ids": 500,
+    "only_cot_ids": [],
+    "only_coconut_ids": []
+  },
+  "table": {
+    "both_correct": 257,
+    "only_cot_correct": 90,
+    "only_coconut_correct": 110,
+    "both_wrong": 43,
+    "total": 500,
+    "cot_correct_total": 347,
+    "coconut_correct_total": 367,
+    "only_coconut_minus_only_cot": 20,
+    "mcnemar_exact_two_sided_p": 0.17896403953325118,
+    "mcnemar_discordant_n": 200,
+    "mcnemar_b_only_cot": 90,
+    "mcnemar_c_only_coconut": 110
+  },
+  "demo_only_coconut": {
+    "id": "test-478",
+    "question": "Every lempus is a gorpus. Bob is a bompus. Every sterpus is a terpus. Every yimpus is a rempus. Every yimpus is a wumpus. Every fompus is a felpus. Bob is a storpus. Every yimpus is a bompus. Every lempus is a fompus. Bob is a yimpus. Every sterpus is a shumpus. Every rempus is a storpus. Every rempus is a rorpus. Every rempus is a bompus. Fae is a fompus. Bob is a rempus. Every gorpus is a impus. Every rempus is a terpus. Every storpus is a sterpus. Fae is a lempus. Every storpus is a bompus. Every sterpus is a rorpus. Every shumpus is a gerpus. Is Bob a gerpus or impus?",
+    "gold": "Bob is a gerpus.",
+    "cot_pred": "Bob is a felpus.",
+    "coconut_pred": "Bob is a gerpus.",
+    "cot_raw": "Every lempus is a gorpus. Bob is a bompus. Every sterpus is a terpus. Every yimpus is a rempus. Every yimpus is a wumpus. Every fompus is a felpus. Bob is a storpus. Every yimpus is a bompus. Every lempus is a fompus. Bob is a yimpus. Every sterpus is a shumpus. Every rempus is a storpus. Every rempus is a rorpus. Every rempus is a bompus. Fae is a fompus. Bob is a rempus. Every gorpus is a impus. Every rempus is a terpus. Every storpus is a sterpus. Fae is a lempus. Every storpus is a bompus. Every sterpus is a rorpus. Every shumpus is a gerpus. Is Bob a gerpus or impus?\nBob is a yimpus.\nEvery yimpus is a rempus.\nEvery rempus is a bompus.\nEvery bompus is a fompus.\nEvery fompus is a felpus.\n### Bob is a felpus.",
+    "coconut_raw": "Every lempus is a gorpus. Bob is a bompus. Every sterpus is a terpus. Every yimpus is a rempus. Every yimpus is a wumpus. Every fompus is a felpus. Bob is a storpus. Every yimpus is a bompus. Every lempus is a fompus. Bob is a yimpus. Every sterpus is a shumpus. Every rempus is a storpus. Every rempus is a rorpus. Every rempus is a bompus. Fae is a fompus. Bob is a rempus. Every gorpus is a impus. Every rempus is a terpus. Every storpus is a sterpus. Fae is a lempus. Every storpus is a bompus. Every sterpus is a rorpus. Every shumpus is a gerpus. Is Bob a gerpus or impus?\n<|start-latent|><|latent|><|latent|><|latent|><|latent|><|latent|><|latent|><|end-latent|>### Bob is a gerpus."
+  },
+  "demo_only_cot": {
+    "id": "test-303",
+    "question": "Sally is a boompus. Every jompus is a storpus. Every brimpus is a timpus. Every brimpus is a vumpus. Every boompus is a grimpus. Every timpus is a numpus. Every worpus is a brimpus. Sam is a timpus. Sally is a yimpus. Every quimpus is a dumpus. Every jompus is a quimpus. Sally is a gorpus. Every grimpus is a storpus. Every worpus is a timpus. Every gorpus is a yerpus. Every yerpus is a dumpus. Sam is a worpus. Every chorpus is a vumpus. Every worpus is a chorpus. Every jompus is a tumpus. Every brimpus is a chorpus. Every yimpus is a terpus. Sally is a jompus. Is Sally a dumpus or numpus?",
+    "gold": "Sally is a dumpus.",
+    "cot_pred": "Sally is a dumpus.",
+    "coconut_pred": "Sally is a numpus.",
+    "cot_raw": "Sally is a boompus. Every jompus is a storpus. Every brimpus is a timpus. Every brimpus is a vumpus. Every boompus is a grimpus. Every timpus is a numpus. Every worpus is a brimpus. Sam is a timpus. Sally is a yimpus. Every quimpus is a dumpus. Every jompus is a quimpus. Sally is a gorpus. Every grimpus is a storpus. Every worpus is a timpus. Every gorpus is a yerpus. Every yerpus is a dumpus. Sam is a worpus. Every chorpus is a vumpus. Every worpus is a chorpus. Every jompus is a tumpus. Every brimpus is a chorpus. Every yimpus is a terpus. Sally is a jompus. Is Sally a dumpus or numpus?\nSally is a yimpus.\nEvery yimpus is a terpus.\nEvery terpus is a worpus.\nEvery worpus is a brimpus.\nEvery brimpus is a dumpus.\n### Sally is a dumpus.",
+    "coconut_raw": "Sally is a boompus. Every jompus is a storpus. Every brimpus is a timpus. Every brimpus is a vumpus. Every boompus is a grimpus. Every timpus is a numpus. Every worpus is a brimpus. Sam is a timpus. Sally is a yimpus. Every quimpus is a dumpus. Every jompus is a quimpus. Sally is a gorpus. Every grimpus is a storpus. Every worpus is a timpus. Every gorpus is a yerpus. Every yerpus is a dumpus. Sam is a worpus. Every chorpus is a vumpus. Every worpus is a chorpus. Every jompus is a tumpus. Every brimpus is a chorpus. Every yimpus is a terpus. Sally is a jompus. Is Sally a dumpus or numpus?\n<|start-latent|><|latent|><|latent|><|latent|><|latent|><|latent|><|latent|><|end-latent|>### Sally is a numpus."
+  }
+}

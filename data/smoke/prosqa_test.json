@@ -1,0 +1,187 @@
+[
+  {
+    "question": "Every jompus is a jelpus. Every storpus is a shumpus. Every bompus is a jompus. Every zhorpus is a vumpus. Every bompus is a gorpus. Every grimpus is a boompus. Every kerpus is a shumpus. Carol is a vumpus. Carol is a bompus. Every jompus is a vumpus. Every jompus is a yerpus. Every jelpus is a vumpus. Every jompus is a rompus. Every zhorpus is a jelpus. Every brimpus is a grimpus. Every bompus is a lempus. Fae is a brimpus. Every grimpus is a storpus. Every grimpus is a kerpus. Every zhorpus is a yimpus. Every jompus is a yimpus. Eva is a lempus. Every brimpus is a storpus. Gabriel is a gorpus. Every boompus is a lempus. Carol is a jompus. Every jelpus is a zumpus. Every vumpus is a gwompus. Every storpus is a dumpus. Every jelpus is a rompus. Every bompus is a zhorpus. Every zhorpus is a rompus. Every brimpus is a shumpus. Every storpus is a gorpus. Every bompus is a vumpus. Every brimpus is a kerpus. Is Fae a yerpus or dumpus?",
+    "answer": "Fae is a dumpus.",
+    "steps": [
+      "Fae is a brimpus.",
+      "Every brimpus is a storpus.",
+      "Every storpus is a dumpus."
+    ],
+    "stable_id": "test-7",
+    "source_index": 7
+  },
+  {
+    "question": "Every impus is a tumpus. Every jelpus is a chorpus. Every jompus is a lempus. Every jompus is a bompus. Every gorpus is a dumpus. Bob is a tumpus. Every chorpus is a brimpus. Every chorpus is a yimpus. Every lempus is a kerpus. Every jelpus is a jompus. Every impus is a zhorpus. Bob is a impus. Every gerpus is a sterpus. Alex is a jelpus. Every brimpus is a gorpus. Every jelpus is a yimpus. Bob is a scrompus. Every scrompus is a gerpus. Bob is a gerpus. Every yimpus is a zumpus. Every scrompus is a tumpus. Alex is a yimpus. Every jelpus is a zumpus. Every jompus is a rompus. Every chorpus is a zhorpus. Every brimpus is a shumpus. Every impus is a scrompus. Every gorpus is a zumpus. Every tumpus is a shumpus. Every tumpus is a gerpus. Every impus is a sterpus. Alex is a lempus. Every jompus is a gorpus. Is Alex a dumpus or sterpus?",
+    "answer": "Alex is a dumpus.",
+    "steps": [
+      "Alex is a jelpus.",
+      "Every jelpus is a jompus.",
+      "Every jompus is a gorpus.",
+      "Every gorpus is a dumpus."
+    ],
+    "stable_id": "test-33",
+    "source_index": 33
+  },
+  {
+    "question": "Every wumpus is a vumpus. Every rorpus is a boompus. Every gorpus is a scrompus. Every bompus is a felpus. Every brimpus is a quimpus. Every rorpus is a terpus. Every bompus is a timpus. Every felpus is a wumpus. Every hilpus is a lempus. Every zumpus is a yerpus. Every scrompus is a vumpus. Every zumpus is a gerpus. Every scrompus is a rorpus. Every brimpus is a sterpus. Every bompus is a gorpus. Max is a hilpus. Every lempus is a gerpus. Gabriel is a bompus. Every rorpus is a vumpus. Every kerpus is a vumpus. Every terpus is a boompus. Every zumpus is a brimpus. Every yerpus is a hilpus. Every yerpus is a brimpus. Every brimpus is a lempus. Every shumpus is a rompus. Max is a jelpus. Every gorpus is a timpus. Every yumpus is a jelpus. Max is a zumpus. Every brimpus is a shumpus. Max is a yerpus. Gabriel is a felpus. Every timpus is a terpus. Every zumpus is a sterpus. Every shumpus is a kerpus. Every brimpus is a hilpus. Every yerpus is a yumpus. Every lempus is a rompus. Every kerpus is a gerpus. Every terpus is a vumpus. Every rorpus is a tumpus. Every yerpus is a sterpus. Every zumpus is a hilpus. Is Gabriel a tumpus or jelpus?",
+    "answer": "Gabriel is a tumpus.",
+    "steps": [
+      "Gabriel is a bompus.",
+      "Every bompus is a gorpus.",
+      "Every gorpus is a scrompus.",
+      "Every scrompus is a rorpus.",
+      "Every rorpus is a tumpus."
+    ],
+    "stable_id": "test-62",
+    "source_index": 62
+  },
+  {
+    "question": "Every numpus is a wumpus. Every gorpus is a rempus. Fae is a numpus. Every rorpus is a lempus. Every chorpus is a rorpus. Fae is a wumpus. Fae is a bompus. Oliver is a brimpus. Oliver is a storpus. Every vumpus is a lorpus. Every terpus is a bompus. Every yumpus is a yerpus. Every zhorpus is a wumpus. Every zhorpus is a lempus. Fae is a brimpus. Every yerpus is a rompus. Every zhorpus is a chorpus. Every numpus is a lempus. Every yumpus is a rempus. Every vumpus is a zumpus. Every numpus is a chorpus. Every terpus is a gorpus. Every storpus is a lorpus. Every storpus is a rempus. Every gorpus is a felpus. Fae is a lorpus. Every zumpus is a yumpus. Every zhorpus is a rorpus. Every zhorpus is a numpus. Every yumpus is a boompus. Oliver is a vumpus. Every chorpus is a lempus. Oliver is a terpus. Fae is a zhorpus. Every zumpus is a rempus. Is Oliver a rompus or wumpus?",
+    "answer": "Oliver is a rompus.",
+    "steps": [
+      "Oliver is a vumpus.",
+      "Every vumpus is a zumpus.",
+      "Every zumpus is a yumpus.",
+      "Every yumpus is a yerpus.",
+      "Every yerpus is a rompus."
+    ],
+    "stable_id": "test-63",
+    "source_index": 63
+  },
+  {
+    "question": "Every yumpus is a jelpus. Every timpus is a boompus. Jack is a lempus. Every rempus is a gwompus. Every yimpus is a yerpus. Gabriel is a chorpus. Every lempus is a gwompus. Every rompus is a impus. Every rorpus is a vumpus. Every zumpus is a storpus. Every lempus is a scrompus. Every gwompus is a scrompus. Every terpus is a storpus. Gabriel is a rompus. Every rempus is a tumpus. Jack is a chorpus. Every rorpus is a yerpus. Every yerpus is a vumpus. Every rorpus is a impus. Jack is a rempus. Every boompus is a scrompus. Every yumpus is a yerpus. Gabriel is a yimpus. Every yumpus is a vumpus. Jack is a zumpus. Every rempus is a timpus. Every yimpus is a zumpus. Every yimpus is a rompus. Every rompus is a vumpus. Every vumpus is a impus. Every vumpus is a bompus. Every yimpus is a vumpus. Every rempus is a lempus. Every rompus is a yerpus. Every rorpus is a yumpus. Every chorpus is a gorpus. Gabriel is a rorpus. Every scrompus is a terpus. Every rorpus is a rompus. Jack is a timpus. Is Gabriel a tumpus or bompus?",
+    "answer": "Gabriel is a bompus.",
+    "steps": [
+      "Gabriel is a rompus.",
+      "Every rompus is a vumpus.",
+      "Every vumpus is a bompus."
+    ],
+    "stable_id": "test-89",
+    "source_index": 89
+  },
+  {
+    "question": "Every zhorpus is a rompus. Every wumpus is a yerpus. Every hilpus is a lempus. Every yumpus is a zhorpus. Every hilpus is a zhorpus. Every hilpus is a chorpus. Every grimpus is a yerpus. Every hilpus is a yumpus. Every kerpus is a brimpus. Every chorpus is a jelpus. Every jelpus is a terpus. Every yumpus is a rompus. Every hilpus is a terpus. Every yumpus is a chorpus. Every zhorpus is a chorpus. Sally is a hilpus. Every zhorpus is a felpus. Every wumpus is a impus. Every kerpus is a timpus. Sally is a yumpus. Every chorpus is a timpus. Every zhorpus is a timpus. Every hilpus is a jelpus. Every brimpus is a lempus. Every sterpus is a timpus. Sally is a zhorpus. Sally is a kerpus. Every yerpus is a impus. Every zhorpus is a kerpus. Every grimpus is a wumpus. Every jelpus is a sterpus. Polly is a grimpus. Every chorpus is a rompus. Is Polly a impus or lempus?",
+    "answer": "Polly is a impus.",
+    "steps": [
+      "Polly is a grimpus.",
+      "Every grimpus is a yerpus.",
+      "Every yerpus is a impus."
+    ],
+    "stable_id": "test-99",
+    "source_index": 99
+  },
+  {
+    "question": "Carol is a brimpus. Every tumpus is a shumpus. Every shumpus is a numpus. Every shumpus is a jelpus. Every dumpus is a boompus. Every grimpus is a worpus. Every dumpus is a grimpus. Every zhorpus is a tumpus. Every hilpus is a chorpus. Every hilpus is a grimpus. Carol is a tumpus. Carol is a shumpus. Every lorpus is a lempus. Gabriel is a chorpus. Every brimpus is a lempus. Every boompus is a lempus. Every shumpus is a lempus. Every dumpus is a lempus. Every worpus is a lempus. Every jompus is a numpus. Every rorpus is a grimpus. Every dumpus is a chorpus. Every brimpus is a jompus. Carol is a zhorpus. Gabriel is a gerpus. Every scrompus is a lempus. Every gerpus is a impus. Every chorpus is a grimpus. Every brimpus is a zhorpus. Every zhorpus is a jompus. Every zhorpus is a scrompus. Every dumpus is a hilpus. Every rempus is a lempus. Every tumpus is a rempus. Every rorpus is a impus. Every jompus is a scrompus. Every rempus is a scrompus. Every gerpus is a gorpus. Every rempus is a shumpus. Every gorpus is a grimpus. Every hilpus is a impus. Gabriel is a hilpus. Every brimpus is a tumpus. Every hilpus is a gorpus. Every gorpus is a felpus. Gabriel is a dumpus. Every shumpus is a scrompus. Every brimpus is a numpus. Every dumpus is a rorpus. Every worpus is a lorpus. Is Gabriel a jelpus or felpus?",
+    "answer": "Gabriel is a felpus.",
+    "steps": [
+      "Gabriel is a hilpus.",
+      "Every hilpus is a gorpus.",
+      "Every gorpus is a felpus."
+    ],
+    "stable_id": "test-110",
+    "source_index": 110
+  },
+  {
+    "question": "Every bompus is a scrompus. Every bompus is a lempus. Every dumpus is a rempus. Every hilpus is a wumpus. Rex is a grimpus. Every kerpus is a lorpus. Every gorpus is a shumpus. Every jelpus is a storpus. Every gorpus is a numpus. Oliver is a jelpus. Every wumpus is a felpus. Every gorpus is a kerpus. Every yerpus is a lorpus. Oliver is a rompus. Every dumpus is a quimpus. Every dumpus is a storpus. Every wumpus is a yerpus. Rex is a kerpus. Every kerpus is a quimpus. Every numpus is a yumpus. Oliver is a lempus. Every jelpus is a rompus. Every lempus is a storpus. Every gorpus is a yumpus. Every shumpus is a numpus. Every gorpus is a felpus. Every jelpus is a bompus. Every jelpus is a lempus. Every hilpus is a felpus. Rex is a gorpus. Every shumpus is a hilpus. Every jelpus is a dumpus. Is Oliver a felpus or scrompus?",
+    "answer": "Oliver is a scrompus.",
+    "steps": [
+      "Oliver is a jelpus.",
+      "Every jelpus is a bompus.",
+      "Every bompus is a scrompus."
+    ],
+    "stable_id": "test-160",
+    "source_index": 160
+  },
+  {
+    "question": "Every gorpus is a hilpus. Bob is a tumpus. Every kerpus is a tumpus. Every quimpus is a tumpus. Every kerpus is a terpus. Every bompus is a grimpus. Every shumpus is a yimpus. Gabriel is a rompus. Every jelpus is a tumpus. Polly is a grimpus. Every jelpus is a gorpus. Every bompus is a yumpus. Every gwompus is a gorpus. Every dumpus is a rempus. Every tumpus is a terpus. Every gorpus is a gerpus. Every rompus is a gorpus. Every kerpus is a gorpus. Every gwompus is a quimpus. Every kerpus is a gerpus. Every gwompus is a tumpus. Polly is a rempus. Polly is a shumpus. Polly is a bompus. Every grimpus is a sterpus. Every grimpus is a dumpus. Polly is a sterpus. Every grimpus is a yumpus. Every shumpus is a dumpus. Every sterpus is a dumpus. Every quimpus is a jelpus. Every dumpus is a yumpus. Every yimpus is a rempus. Bob is a rompus. Bob is a quimpus. Every quimpus is a terpus. Eva is a shumpus. Every dumpus is a yimpus. Every jelpus is a kerpus. Bob is a gwompus. Is Bob a rempus or gerpus?",
+    "answer": "Bob is a gerpus.",
+    "steps": [
+      "Bob is a gwompus.",
+      "Every gwompus is a gorpus.",
+      "Every gorpus is a gerpus."
+    ],
+    "stable_id": "test-240",
+    "source_index": 240
+  },
+  {
+    "question": "Every rorpus is a jelpus. Every hilpus is a terpus. Every lorpus is a jelpus. Every gerpus is a hilpus. Every lorpus is a quimpus. Every yimpus is a hilpus. Every gerpus is a sterpus. Carol is a impus. Every rorpus is a quimpus. Every sterpus is a yerpus. Wren is a zhorpus. Every yimpus is a lorpus. Every yimpus is a jelpus. Wren is a sterpus. Wren is a gerpus. Every jelpus is a yerpus. Wren is a yerpus. Carol is a fompus. Every yimpus is a zhorpus. Every zhorpus is a rompus. Wren is a yimpus. Wren is a storpus. Every yimpus is a sterpus. Every lorpus is a terpus. Every fompus is a impus. Carol is a zumpus. Every yerpus is a dumpus. Every vumpus is a zumpus. Every quimpus is a rompus. Every zhorpus is a tumpus. Carol is a vumpus. Every fompus is a zumpus. Every grimpus is a terpus. Every quimpus is a hilpus. Every rorpus is a tumpus. Every yimpus is a storpus. Every quimpus is a terpus. Every zumpus is a grimpus. Every yimpus is a rorpus. Every grimpus is a shumpus. Every gerpus is a yimpus. Every zhorpus is a storpus. Is Carol a tumpus or shumpus?",
+    "answer": "Carol is a shumpus.",
+    "steps": [
+      "Carol is a zumpus.",
+      "Every zumpus is a grimpus.",
+      "Every grimpus is a shumpus."
+    ],
+    "stable_id": "test-296",
+    "source_index": 296
+  },
+  {
+    "question": "Every jelpus is a sterpus. Carol is a jelpus. Every jelpus is a zumpus. Every jelpus is a quimpus. Every shumpus is a grimpus. Every quimpus is a grimpus. Every quimpus is a brimpus. Every gwompus is a lorpus. Every zumpus is a gerpus. Carol is a impus. Every grimpus is a tumpus. Every quimpus is a fompus. Fae is a gwompus. Every brimpus is a gerpus. Every brimpus is a shumpus. Eva is a lorpus. Every quimpus is a sterpus. Carol is a kerpus. Every sterpus is a zumpus. Every gerpus is a fompus. Every jelpus is a tumpus. Every wumpus is a yimpus. Fae is a wumpus. Every yimpus is a zhorpus. Is Fae a tumpus or zhorpus?",
+    "answer": "Fae is a zhorpus.",
+    "steps": [
+      "Fae is a wumpus.",
+      "Every wumpus is a yimpus.",
+      "Every yimpus is a zhorpus."
+    ],
+    "stable_id": "test-332",
+    "source_index": 332
+  },
+  {
+    "question": "Every impus is a felpus. Every gwompus is a sterpus. Every rompus is a terpus. Every sterpus is a yimpus. Every storpus is a boompus. Every lempus is a wumpus. Every storpus is a yimpus. Every terpus is a lorpus. Every fompus is a lempus. Every yimpus is a jompus. Every vumpus is a jompus. Every zumpus is a terpus. Every storpus is a jompus. Every timpus is a fompus. Every gwompus is a zhorpus. Jack is a timpus. Carol is a gwompus. Every lempus is a terpus. Every impus is a lorpus. Every gwompus is a yimpus. Every vumpus is a dumpus. Every rompus is a hilpus. Every rompus is a wumpus. Every quimpus is a boompus. Every jompus is a zhorpus. Every brimpus is a zumpus. Every fompus is a tumpus. Every sterpus is a vumpus. Carol is a sterpus. Every wumpus is a felpus. Every sterpus is a storpus. Carol is a quimpus. Every zumpus is a impus. Every lempus is a rompus. Every brimpus is a lorpus. Every timpus is a brimpus. Every gwompus is a storpus. Every fompus is a brimpus. Is Jack a dumpus or hilpus?",
+    "answer": "Jack is a hilpus.",
+    "steps": [
+      "Jack is a timpus.",
+      "Every timpus is a fompus.",
+      "Every fompus is a lempus.",
+      "Every lempus is a rompus.",
+      "Every rompus is a hilpus."
+    ],
+    "stable_id": "test-389",
+    "source_index": 389
+  },
+  {
+    "question": "Every storpus is a wumpus. Every rompus is a quimpus. Every gerpus is a tumpus. Every rompus is a zumpus. Every gorpus is a tumpus. Rex is a wumpus. Every storpus is a gorpus. Every chorpus is a worpus. Every rompus is a kerpus. Every numpus is a hilpus. Wren is a rompus. Every wumpus is a tumpus. Every bompus is a jompus. Every lempus is a hilpus. Every kerpus is a yerpus. Tom is a storpus. Every brimpus is a tumpus. Every gerpus is a gwompus. Every numpus is a jelpus. Every numpus is a chorpus. Every zumpus is a terpus. Carol is a yerpus. Tom is a lempus. Every storpus is a tumpus. Tom is a brimpus. Wren is a jelpus. Every lempus is a tumpus. Every numpus is a storpus. Every jompus is a terpus. Every zumpus is a yerpus. Every kerpus is a zumpus. Tom is a jelpus. Every lempus is a storpus. Every jompus is a jelpus. Every lempus is a gerpus. Every numpus is a lempus. Tom is a numpus. Every bompus is a rompus. Every numpus is a yerpus. Wren is a bompus. Every storpus is a impus. Every kerpus is a chorpus. Is Wren a terpus or tumpus?",
+    "answer": "Wren is a terpus.",
+    "steps": [
+      "Wren is a rompus.",
+      "Every rompus is a zumpus.",
+      "Every zumpus is a terpus."
+    ],
+    "stable_id": "test-425",
+    "source_index": 425
+  },
+  {
+    "question": "Every lorpus is a kerpus. Every shumpus is a rompus. Every yumpus is a dumpus. Stella is a rempus. Every gorpus is a lorpus. Every kerpus is a dumpus. Every shumpus is a jompus. Every worpus is a gwompus. Every jelpus is a yumpus. Every storpus is a vumpus. Every tumpus is a impus. Every gwompus is a storpus. Every tumpus is a scrompus. Every dumpus is a yimpus. Bob is a worpus. Every rompus is a scrompus. Every rempus is a rompus. Stella is a yumpus. Stella is a jelpus. Every scrompus is a impus. Every rempus is a tumpus. Stella is a zhorpus. Every kerpus is a scrompus. Every gorpus is a kerpus. Every gwompus is a vumpus. Every gorpus is a zhorpus. Every rempus is a kerpus. Stella is a shumpus. Every rempus is a jompus. Every gorpus is a yimpus. Every jelpus is a gorpus. Every rempus is a yumpus. Is Stella a vumpus or impus?",
+    "answer": "Stella is a impus.",
+    "steps": [
+      "Stella is a rempus.",
+      "Every rempus is a tumpus.",
+      "Every tumpus is a impus."
+    ],
+    "stable_id": "test-466",
+    "source_index": 466
+  },
+  {
+    "question": "Every zumpus is a brimpus. Every brimpus is a yumpus. Every dumpus is a quimpus. Every yimpus is a brimpus. Every terpus is a jompus. Every zumpus is a terpus. Every vumpus is a yimpus. Every yerpus is a rorpus. Jack is a gerpus. Every impus is a yumpus. Every dumpus is a yerpus. Every yerpus is a kerpus. Every dumpus is a impus. Carol is a storpus. Every timpus is a zumpus. Every terpus is a gerpus. Every yerpus is a impus. Jack is a timpus. Carol is a dumpus. Every timpus is a brimpus. Carol is a rorpus. Every rorpus is a lorpus. Every rorpus is a hilpus. Every gerpus is a yimpus. Carol is a yerpus. Every yerpus is a quimpus. Max is a yumpus. Every storpus is a dumpus. Every lorpus is a hilpus. Every zumpus is a gerpus. Every timpus is a vumpus. Is Jack a kerpus or jompus?",
+    "answer": "Jack is a jompus.",
+    "steps": [
+      "Jack is a timpus.",
+      "Every timpus is a zumpus.",
+      "Every zumpus is a terpus.",
+      "Every terpus is a jompus."
+    ],
+    "stable_id": "test-490",
+    "source_index": 490
+  },
+  {
+    "question": "Tom is a terpus. Every quimpus is a vumpus. Every rompus is a wumpus. Every scrompus is a timpus. Every grimpus is a vumpus. Every terpus is a tumpus. Bob is a yumpus. Every hilpus is a jompus. Every hilpus is a worpus. Every tumpus is a sterpus. Bob is a grimpus. Every brimpus is a yerpus. Bob is a brimpus. Every scrompus is a tumpus. Every rompus is a rempus. Every brimpus is a grimpus. Every rempus is a sterpus. Every gorpus is a vumpus. Every terpus is a jompus. Every scrompus is a quimpus. Every brimpus is a yumpus. Every brimpus is a gorpus. Every tumpus is a wumpus. Every scrompus is a terpus. Every terpus is a impus. Tom is a impus. Every grimpus is a gorpus. Every scrompus is a rompus. Every rempus is a tumpus. Every grimpus is a worpus. Every storpus is a hilpus. Tom is a scrompus. Every scrompus is a impus. Every rompus is a tumpus. Every gorpus is a yumpus. Every quimpus is a jompus. Every scrompus is a wumpus. Every grimpus is a storpus. Every rempus is a lorpus. Every quimpus is a impus. Every kerpus is a hilpus. Every storpus is a kerpus. Every yerpus is a kerpus. Tom is a quimpus. Is Tom a lorpus or yumpus?",
+    "answer": "Tom is a lorpus.",
+    "steps": [
+      "Tom is a scrompus.",
+      "Every scrompus is a rompus.",
+      "Every rompus is a rempus.",
+      "Every rempus is a lorpus."
+    ],
+    "stable_id": "test-493",
+    "source_index": 493
+  }
+]

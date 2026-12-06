@@ -1,0 +1,34 @@
+project: httm-coconut
+save_path: runs
+name: budget_coconut_3k_seed0
+
+only_eval: False
+
+coconut: True
+cot: False
+no_thoughts: False
+no_cot: False
+
+c_thought: 1
+# 2 epochs for stages 0-5, then 4 epochs at stage 6 => 16 total
+stage_epoch_counts: [2, 2, 2, 2, 2, 2, 4]
+epochs_per_stage: 2
+max_latent_stage: 6
+pad_latent_to_max: True
+
+save_only_improve: False
+uniform_prob: 0.0
+model_id: openai-community/gpt2
+load_model_path: None
+seed: 0
+resume: 0
+bf16: False
+train_path: data/budget_3k/prosqa_train.json
+val_path: data/budget_3k/prosqa_valid.json
+reset_optimizer: True
+batch_size_training: 4
+debug: False
+gradient_accumulation_steps: 32
+num_epochs: 16
+lr: !!float "1e-4"
+weight_decay: 0.01

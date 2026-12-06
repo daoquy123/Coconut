@@ -1,0 +1,37 @@
+{
+  "pipeline_start_unix": 1796539246.099179,
+  "target_unix": 1796568046.099179,
+  "deadline_unix": 1796573446.099179,
+  "target_hours": 8.0,
+  "max_hours": 9.5,
+  "steps": [
+    {
+      "step": "cot_train",
+      "unix": 1796542259.9782465
+    },
+    {
+      "step": "coconut_train",
+      "unix": 1796551734.5260274,
+      "reserved_test_seconds": 2400
+    },
+    {
+      "step": "cot_test",
+      "unix": 1796551927.9337046,
+      "checkpoint": "D:\\Downloads\\HTTM_1\\runs\\budget_cot_3k_seed0\\checkpoint_best"
+    },
+    {
+      "step": "coconut_test",
+      "unix": 1796552000.84417,
+      "checkpoint": "D:\\Downloads\\HTTM_1\\runs\\budget_coconut_3k_seed0\\checkpoint_best_stage6"
+    },
+    {
+      "step": "score",
+      "unix": 1796552000.9799564
+    }
+  ],
+  "elapsed_seconds": 12754.880777359009,
+  "cot_checkpoint": "D:\\Downloads\\HTTM_1\\runs\\budget_cot_3k_seed0\\checkpoint_best",
+  "coconut_checkpoint": "D:\\Downloads\\HTTM_1\\runs\\budget_coconut_3k_seed0\\checkpoint_best_stage6",
+  "finished_unix": 1796552000.9809554,
+  "total_seconds": 12754.881776332855
+}

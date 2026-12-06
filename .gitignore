@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.pt
+checkpoint_*
+wandb/
+upstream_coconut/
+.DS_Store
+Thumbs.db
+
+# Checkpoints & full run dirs (large); keep lightweight status/metrics separately in results/
+runs/
+
+# Temp / pilot-only prediction dumps
+results/_tmp*
+results/predictions_pilot*
+results/predictions_coconut_stage0.jsonl
+
+# Local absolute-path resolved configs
+configs/_budget_*_resolved.yaml
