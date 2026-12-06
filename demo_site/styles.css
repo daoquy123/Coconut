@@ -133,6 +133,123 @@ main,
   font-size: clamp(1.45rem, 3vw, 1.9rem);
 }
 
+.subhead {
+  margin: 1.5rem 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.split-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.65rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.flow-box {
+  flex: 1 1 160px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.55);
+  padding: 0.9rem 1rem;
+}
+
+.flow-box.accent {
+  border-color: var(--coconut);
+  background: var(--coconut-soft);
+}
+
+.flow-title {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.flow-num {
+  margin: 0.15rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+}
+
+.flow-arrow {
+  align-self: center;
+  color: var(--muted);
+  font-size: 1.4rem;
+  padding: 0 0.15rem;
+}
+
+.usage-wrap { margin: 0.4rem 0 0.5rem; }
+
+.usage-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.usage-bar {
+  height: 18px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.usage-used {
+  height: 100%;
+  background: linear-gradient(90deg, #1a9480, var(--coconut));
+}
+
+.pie-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.pie { width: 140px; height: 140px; }
+
+.pie-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pie-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.35rem 0;
+  font-size: 0.95rem;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.sw-train { background: #0f6b5c; }
+.sw-val { background: #2f5d8c; }
+.sw-test { background: #c45c26; }
+
+.split-steps {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink);
+}
+
+.split-steps li { margin: 0.35rem 0; }
+
 .section-note {
   margin: 0.45rem 0 1.4rem;
   color: var(--muted);

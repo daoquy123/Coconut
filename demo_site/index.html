@@ -20,11 +20,77 @@
     </p>
     <div class="hero-actions">
       <a class="btn primary" href="#explorer">Xem câu demo</a>
+      <a class="btn ghost" href="#data-split">Chia tập dữ liệu</a>
       <a class="btn ghost" href="#scores">Xem số liệu</a>
     </div>
   </header>
 
   <main>
+    <section id="data-split" class="section">
+      <h2>Chia tập dữ liệu ProsQA</h2>
+      <p class="section-note">Nguồn data/prosqa_*.json và data/budget_3k/manifest.json (seed 0). Script scripts/prepare_budget_data.py</p>
+
+      <div class="split-flow" aria-label="Luồng chia dữ liệu">
+        <div class="flow-box">
+          <p class="flow-title">Upstream ProsQA</p>
+          <p class="flow-num">Train 17 886</p>
+          <p class="flow-num">Valid 300</p>
+          <p class="flow-num">Test 500</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-box accent">
+          <p class="flow-title">Budget chạy chính</p>
+          <p class="flow-num">Train <strong>3 000</strong></p>
+          <p class="flow-num">Valid <strong>300</strong></p>
+          <p class="flow-num">Test <strong>500</strong></p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-box">
+          <p class="flow-title">Hai nhánh</p>
+          <p class="flow-num">CoT 16 epoch</p>
+          <p class="flow-num">Coconut 16 epoch</p>
+          <p class="flow-num">Cùng ID train</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">Train full so với train dùng</h3>
+      <div class="usage-wrap">
+        <div class="usage-labels">
+          <span>Dùng 3 000 (16,8%)</span>
+          <span>Không dùng 14 886</span>
+        </div>
+        <div class="usage-bar" role="img" aria-label="3000 trên 17886 mẫu train">
+          <div class="usage-used" style="width:16.8%"></div>
+        </div>
+      </div>
+
+      <h3 class="subhead">Tỷ lệ mẫu trong pipeline budget</h3>
+      <div class="pie-row">
+        <svg class="pie" viewBox="0 0 120 120" aria-hidden="true">
+          <!-- 3000/3800=78.95%, 300/3800=7.89%, 500/3800=13.16% -->
+          <circle cx="60" cy="60" r="40" fill="transparent" stroke="#0f6b5c" stroke-width="20"
+            stroke-dasharray="198.0 251.3" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
+          <circle cx="60" cy="60" r="40" fill="transparent" stroke="#2f5d8c" stroke-width="20"
+            stroke-dasharray="19.8 251.3" stroke-dashoffset="-198.0" transform="rotate(-90 60 60)"></circle>
+          <circle cx="60" cy="60" r="40" fill="transparent" stroke="#c45c26" stroke-width="20"
+            stroke-dasharray="33.1 251.3" stroke-dashoffset="-217.8" transform="rotate(-90 60 60)"></circle>
+        </svg>
+        <ul class="pie-legend">
+          <li><span class="swatch sw-train"></span>Train 3 000 (78,9%)</li>
+          <li><span class="swatch sw-val"></span>Valid 300 (7,9%)</li>
+          <li><span class="swatch sw-test"></span>Test 500 (13,2%)</li>
+        </ul>
+      </div>
+
+      <ol class="split-steps">
+        <li>Lấy split chính thức ProsQA từ upstream Coconut.</li>
+        <li>Shuffle index train bằng seed 0, lấy 3 000 index đầu, sort lại.</li>
+        <li>Giữ nguyên toàn bộ valid 300 và test 500 (không subsample).</li>
+        <li>Gán stable_id dạng train-i / valid-i / test-i. Overlap câu hỏi giữa các split = 0.</li>
+        <li>CoT và Coconut train trên cùng file data/budget_3k/prosqa_train.json.</li>
+      </ol>
+    </section>
+
     <section id="scores" class="section">
       <h2>Độ chính xác trên test</h2>
       <p class="section-note">Nguồn results/summary.csv và results/contingency_four_groups.json</p>
