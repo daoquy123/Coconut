@@ -53,22 +53,7 @@
   document.getElementById("mcnemar-line").textContent =
     `McNemar exact two-sided: p = ${t.mcnemar_exact_two_sided_p.toFixed(3)} (discordant n = ${t.mcnemar_discordant_n}). Chênh lệch có hướng thuận Coconut nhưng chưa đạt ngưỡng 0,05 trên 500 câu.`;
 
-  const setup = document.getElementById("setup-list");
   const m = data.meta;
-  const hours = Math.floor(m.total_seconds / 3600);
-  const mins = Math.floor((m.total_seconds % 3600) / 60);
-  const secs = m.total_seconds % 60;
-  setup.innerHTML = [
-    `Bài báo: ${m.paper}`,
-    `Backbone: ${m.backbone}`,
-    `Train / val / test: ${m.train_n} / ${m.val_n} / ${m.test_n}, seed ${m.seed}`,
-    `Epoch mỗi nhánh: ${m.epochs}`,
-    `Thiết bị: ${m.device}`,
-    `Tổng thời gian: ${m.total_seconds} giây = ${hours} giờ ${mins} phút ${secs} giây`,
-  ]
-    .map((x) => `<li>${x}</li>`)
-    .join("");
-
   document.getElementById("repo-link").href = m.repo;
 
   const filterLabels = {
