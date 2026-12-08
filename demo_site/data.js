@@ -39,7 +39,11 @@ window.DEMO_DATA = {
         "cot_correct": false,
         "coconut_correct": true,
         "cot_gen_tokens": 61,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Mọi lempus đều là một gorpus. Bob là một bompus. Mọi sterpus đều là một terpus. Mọi yimpus đều là một rempus. Mọi yimpus đều là một wumpus. Mọi fompus đều là một felpus. Bob là một storpus. Mọi yimpus đều là một bompus. Mọi lempus đều là một fompus. Bob là một yimpus. Mọi sterpus đều là một shumpus. Mọi rempus đều là một storpus. Mọi rempus đều là một rorpus. Mọi rempus đều là một bompus. Fae là một fompus. Bob là một rempus. Mọi gorpus đều là một impus. Mọi rempus đều là một terpus. Mọi storpus đều là một sterpus. Fae là một lempus. Mọi storpus đều là một bompus. Mọi sterpus đều là một rorpus. Mọi shumpus đều là một gerpus. Bob là gerpus hay impus?",
+        "gold_vi": "Bob là một gerpus.",
+        "cot_pred_vi": "Bob là một felpus.",
+        "coconut_pred_vi": "Bob là một gerpus."
       },
       {
         "id": "test-499",
@@ -52,7 +56,11 @@ window.DEMO_DATA = {
         "cot_correct": false,
         "coconut_correct": true,
         "cot_gen_tokens": 61,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Eva là một gwompus. Jack là một jelpus. Mọi yimpus đều là một gerpus. Jack là một sterpus. Sam là một gwompus. Sam là một kerpus. Mọi kerpus đều là một zumpus. Mọi kerpus đều là một gwompus. Mọi zumpus đều là một vumpus. Eva là một hilpus. Sam là một vumpus. Mọi storpus đều là một bompus. Mọi sterpus đều là một gwompus. Mọi zumpus đều là một dumpus. Mọi storpus đều là một rempus. Mọi lempus đều là một vumpus. Jack là một rorpus. Mọi sterpus đều là một impus. Mọi impus đều là một storpus. Mọi impus đều là một brimpus. Mọi rorpus đều là một storpus. Mọi lempus đều là một gerpus. Mọi vumpus đều là một yimpus. Mọi zumpus đều là một lempus. Mọi dumpus đều là một gerpus. Sam là một zumpus. Jack là gerpus hay brimpus?",
+        "gold_vi": "Jack là một brimpus.",
+        "cot_pred_vi": "Jack là một storpus.",
+        "coconut_pred_vi": "Jack là một brimpus."
       },
       {
         "id": "test-260",
@@ -65,7 +73,11 @@ window.DEMO_DATA = {
         "cot_correct": false,
         "coconut_correct": true,
         "cot_gen_tokens": 50,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Mọi lempus đều là một boompus. Mọi gerpus đều là một scrompus. Mọi bompus đều là một rorpus. Max là một bompus. Max là một sterpus. Mọi felpus đều là một gerpus. Mọi scrompus đều là một gorpus. Davis là một hilpus. Sally là một gerpus. Mọi boompus đều là một yumpus. Mọi gorpus đều là một yumpus. Mọi bompus đều là một rompus. Mọi chorpus đều là một zhorpus. Mọi lempus đều là một scrompus. Sally là một rompus. Mọi rorpus đều là một rompus. Sally là một yumpus. Mọi sterpus đều là một rorpus. Polly là một hilpus. Mọi felpus đều là một storpus. Davis là một boompus. Max là một brimpus. Sally là một lempus. Sally là một felpus. Mọi sterpus đều là một chorpus. Mọi lempus đều là một rompus. Max là zhorpus hay yumpus?",
+        "gold_vi": "Max là một zhorpus.",
+        "cot_pred_vi": "Max là một yumpus.",
+        "coconut_pred_vi": "Max là một zhorpus."
       },
       {
         "id": "test-136",
@@ -78,7 +90,11 @@ window.DEMO_DATA = {
         "cot_correct": false,
         "coconut_correct": true,
         "cot_gen_tokens": 75,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Mọi jelpus đều là một shumpus. Mọi felpus đều là một fompus. Sally là một jompus. Mọi jompus đều là một gerpus. Mọi jompus đều là một tumpus. Oliver là một vumpus. Mọi jompus đều là một yerpus. Mọi kerpus đều là một timpus. Sam là một zhorpus. Mọi rorpus đều là một vumpus. Mọi gerpus đều là một felpus. Mọi gerpus đều là một jelpus. Mọi wumpus đều là một zumpus. Mọi kerpus đều là một wumpus. Sam là một rorpus. Mọi rorpus đều là một grimpus. Mọi chorpus đều là một fompus. Mọi tumpus đều là một yerpus. Mọi chorpus đều là một timpus. Mọi shumpus đều là một kerpus. Mọi wumpus đều là một scrompus. Sally là một gerpus. Mọi felpus đều là một chorpus. Mọi timpus đều là một bompus. Mọi timpus đều là một fompus. Sally là scrompus hay vumpus?",
+        "gold_vi": "Sally là một scrompus.",
+        "cot_pred_vi": "Sally là một bompus.",
+        "coconut_pred_vi": "Sally là một scrompus."
       }
     ],
     "both_correct": [
@@ -93,7 +109,11 @@ window.DEMO_DATA = {
         "cot_correct": true,
         "coconut_correct": true,
         "cot_gen_tokens": 61,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Mọi zumpus đều là một timpus. Mọi jompus đều là một terpus. Eva là một sterpus. Eva là một zumpus. Max là một rorpus. Mọi timpus đều là một lorpus. Mọi jompus đều là một rorpus. Mọi tumpus đều là một terpus. Mọi sterpus đều là một zumpus. Mọi terpus đều là một gerpus. Tom là một storpus. Mọi zumpus đều là một jompus. Mọi sterpus đều là một timpus. Mọi storpus đều là một boompus. Tom là một boompus. Mọi timpus đều là một tumpus. Eva là boompus hay gerpus?",
+        "gold_vi": "Eva là một gerpus.",
+        "cot_pred_vi": "Eva là một gerpus.",
+        "coconut_pred_vi": "Eva là một gerpus."
       },
       {
         "id": "test-268",
@@ -106,7 +126,11 @@ window.DEMO_DATA = {
         "cot_correct": true,
         "coconut_correct": true,
         "cot_gen_tokens": 78,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Max là một bompus. Mọi wumpus đều là một lorpus. Mọi rorpus đều là một kerpus. Davis là một lempus. Mọi yimpus đều là một yerpus. Mọi gorpus đều là một bompus. Mọi shumpus đều là một wumpus. Mọi yimpus đều là một bompus. Davis là một zhorpus. Mọi shumpus đều là một rorpus. Rex là một rempus. Mọi yerpus đều là một bompus. Mọi rorpus đều là một wumpus. Mọi zhorpus đều là một shumpus. Mọi lorpus đều là một gwompus. Mọi yerpus đều là một gorpus. Mọi kerpus đều là một hilpus. Max là một yimpus. Rex là một wumpus. Max là một lempus. Davis là gwompus hay bompus?",
+        "gold_vi": "Davis là một gwompus.",
+        "cot_pred_vi": "Davis là một gwompus.",
+        "coconut_pred_vi": "Davis là một gwompus."
       },
       {
         "id": "test-219",
@@ -119,7 +143,11 @@ window.DEMO_DATA = {
         "cot_correct": true,
         "coconut_correct": true,
         "cot_gen_tokens": 41,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Stella là một lorpus. Mọi worpus đều là một fompus. Sally là một sterpus. Mọi worpus đều là một numpus. Mọi jompus đều là một bompus. Mọi yumpus đều là một gerpus. Max là một yumpus. Mọi fompus đều là một numpus. Eva là một yimpus. Max là một grimpus. Mọi fompus đều là một vumpus. Mọi fompus đều là một jompus. Mọi fompus đều là một bompus. Mọi numpus đều là một rompus. Mọi yumpus đều là một wumpus. Mọi jompus đều là một felpus. Mọi wumpus đều là một hilpus. Mọi lorpus đều là một numpus. Mọi fompus đều là một lorpus. Stella là một fompus. Stella là một worpus. Mọi yumpus đều là một grimpus. Max là hilpus hay rompus?",
+        "gold_vi": "Max là một hilpus.",
+        "cot_pred_vi": "Max là một hilpus.",
+        "coconut_pred_vi": "Max là một hilpus."
       },
       {
         "id": "test-475",
@@ -132,7 +160,11 @@ window.DEMO_DATA = {
         "cot_correct": true,
         "coconut_correct": true,
         "cot_gen_tokens": 103,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Mọi lempus đều là một lorpus. Mọi lempus đều là một chorpus. Mọi grimpus đều là một chorpus. Fae là một yerpus. Mọi numpus đều là một vumpus. Fae là một zhorpus. Max là một wumpus. Mọi wumpus đều là một lempus. Max là một rompus. Mọi dumpus đều là một boompus. Mọi grimpus đều là một vumpus. Mọi rompus đều là một chorpus. Mọi rompus đều là một wumpus. Mọi hilpus đều là một sterpus. Mọi rompus đều là một lempus. Mọi grimpus đều là một dumpus. Mọi yerpus đều là một jompus. Mọi yerpus đều là một quimpus. Mọi lempus đều là một numpus. Fae là một quimpus. Mọi wumpus đều là một grimpus. Mọi rompus đều là một jompus. Mọi quimpus đều là một hilpus. Max là zhorpus hay boompus?",
+        "gold_vi": "Max là một boompus.",
+        "cot_pred_vi": "Max là một boompus.",
+        "coconut_pred_vi": "Max là một boompus."
       }
     ],
     "only_cot": [
@@ -147,7 +179,11 @@ window.DEMO_DATA = {
         "cot_correct": true,
         "coconut_correct": false,
         "cot_gen_tokens": 60,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Sally là một boompus. Mọi jompus đều là một storpus. Mọi brimpus đều là một timpus. Mọi brimpus đều là một vumpus. Mọi boompus đều là một grimpus. Mọi timpus đều là một numpus. Mọi worpus đều là một brimpus. Sam là một timpus. Sally là một yimpus. Mọi quimpus đều là một dumpus. Mọi jompus đều là một quimpus. Sally là một gorpus. Mọi grimpus đều là một storpus. Mọi worpus đều là một timpus. Mọi gorpus đều là một yerpus. Mọi yerpus đều là một dumpus. Sam là một worpus. Mọi chorpus đều là một vumpus. Mọi worpus đều là một chorpus. Mọi jompus đều là một tumpus. Mọi brimpus đều là một chorpus. Mọi yimpus đều là một terpus. Sally là một jompus. Sally là dumpus hay numpus?",
+        "gold_vi": "Sally là một dumpus.",
+        "cot_pred_vi": "Sally là một dumpus.",
+        "coconut_pred_vi": "Sally là một numpus."
       },
       {
         "id": "test-185",
@@ -160,7 +196,11 @@ window.DEMO_DATA = {
         "cot_correct": true,
         "coconut_correct": false,
         "cot_gen_tokens": 50,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Mọi scrompus đều là một impus. Mọi vumpus đều là một scrompus. Fae là một yerpus. Mọi worpus đều là một kerpus. Wren là một vumpus. Fae là một chorpus. Mọi scrompus đều là một terpus. Mọi scrompus đều là một yumpus. Mọi worpus đều là một jelpus. Mọi yerpus đều là một sterpus. Wren là một zumpus. Mọi hilpus đều là một sterpus. Mọi yimpus đều là một worpus. Mọi worpus đều là một yumpus. Mọi hilpus đều là một numpus. Mọi yimpus đều là một vumpus. Fae là một hilpus. Mọi rempus đều là một vumpus. Mọi terpus đều là một impus. Mọi yerpus đều là một chorpus. Mọi chorpus đều là một hilpus. Wren là một rempus. Mọi yimpus đều là một rempus. Wren là một yimpus. Mọi yimpus đều là một boompus. Wren là numpus hay impus?",
+        "gold_vi": "Wren là một impus.",
+        "cot_pred_vi": "Wren là một impus.",
+        "coconut_pred_vi": "Wren là một numpus."
       },
       {
         "id": "test-151",
@@ -173,7 +213,11 @@ window.DEMO_DATA = {
         "cot_correct": true,
         "coconut_correct": false,
         "cot_gen_tokens": 39,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Mọi yumpus đều là một lorpus. Mọi lorpus đều là một felpus. Mọi gorpus đều là một lempus. Mọi vumpus đều là một sterpus. Mọi wumpus đều là một storpus. Mọi sterpus đều là một lempus. Mọi vumpus đều là một timpus. Fae là một rompus. Rex là một vumpus. Rex là một scrompus. Polly là một worpus. Mọi timpus đều là một lempus. Mọi scrompus đều là một lempus. Mọi hilpus đều là một storpus. Mọi timpus đều là một sterpus. Mọi vumpus đều là một lempus. Mọi scrompus đều là một timpus. Mọi timpus đều là một worpus. Mọi wumpus đều là một kerpus. Polly là một wumpus. Mọi timpus đều là một impus. Mọi vumpus đều là một scrompus. Mọi timpus đều là một gorpus. Mọi gorpus đều là một yumpus. Polly là một hilpus. Rex là felpus hay storpus?",
+        "gold_vi": "Rex là một felpus.",
+        "cot_pred_vi": "Rex là một felpus.",
+        "coconut_pred_vi": "Rex là một storpus."
       },
       {
         "id": "test-58",
@@ -186,7 +230,11 @@ window.DEMO_DATA = {
         "cot_correct": true,
         "coconut_correct": false,
         "cot_gen_tokens": 50,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Mọi chorpus đều là một rompus. Rex là một quimpus. Mọi lempus đều là một tumpus. Wren là một lempus. Mọi yimpus đều là một rempus. Wren là một yimpus. Rex là một storpus. Mọi zumpus đều là một scrompus. Mọi fompus đều là một zumpus. Mọi fompus đều là một chorpus. Mọi quimpus đều là một scrompus. Rex là một hilpus. Mọi yimpus đều là một rorpus. Mọi storpus đều là một shumpus. Wren là một jompus. Mọi chorpus đều là một felpus. Mọi rempus đều là một jompus. Mọi shumpus đều là một felpus. Mọi quimpus đều là một storpus. Mọi zumpus đều là một terpus. Mọi fompus đều là một storpus. Mọi quimpus đều là một felpus. Rex là một rompus. Rex là một fompus. Mọi fompus đều là một shumpus. Mọi fompus đều là một wumpus. Rex là terpus hay tumpus?",
+        "gold_vi": "Rex là một terpus.",
+        "cot_pred_vi": "Rex là một terpus.",
+        "coconut_pred_vi": "Rex là một tumpus."
       }
     ],
     "both_wrong": [
@@ -201,7 +249,11 @@ window.DEMO_DATA = {
         "cot_correct": false,
         "coconut_correct": false,
         "cot_gen_tokens": 41,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Wren là một bompus. Mọi rorpus đều là một lempus. Mọi jompus đều là một zumpus. Mọi kerpus đều là một zhorpus. Mọi zumpus đều là một felpus. Oliver là một terpus. Mọi rorpus đều là một kerpus. Mọi jompus đều là một terpus. Mọi jompus đều là một boompus. Mọi chorpus đều là một timpus. Mọi jompus đều là một bompus. Wren là một chorpus. Davis là một lempus. Mọi timpus đều là một gerpus. Wren là một rompus. Mọi zumpus đều là một boompus. Mọi rompus đều là một chorpus. Mọi lempus đều là một kerpus. Mọi rompus đều là một jompus. Mọi boompus đều là một timpus. Davis là một lorpus. Davis là một rorpus. Mọi chorpus đều là một bompus. Mọi rompus đều là một bompus. Mọi boompus đều là một felpus. Mọi boompus đều là một tumpus. Mọi zumpus đều là một vumpus. Davis là một kerpus. Wren là zhorpus hay felpus?",
+        "gold_vi": "Wren là một felpus.",
+        "cot_pred_vi": "Wren là một gerpus.",
+        "coconut_pred_vi": "Wren là một zhorpus."
       },
       {
         "id": "test-49",
@@ -214,7 +266,11 @@ window.DEMO_DATA = {
         "cot_correct": false,
         "coconut_correct": false,
         "cot_gen_tokens": 41,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Rex là một hilpus. Mọi jelpus đều là một storpus. Mọi scrompus đều là một yumpus. Mọi hilpus đều là một kerpus. Mọi hilpus đều là một tumpus. Mọi scrompus đều là một kerpus. Mọi dumpus đều là một scrompus. Rex là một scrompus. Polly là một gorpus. Rex là một wumpus. Mọi wumpus đều là một yumpus. Polly là một chorpus. Mọi sterpus đều là một gwompus. Mọi dumpus đều là một yumpus. Mọi gwompus đều là một jompus. Polly là một jelpus. Sam là một zhorpus. Mọi lempus đều là một yumpus. Mọi dumpus đều là một wumpus. Mọi jelpus đều là một chorpus. Mọi rempus đều là một bompus. Mọi dumpus đều là một sterpus. Mọi storpus đều là một rempus. Rex là một lempus. Rex là một dumpus. Mọi gorpus đều là một jelpus. Polly là một rempus. Mọi jelpus đều là một rempus. Mọi yumpus đều là một felpus. Polly là một rorpus. Mọi tumpus đều là một lempus. Rex là jompus hay rorpus?",
+        "gold_vi": "Rex là một jompus.",
+        "cot_pred_vi": "Rex là một felpus.",
+        "coconut_pred_vi": "Rex là một rorpus."
       },
       {
         "id": "test-144",
@@ -227,7 +283,11 @@ window.DEMO_DATA = {
         "cot_correct": false,
         "coconut_correct": false,
         "cot_gen_tokens": 75,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Mọi dumpus đều là một kerpus. Mọi dumpus đều là một wumpus. Mọi yerpus đều là một zumpus. Mọi hilpus đều là một dumpus. Mọi lempus đều là một worpus. Mọi rorpus đều là một jompus. Mọi grimpus đều là một lorpus. Mọi wumpus đều là một rorpus. Mọi gwompus đều là một lempus. Mọi kerpus đều là một yumpus. Fae là một numpus. Bob là một numpus. Mọi dumpus đều là một brimpus. Gabriel là một dumpus. Mọi dumpus đều là một grimpus. Gabriel là một sterpus. Mọi hilpus đều là một yumpus. Gabriel là một hilpus. Mọi rorpus đều là một gwompus. Mọi yumpus đều là một sterpus. Mọi worpus đều là một lorpus. Mọi wumpus đều là một gwompus. Mọi kerpus đều là một lempus. Mọi wumpus đều là một kerpus. Mọi wumpus đều là một jompus. Mọi yumpus đều là một grimpus. Stella là một yerpus. Stella là một scrompus. Mọi gwompus đều là một worpus. Mọi scrompus đều là một yerpus. Gabriel là jompus hay zumpus?",
+        "gold_vi": "Gabriel là một jompus.",
+        "cot_pred_vi": "Gabriel là một lorpus.",
+        "coconut_pred_vi": "Gabriel là một zumpus."
       },
       {
         "id": "test-246",
@@ -240,7 +300,11 @@ window.DEMO_DATA = {
         "cot_correct": false,
         "coconut_correct": false,
         "cot_gen_tokens": 39,
-        "coconut_latent_steps": 6
+        "coconut_latent_steps": 6,
+        "question_vi": "Mọi felpus đều là một zumpus. Mọi felpus đều là một yumpus. Mọi numpus đều là một boompus. Mọi tumpus đều là một fompus. Polly là một quimpus. Mọi fompus đều là một dumpus. Mọi terpus đều là một zhorpus. Polly là một terpus. Mọi terpus đều là một quimpus. Mọi zhorpus đều là một jelpus. Mọi boompus đều là một yumpus. Mọi zhorpus đều là một rempus. Mọi zumpus đều là một dumpus. Mọi quimpus đều là một zhorpus. Sam là một rompus. Mọi numpus đều là một yumpus. Mọi rempus đều là một wumpus. Mọi impus đều là một vumpus. Rex là một vumpus. Rex là một numpus. Mọi quimpus đều là một rempus. Mọi rompus đều là một yumpus. Mọi numpus đều là một tumpus. Mọi tumpus đều là một gerpus. Mọi numpus đều là một rompus. Mọi felpus đều là một wumpus. Mọi felpus đều là một gerpus. Rex là một impus. Mọi rompus đều là một wumpus. Polly là một impus. Mọi boompus đều là một felpus. Rex là dumpus hay jelpus?",
+        "gold_vi": "Rex là một dumpus.",
+        "cot_pred_vi": "Rex là một gerpus.",
+        "coconut_pred_vi": "Rex là một jelpus."
       }
     ]
   }

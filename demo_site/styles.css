@@ -463,6 +463,23 @@ main,
   font-family: var(--font-mono);
 }
 
+.vi-label {
+  margin-top: 0.85rem !important;
+  color: var(--coconut) !important;
+}
+
+pre.vi {
+  background: #eef6f3;
+  border-color: #b7d7cd;
+}
+
+.vi-inline {
+  margin-top: 0.35rem !important;
+  font-weight: 500 !important;
+  color: var(--muted);
+  font-family: var(--font-body) !important;
+}
+
 pre {
   margin: 0;
   white-space: pre-wrap;

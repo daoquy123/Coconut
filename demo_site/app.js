@@ -136,15 +136,25 @@
             : "Cả hai sai";
     document.getElementById("sample-verdict").textContent = verdict;
     document.getElementById("sample-question").textContent = s.question;
+    document.getElementById("sample-question-vi").textContent =
+      s.question_vi || "(chưa có bản dịch)";
     document.getElementById("sample-gold").textContent = s.gold;
+    document.getElementById("sample-gold-vi").textContent = s.gold_vi
+      ? `Tiếng Việt: ${s.gold_vi}`
+      : "";
 
     const cotPred = document.getElementById("sample-cot-pred");
-    cotPred.textContent = s.cot_pred + (s.cot_correct ? " (đúng)" : " (sai)");
+    const cotExtra = s.cot_pred_vi ? ` · ${s.cot_pred_vi}` : "";
+    cotPred.textContent =
+      s.cot_pred + (s.cot_correct ? " (đúng)" : " (sai)") + cotExtra;
     cotPred.className = "pred " + mark(s.cot_correct);
 
     const cocoPred = document.getElementById("sample-coconut-pred");
+    const cocoExtra = s.coconut_pred_vi ? ` · ${s.coconut_pred_vi}` : "";
     cocoPred.textContent =
-      s.coconut_pred + (s.coconut_correct ? " (đúng)" : " (sai)");
+      s.coconut_pred +
+      (s.coconut_correct ? " (đúng)" : " (sai)") +
+      cocoExtra;
     cocoPred.className = "pred " + mark(s.coconut_correct);
 
     document.getElementById("sample-cot-raw").textContent = s.cot_raw;
