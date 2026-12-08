@@ -20,6 +20,7 @@
     </p>
     <div class="hero-actions">
       <a class="btn primary" href="#explorer">Xem câu demo</a>
+      <a class="btn ghost" href="#examples">Ví dụ train / val</a>
       <a class="btn ghost" href="#data-split">Chia tập dữ liệu</a>
       <a class="btn ghost" href="#scores">Xem số liệu</a>
     </div>
@@ -89,6 +90,34 @@
         <li>Gán stable_id dạng train-i / valid-i / test-i. Overlap câu hỏi giữa các split = 0.</li>
         <li>CoT và Coconut train trên cùng file data/budget_3k/prosqa_train.json.</li>
       </ol>
+    </section>
+
+    <section id="examples" class="section">
+      <h2>Ví dụ train và validation</h2>
+      <p class="section-note">Mẫu thật từ data/budget_3k (kèm đáp án và các bước giải dùng khi train CoT). Test demo nằm ở phần dưới.</p>
+      <div class="filters" id="example-filters" role="tablist" aria-label="Train hoặc validation"></div>
+      <div class="id-list" id="example-ids"></div>
+      <article class="sample" id="example-panel" hidden>
+        <header class="sample-head">
+          <h3 id="example-id"></h3>
+          <p class="sample-verdict" id="example-meta"></p>
+        </header>
+        <div class="sample-block">
+          <h4>Đề (tiếng Anh)</h4>
+          <pre id="example-question"></pre>
+          <h4 class="vi-label">Bản dịch</h4>
+          <pre id="example-question-vi" class="vi"></pre>
+        </div>
+        <div class="sample-block gold">
+          <h4>Đáp án</h4>
+          <p id="example-answer"></p>
+          <p id="example-answer-vi" class="vi-inline"></p>
+        </div>
+        <div class="sample-block">
+          <h4>Các bước giải (gold steps)</h4>
+          <ol id="example-steps" class="step-list"></ol>
+        </div>
+      </article>
     </section>
 
     <section id="scores" class="section">
@@ -182,7 +211,7 @@
     <p>Repo <a id="repo-link" href="https://github.com/daoquy123/Coconut">daoquy123/Coconut</a> · Bài gốc Hao et al. arXiv:2412.06769v3</p>
   </footer>
 
-  <script src="data.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

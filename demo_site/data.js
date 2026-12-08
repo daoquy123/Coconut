@@ -307,5 +307,131 @@ window.DEMO_DATA = {
         "coconut_pred_vi": "Rex là một jelpus."
       }
     ]
+  },
+  "examples": {
+    "train": [
+      {
+        "id": "train-7246",
+        "question": "Every rompus is a felpus. Every gwompus is a zhorpus. Every zumpus is a impus. Every zhorpus is a wumpus. Wren is a impus. Bob is a hilpus. Every grimpus is a yimpus. Sam is a gwompus. Wren is a dumpus. Davis is a tumpus. Every grimpus is a worpus. Every yimpus is a rompus. Max is a zhorpus. Every yerpus is a rempus. Every wumpus is a yerpus. Sam is a boompus. Every yimpus is a impus. Every dumpus is a grimpus. Every rompus is a zumpus. Every dumpus is a zumpus. Is Sam a rempus or worpus?",
+        "question_vi": "Mọi rompus đều là một felpus. Mọi gwompus đều là một zhorpus. Mọi zumpus đều là một impus. Mọi zhorpus đều là một wumpus. Wren là một impus. Bob là một hilpus. Mọi grimpus đều là một yimpus. Sam là một gwompus. Wren là một dumpus. Davis là một tumpus. Mọi grimpus đều là một worpus. Mọi yimpus đều là một rompus. Max là một zhorpus. Mọi yerpus đều là một rempus. Mọi wumpus đều là một yerpus. Sam là một boompus. Mọi yimpus đều là một impus. Mọi dumpus đều là một grimpus. Mọi rompus đều là một zumpus. Mọi dumpus đều là một zumpus. Sam là rempus hay worpus?",
+        "answer": "Sam is a rempus.",
+        "answer_vi": "Sam là một rempus.",
+        "n_steps": 5,
+        "steps": [
+          "Sam is a gwompus.",
+          "Every gwompus is a zhorpus.",
+          "Every zhorpus is a wumpus.",
+          "Every wumpus is a yerpus.",
+          "Every yerpus is a rempus."
+        ],
+        "steps_vi": [
+          "Sam là một gwompus.",
+          "Mọi gwompus đều là một zhorpus.",
+          "Mọi zhorpus đều là một wumpus.",
+          "Mọi wumpus đều là một yerpus.",
+          "Mọi yerpus đều là một rempus."
+        ]
+      },
+      {
+        "id": "train-8456",
+        "question": "Every worpus is a rorpus. Sam is a chorpus. Sam is a zumpus. Every impus is a storpus. Every zumpus is a chorpus. Every worpus is a impus. Sam is a gorpus. Eva is a hilpus. Every zumpus is a impus. Every worpus is a jompus. Polly is a sterpus. Polly is a tumpus. Every hilpus is a rempus. Every hilpus is a tumpus. Every brimpus is a gwompus. Every chorpus is a worpus. Every hilpus is a wumpus. Eva is a lorpus. Every tumpus is a brimpus. Bob is a tumpus. Eva is a dumpus. Eva is a rempus. Is Eva a gorpus or gwompus?",
+        "question_vi": "Mọi worpus đều là một rorpus. Sam là một chorpus. Sam là một zumpus. Mọi impus đều là một storpus. Mọi zumpus đều là một chorpus. Mọi worpus đều là một impus. Sam là một gorpus. Eva là một hilpus. Mọi zumpus đều là một impus. Mọi worpus đều là một jompus. Polly là một sterpus. Polly là một tumpus. Mọi hilpus đều là một rempus. Mọi hilpus đều là một tumpus. Mọi brimpus đều là một gwompus. Mọi chorpus đều là một worpus. Mọi hilpus đều là một wumpus. Eva là một lorpus. Mọi tumpus đều là một brimpus. Bob là một tumpus. Eva là một dumpus. Eva là một rempus. Eva là gorpus hay gwompus?",
+        "answer": "Eva is a gwompus.",
+        "answer_vi": "Eva là một gwompus.",
+        "n_steps": 4,
+        "steps": [
+          "Eva is a hilpus.",
+          "Every hilpus is a tumpus.",
+          "Every tumpus is a brimpus.",
+          "Every brimpus is a gwompus."
+        ],
+        "steps_vi": [
+          "Eva là một hilpus.",
+          "Mọi hilpus đều là một tumpus.",
+          "Mọi tumpus đều là một brimpus.",
+          "Mọi brimpus đều là một gwompus."
+        ]
+      },
+      {
+        "id": "train-13003",
+        "question": "Every numpus is a yumpus. Every scrompus is a jompus. Every brimpus is a kerpus. Every storpus is a worpus. Davis is a yumpus. Sally is a scrompus. Sally is a gerpus. Every brimpus is a tumpus. Every gerpus is a scrompus. Every zhorpus is a storpus. Davis is a felpus. Davis is a zhorpus. Davis is a numpus. Every storpus is a yimpus. Every felpus is a jelpus. Every gerpus is a tumpus. Every numpus is a storpus. Every storpus is a brimpus. Every numpus is a jelpus. Every yumpus is a jelpus. Is Davis a jompus or kerpus?",
+        "question_vi": "Mọi numpus đều là một yumpus. Mọi scrompus đều là một jompus. Mọi brimpus đều là một kerpus. Mọi storpus đều là một worpus. Davis là một yumpus. Sally là một scrompus. Sally là một gerpus. Mọi brimpus đều là một tumpus. Mọi gerpus đều là một scrompus. Mọi zhorpus đều là một storpus. Davis là một felpus. Davis là một zhorpus. Davis là một numpus. Mọi storpus đều là một yimpus. Mọi felpus đều là một jelpus. Mọi gerpus đều là một tumpus. Mọi numpus đều là một storpus. Mọi storpus đều là một brimpus. Mọi numpus đều là một jelpus. Mọi yumpus đều là một jelpus. Davis là jompus hay kerpus?",
+        "answer": "Davis is a kerpus.",
+        "answer_vi": "Davis là một kerpus.",
+        "n_steps": 4,
+        "steps": [
+          "Davis is a numpus.",
+          "Every numpus is a storpus.",
+          "Every storpus is a brimpus.",
+          "Every brimpus is a kerpus."
+        ],
+        "steps_vi": [
+          "Davis là một numpus.",
+          "Mọi numpus đều là một storpus.",
+          "Mọi storpus đều là một brimpus.",
+          "Mọi brimpus đều là một kerpus."
+        ]
+      }
+    ],
+    "valid": [
+      {
+        "id": "valid-179",
+        "question": "Every lempus is a rompus. Every yerpus is a timpus. Every dumpus is a scrompus. Every lempus is a yerpus. Davis is a felpus. Polly is a lempus. Davis is a impus. Every lempus is a scrompus. Every felpus is a worpus. Every gwompus is a chorpus. Sally is a timpus. Every brimpus is a rempus. Wren is a timpus. Every yerpus is a brimpus. Davis is a jompus. Every rompus is a brimpus. Eva is a rompus. Every dumpus is a timpus. Polly is a yerpus. Bob is a storpus. Every rompus is a dumpus. Every felpus is a gwompus. Is Polly a worpus or rempus?",
+        "question_vi": "Mọi lempus đều là một rompus. Mọi yerpus đều là một timpus. Mọi dumpus đều là một scrompus. Mọi lempus đều là một yerpus. Davis là một felpus. Polly là một lempus. Davis là một impus. Mọi lempus đều là một scrompus. Mọi felpus đều là một worpus. Mọi gwompus đều là một chorpus. Sally là một timpus. Mọi brimpus đều là một rempus. Wren là một timpus. Mọi yerpus đều là một brimpus. Davis là một jompus. Mọi rompus đều là một brimpus. Eva là một rompus. Mọi dumpus đều là một timpus. Polly là một yerpus. Bob là một storpus. Mọi rompus đều là một dumpus. Mọi felpus đều là một gwompus. Polly là worpus hay rempus?",
+        "answer": "Polly is a rempus.",
+        "answer_vi": "Polly là một rempus.",
+        "n_steps": 3,
+        "steps": [
+          "Polly is a yerpus.",
+          "Every yerpus is a brimpus.",
+          "Every brimpus is a rempus."
+        ],
+        "steps_vi": [
+          "Polly là một yerpus.",
+          "Mọi yerpus đều là một brimpus.",
+          "Mọi brimpus đều là một rempus."
+        ]
+      },
+      {
+        "id": "valid-263",
+        "question": "Every storpus is a chorpus. Every storpus is a scrompus. Rex is a storpus. Sally is a kerpus. Every hilpus is a kerpus. Every chorpus is a gorpus. Sally is a terpus. Jack is a lempus. Every hilpus is a rompus. Every timpus is a vumpus. Rex is a gorpus. Every vumpus is a bompus. Every terpus is a hilpus. Rex is a wumpus. Every terpus is a impus. Every scrompus is a worpus. Every timpus is a rompus. Every storpus is a wumpus. Every worpus is a rorpus. Every chorpus is a scrompus. Every hilpus is a timpus. Every scrompus is a rorpus. Is Sally a wumpus or bompus?",
+        "question_vi": "Mọi storpus đều là một chorpus. Mọi storpus đều là một scrompus. Rex là một storpus. Sally là một kerpus. Mọi hilpus đều là một kerpus. Mọi chorpus đều là một gorpus. Sally là một terpus. Jack là một lempus. Mọi hilpus đều là một rompus. Mọi timpus đều là một vumpus. Rex là một gorpus. Mọi vumpus đều là một bompus. Mọi terpus đều là một hilpus. Rex là một wumpus. Mọi terpus đều là một impus. Mọi scrompus đều là một worpus. Mọi timpus đều là một rompus. Mọi storpus đều là một wumpus. Mọi worpus đều là một rorpus. Mọi chorpus đều là một scrompus. Mọi hilpus đều là một timpus. Mọi scrompus đều là một rorpus. Sally là wumpus hay bompus?",
+        "answer": "Sally is a bompus.",
+        "answer_vi": "Sally là một bompus.",
+        "n_steps": 5,
+        "steps": [
+          "Sally is a terpus.",
+          "Every terpus is a hilpus.",
+          "Every hilpus is a timpus.",
+          "Every timpus is a vumpus.",
+          "Every vumpus is a bompus."
+        ],
+        "steps_vi": [
+          "Sally là một terpus.",
+          "Mọi terpus đều là một hilpus.",
+          "Mọi hilpus đều là một timpus.",
+          "Mọi timpus đều là một vumpus.",
+          "Mọi vumpus đều là một bompus."
+        ]
+      },
+      {
+        "id": "valid-77",
+        "question": "Oliver is a storpus. Every storpus is a quimpus. Every bompus is a worpus. Every bompus is a yimpus. Davis is a rempus. Every rorpus is a vumpus. Every quimpus is a kerpus. Every bompus is a felpus. Every worpus is a yimpus. Every felpus is a yimpus. Every gorpus is a lempus. Every rorpus is a bompus. Sam is a rorpus. Oliver is a gorpus. Every gorpus is a storpus. Every lempus is a quimpus. Every bompus is a yumpus. Every worpus is a yumpus. Every lempus is a storpus. Every terpus is a rorpus. Sam is a terpus. Oliver is a lempus. Oliver is a boompus. Is Sam a kerpus or yimpus?",
+        "question_vi": "Oliver là một storpus. Mọi storpus đều là một quimpus. Mọi bompus đều là một worpus. Mọi bompus đều là một yimpus. Davis là một rempus. Mọi rorpus đều là một vumpus. Mọi quimpus đều là một kerpus. Mọi bompus đều là một felpus. Mọi worpus đều là một yimpus. Mọi felpus đều là một yimpus. Mọi gorpus đều là một lempus. Mọi rorpus đều là một bompus. Sam là một rorpus. Oliver là một gorpus. Mọi gorpus đều là một storpus. Mọi lempus đều là một quimpus. Mọi bompus đều là một yumpus. Mọi worpus đều là một yumpus. Mọi lempus đều là một storpus. Mọi terpus đều là một rorpus. Sam là một terpus. Oliver là một lempus. Oliver là một boompus. Sam là kerpus hay yimpus?",
+        "answer": "Sam is a yimpus.",
+        "answer_vi": "Sam là một yimpus.",
+        "n_steps": 3,
+        "steps": [
+          "Sam is a rorpus.",
+          "Every rorpus is a bompus.",
+          "Every bompus is a yimpus."
+        ],
+        "steps_vi": [
+          "Sam là một rorpus.",
+          "Mọi rorpus đều là một bompus.",
+          "Mọi bompus đều là một yimpus."
+        ]
+      }
+    ]
   }
 };

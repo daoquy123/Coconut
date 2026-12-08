@@ -179,4 +179,91 @@
 
   renderFilters();
   renderIds();
+
+  // Train / validation example browser
+  const examples = data.examples || {};
+  const exFilters = document.getElementById("example-filters");
+  const exIds = document.getElementById("example-ids");
+  const exPanel = document.getElementById("example-panel");
+  let activeExSplit = examples.train ? "train" : Object.keys(examples)[0];
+  let activeExId = null;
+
+  const splitLabels = { train: "Train", valid: "Validation" };
+
+  function renderExFilters() {
+    if (!exFilters) return;
+    exFilters.innerHTML = Object.keys(examples)
+      .map(
+        (key) => `
+      <button type="button" class="filter-btn" data-ex-split="${key}"
+        aria-selected="${key === activeExSplit}">${splitLabels[key] || key}</button>`
+      )
+      .join("");
+  }
+
+  function renderExIds() {
+    if (!exIds || !exPanel) return;
+    const items = examples[activeExSplit] || [];
+    if (!items.length) {
+      exIds.innerHTML = "<p class='section-note'>Không có ví dụ.</p>";
+      exPanel.hidden = true;
+      return;
+    }
+    if (!items.some((x) => x.id === activeExId)) {
+      activeExId = items[0].id;
+    }
+    exIds.innerHTML = items
+      .map((x) => {
+        const current = x.id === activeExId ? ' aria-current="true"' : "";
+        return `<button type="button" class="id-btn" data-ex-id="${x.id}"${current}>${x.id}</button>`;
+      })
+      .join("");
+    showExample(items.find((x) => x.id === activeExId));
+  }
+
+  function showExample(x) {
+    if (!x) {
+      exPanel.hidden = true;
+      return;
+    }
+    exPanel.hidden = false;
+    document.getElementById("example-id").textContent = x.id;
+    document.getElementById("example-meta").textContent =
+      `${splitLabels[activeExSplit] || activeExSplit} · ${x.n_steps} bước giải`;
+    document.getElementById("example-question").textContent = x.question;
+    document.getElementById("example-question-vi").textContent =
+      x.question_vi || "";
+    document.getElementById("example-answer").textContent = x.answer;
+    document.getElementById("example-answer-vi").textContent = x.answer_vi
+      ? `Tiếng Việt: ${x.answer_vi}`
+      : "";
+    const stepsEl = document.getElementById("example-steps");
+    const steps = x.steps || [];
+    const stepsVi = x.steps_vi || [];
+    stepsEl.innerHTML = steps
+      .map((step, i) => {
+        const vi = stepsVi[i] ? `<span class="step-vi">${stepsVi[i]}</span>` : "";
+        return `<li>${step}${vi}</li>`;
+      })
+      .join("");
+  }
+
+  if (exFilters && exIds) {
+    exFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ex-split]");
+      if (!btn) return;
+      activeExSplit = btn.dataset.exSplit;
+      activeExId = null;
+      renderExFilters();
+      renderExIds();
+    });
+    exIds.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ex-id]");
+      if (!btn) return;
+      activeExId = btn.dataset.exId;
+      renderExIds();
+    });
+    renderExFilters();
+    renderExIds();
+  }
 })();
