@@ -433,5 +433,25 @@ window.DEMO_DATA = {
         ]
       }
     ]
+  },
+  "methods": {
+    "nocot": {
+      "label": "Cơ bản (no-CoT)",
+      "correct": 313,
+      "total": 500,
+      "accuracy": 0.626
+    },
+    "cot": {
+      "label": "CoT",
+      "correct": 347,
+      "total": 500,
+      "accuracy": 0.694
+    },
+    "coconut": {
+      "label": "Coconut",
+      "correct": 367,
+      "total": 500,
+      "accuracy": 0.734
+    }
   }
 };

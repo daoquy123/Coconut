@@ -10,26 +10,33 @@
 
   const t = data.table;
   const testN = data.meta.test_n || 500;
-  const cotAcc = (t.cot_correct_total / testN) * 100;
-  const coconutAcc = (t.coconut_correct_total / testN) * 100;
+  const methods = data.methods || {};
+  const nocotCorrect = methods.nocot?.correct ?? 0;
+  const cotCorrect = methods.cot?.correct ?? t.cot_correct_total;
+  const coconutCorrect = methods.coconut?.correct ?? t.coconut_correct_total;
+  const nocotAcc = (nocotCorrect / testN) * 100;
+  const cotAcc = (cotCorrect / testN) * 100;
+  const coconutAcc = (coconutCorrect / testN) * 100;
 
   const pct = (x) =>
     x.toLocaleString("vi-VN", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + "%";
 
+  document.getElementById("nocot-acc").textContent = pct(nocotAcc);
   document.getElementById("cot-acc").textContent = pct(cotAcc);
   document.getElementById("coconut-acc").textContent = pct(coconutAcc);
-  document.getElementById("cot-frac").textContent =
-    `${t.cot_correct_total} / ${testN}`;
+  document.getElementById("nocot-frac").textContent = `${nocotCorrect} / ${testN}`;
+  document.getElementById("cot-frac").textContent = `${cotCorrect} / ${testN}`;
   document.getElementById("coconut-frac").textContent =
-    `${t.coconut_correct_total} / ${testN}`;
+    `${coconutCorrect} / ${testN}`;
 
   requestAnimationFrame(() => {
+    document.getElementById("bar-nocot").style.width = `${nocotAcc}%`;
     document.getElementById("bar-cot").style.width = `${cotAcc}%`;
     document.getElementById("bar-coconut").style.width = `${coconutAcc}%`;
   });
 
   document.getElementById("delta-line").textContent =
-    `Coconut hơn CoT ${t.only_coconut_minus_only_cot} câu đúng (+${(coconutAcc - cotAcc).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} điểm phần trăm) trên cùng tập test.`;
+    `Thứ tự trên cùng test 500: Cơ bản ${pct(nocotAcc)} < CoT ${pct(cotAcc)} < Coconut ${pct(coconutAcc)}. Coconut hơn CoT ${coconutCorrect - cotCorrect} câu (+${(coconutAcc - cotAcc).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} pp); CoT hơn cơ bản ${cotCorrect - nocotCorrect} câu.`;
 
   const groups = [
     { key: "both_correct", label: "Cả hai đúng", n: t.both_correct },

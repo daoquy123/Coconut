@@ -300,8 +300,11 @@ main,
   font-size: 0.95rem;
 }
 
+.method.nocot { color: #5a6a78; }
 .method.cot { color: var(--cot); }
 .method.coconut { color: var(--coconut); }
+
+.fill-nocot { background: linear-gradient(90deg, #8a97a3, #5a6a78); }
 
 .score-num {
   font-family: var(--font-display);

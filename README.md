@@ -50,11 +50,13 @@ python scripts/run_budget_pipeline.py --target-hours 8 --max-hours 9.5
 
 ## Kết quả chính (test 500 câu)
 
+Cơ bản (no-CoT): 313 trên 500, accuracy 62,6%. Nguồn results/summary.csv và results/predictions_nocot.jsonl.
+
 CoT: 347 trên 500, accuracy 69,4%. Nguồn results/summary.csv và results/predictions_cot.jsonl.
 
 Coconut: 367 trên 500, accuracy 73,4%. Nguồn results/summary.csv và results/predictions_coconut.jsonl.
 
-Chênh lệch Coconut trừ CoT: cộng 20 câu, cộng 4,0 điểm phần trăm. Nguồn results/contingency_four_groups.json.
+Thứ tự: cơ bản < CoT < Coconut. CoT hơn cơ bản 34 câu. Coconut hơn CoT 20 câu (+4,0 điểm phần trăm). Nguồn results/contingency_four_groups.json.
 
 Bốn nhóm ghép theo ID: cả hai đúng 257, chỉ CoT đúng 90, chỉ Coconut đúng 110, cả hai sai 43. McNemar exact two-sided p khoảng 0,179.
 
@@ -104,4 +106,6 @@ Paper Bảng 1 CoT ProsQA: 77,5% cộng trừ 1,9. Nhóm (budget 3k, 16 epoch m�
 
 Paper Bảng 1 Coconut ProsQA: 97,0% cộng trừ 0,3. Nhóm: 73,4% (367 trên 500).
 
-Paper chênh lệch: cộng 19,5 điểm phần trăm. Nhóm: cộng 4,0 điểm phần trăm.
+Nhóm thêm baseline cơ bản (no-CoT): 62,6% (313 trên 500).
+
+Paper chênh lệch Coconut trừ CoT: cộng 19,5 điểm phần trăm. Nhóm: cộng 4,0 điểm phần trăm.
