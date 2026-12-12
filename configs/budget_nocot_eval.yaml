@@ -1,0 +1,32 @@
+project: httm-coconut
+save_path: runs
+name: budget_nocot_3k_eval
+
+only_eval: True
+
+coconut: False
+cot: False
+no_thoughts: False
+no_cot: True
+
+c_thought: 0
+epochs_per_stage: 1
+max_latent_stage: 0
+pad_latent_to_max: True
+
+save_only_improve: True
+uniform_prob: 0.0
+model_id: openai-community/gpt2
+load_model_path: runs/budget_nocot_3k_seed0/checkpoint_best
+seed: 0
+resume: 0
+bf16: False
+train_path: data/budget_3k/prosqa_train.json
+val_path: data/budget_3k/prosqa_test.json
+reset_optimizer: False
+batch_size_training: 4
+debug: False
+gradient_accumulation_steps: 1
+num_epochs: 1
+lr: !!float "1e-4"
+weight_decay: 0.01
