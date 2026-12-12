@@ -58,6 +58,14 @@ Coconut: 367 trên 500, accuracy 73,4%. Nguồn results/summary.csv và results/
 
 Thứ tự: cơ bản < CoT < Coconut. CoT hơn cơ bản 34 câu. Coconut hơn CoT 20 câu (+4,0 điểm phần trăm). Nguồn results/contingency_four_groups.json.
 
+Khác nhau đầu vào (cùng đề, khác chuỗi học/sinh):
+
+Cơ bản (no-CoT): train = đề + đáp án; test chỉ đưa đề.
+
+CoT: train = đề + các bước chữ + đáp án; test chỉ đưa đề, mô hình tự sinh bước rồi đáp án.
+
+Coconut: train thay dần bước chữ bằng token latent; test stage 6 đưa đề kèm start-latent, 6 latent, end-latent rồi sinh đáp án. Chi tiết trên demo_site mục Khác nhau đầu vào.
+
 Bốn nhóm ghép theo ID: cả hai đúng 257, chỉ CoT đúng 90, chỉ Coconut đúng 110, cả hai sai 43. McNemar exact two-sided p khoảng 0,179.
 
 Bằng chứng gom sẵn trong report_evidence.md và report_package_budget_3k.zip (không chứa checkpoint).
