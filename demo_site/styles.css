@@ -318,6 +318,19 @@ main,
   margin-top: 0.75rem;
 }
 
+.prompt-full {
+  margin-top: 0.85rem;
+  max-height: 420px;
+  overflow: auto;
+  font-size: 0.8rem;
+}
+
+.code-snip {
+  background: #15202b;
+  color: #e7eee9;
+  border-color: #15202b;
+}
+
 @media (max-width: 900px) {
   .prompt-grid {
     grid-template-columns: 1fr;

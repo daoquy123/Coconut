@@ -156,102 +156,43 @@
     </section>
 
     <section id="prompts" class="section">
-      <h2>Khác nhau đầu vào của 3 dạng</h2>
-      <p class="section-note">
-        Cùng một câu hỏi ProsQA, cùng GPT-2. Khác ở chỗ mô hình được học / được cho gì trước khi sinh đáp án.
-        Nguồn logic: coconut/dataset.py (get_cot_latent_dataset, get_question_latent_dataset).
+      <h2>Prompt / chuỗi đầu vào thật</h2>
+      <p class="section-note" id="prompt-sample-meta">
+        Dưới đây là chuỗi text thật ghép từ mẫu budget (không phải khung giả). Code ghép nằm trong coconut/dataset.py.
       </p>
 
-      <div class="prompt-grid">
-        <article class="prompt-card">
-          <h3 class="method nocot">1. Cơ bản (no-CoT)</h3>
-          <p>Không học chuỗi suy luận. Train chỉ gắn đề với đáp án. Khi test chỉ đưa đề.</p>
-          <h4>Train</h4>
-          <pre class="prompt-box">[Đề]
-### [Đáp án]</pre>
-          <h4>Test (prompt)</h4>
-          <pre class="prompt-box">[Đề]</pre>
-          <p class="prompt-note">Config: no_cot: True. Bỏ hết steps khi ghép chuỗi train.</p>
-        </article>
+      <h3 class="subhead">Code ghép chuỗi train (dataset.py)</h3>
+      <pre class="prompt-box code-snip"># coconut/dataset.py → get_cot_latent_dataset
+if configs.no_cot:
+    n_skip_steps = 100   # bỏ hết steps
+    n_latent_tokens = 0
 
-        <article class="prompt-card">
-          <h3 class="method cot">2. CoT</h3>
-          <p>Học viết từng bước bằng chữ rồi mới ra đáp án. Khi test cũng chỉ đưa đề; mô hình tự sinh bước + đáp án.</p>
-          <h4>Train</h4>
-          <pre class="prompt-box">[Đề]
-[Bước 1]
-[Bước 2]
-…
-### [Đáp án]</pre>
-          <h4>Test (prompt)</h4>
-          <pre class="prompt-box">[Đề]</pre>
-          <p class="prompt-note">Config: cot: True. Không dùng token latent.</p>
-        </article>
+tokens = (
+    sample["question_tokenized"]
+    + ([] if no_special_marker else [start_id])   # &lt;|start-latent|&gt;
+    + [latent_id] * n_latent_tokens               # &lt;|latent|&gt; × k
+    + ([] if no_special_marker else [end_id])     # &lt;|end-latent|&gt;
+    + list(itertools.chain.from_iterable(
+          sample["steps_tokenized"][n_skip_steps:]
+      ))
+    + sample["answer_tokenized"]
+)
+# CoT / no-CoT: no_special_marker=True → không có start/latent/end
+# Coconut: no_special_marker=False, k = stage</pre>
 
-        <article class="prompt-card">
-          <h3 class="method coconut">3. Coconut</h3>
-          <p>Thay dần các bước chữ bằng bước ẩn (latent). Stage cuối: suy luận trong không gian liên tục rồi sinh đáp án.</p>
-          <h4>Train (ví dụ stage k)</h4>
-          <pre class="prompt-box">[Đề]
-&lt;|start-latent|&gt;
-&lt;|latent|&gt; × k
-&lt;|end-latent|&gt;
-[các bước còn lại]
-### [Đáp án]</pre>
-          <h4>Test stage 6 (prompt)</h4>
-          <pre class="prompt-box">[Đề]
-&lt;|start-latent|&gt;
-&lt;|latent|&gt; × 6
-&lt;|end-latent|&gt;</pre>
-          <p class="prompt-note">Config: coconut: True, c_thought=1, max_latent_stage=6. Hidden state được feedback làm embedding bước kế.</p>
-        </article>
-      </div>
+      <h3 class="subhead">Code prompt lúc test</h3>
+      <pre class="prompt-box code-snip"># coconut/dataset.py → get_question_latent_dataset
+tokens = (
+    sample["question_tokenized"]
+    + ([] if no_special_marker else [start_id])
+    + [latent_id] * k
+    + ([] if no_special_marker else [end_id])
+)
+# Cơ bản / CoT: chỉ question
+# Coconut stage 6: question + start + 6×latent + end</pre>
 
-      <h3 class="subhead">Ví dụ cụ thể (rút gọn)</h3>
-      <p class="section-note">Minh họa trên một mẫu train ngắn. Tên thực thể giữ nguyên như ProsQA.</p>
-      <div class="example-prompts">
-        <div class="sample-block">
-          <h4>Đề</h4>
-          <pre>… Sally is a yerpus. … Is Rex a shumpus or …?
-(rút gọn; đủ để thấy khuôn dạng)</pre>
-          <h4>Gold steps + đáp án</h4>
-          <pre>Rex is a jompus.
-Every jompus is a yerpus.
-Every yerpus is a shumpus.
-### Rex is a shumpus.</pre>
-        </div>
-        <div class="compare prompt-compare">
-          <div class="col cot-col">
-            <h4>Cơ bản · train</h4>
-            <pre class="prompt-box">[Đề]
-### Rex is a shumpus.</pre>
-            <h4>CoT · train</h4>
-            <pre class="prompt-box">[Đề]
-Rex is a jompus.
-Every jompus is a yerpus.
-Every yerpus is a shumpus.
-### Rex is a shumpus.</pre>
-          </div>
-          <div class="col coconut-col">
-            <h4>Coconut stage 0 · train (giống CoT)</h4>
-            <pre class="prompt-box">[Đề]
-&lt;|start-latent|&gt;&lt;|end-latent|&gt;
-Rex is a jompus.
-Every jompus is a yerpus.
-Every yerpus is a shumpus.
-### Rex is a shumpus.</pre>
-            <h4>Coconut stage 2 · train</h4>
-            <pre class="prompt-box">[Đề]
-&lt;|start-latent|&gt;&lt;|latent|&gt;&lt;|latent|&gt;&lt;|end-latent|&gt;
-Every yerpus is a shumpus.
-### Rex is a shumpus.</pre>
-            <h4>Coconut test (stage 6)</h4>
-            <pre class="prompt-box">[Đề]
-&lt;|start-latent|&gt;&lt;|latent|&gt;×6&lt;|end-latent|&gt;
-→ model sinh ### đáp án</pre>
-          </div>
-        </div>
-      </div>
+      <div class="filters" id="prompt-filters" role="tablist" aria-label="Chọn loại prompt"></div>
+      <pre class="prompt-box prompt-full" id="prompt-full"></pre>
     </section>
 
     <section id="groups" class="section">
@@ -311,7 +252,7 @@ Every yerpus is a shumpus.
     <p>Repo <a id="repo-link" href="https://github.com/daoquy123/Coconut">daoquy123/Coconut</a> · Bài gốc Hao et al. arXiv:2412.06769v3</p>
   </footer>
 
-  <script src="data.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="data.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

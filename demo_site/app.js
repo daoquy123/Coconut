@@ -172,6 +172,45 @@
   renderFilters();
   renderIds();
 
+  // Real prompt browser (full text, not placeholders)
+  const promptEx = data.prompt_example;
+  const promptFilters = document.getElementById("prompt-filters");
+  const promptFull = document.getElementById("prompt-full");
+  const promptMeta = document.getElementById("prompt-sample-meta");
+  if (promptEx && promptFilters && promptFull) {
+    if (promptMeta) {
+      promptMeta.textContent =
+        `Mẫu ${promptEx.id} từ data/budget_3k. Dưới đây là chuỗi text thật (decode logic dataset). Chọn tab để xem từng prompt.`;
+    }
+    const promptTabs = [
+      { key: "nocot_train", label: "Cơ bản · train" },
+      { key: "nocot_test", label: "Cơ bản · test" },
+      { key: "cot_train", label: "CoT · train" },
+      { key: "cot_test", label: "CoT · test" },
+      { key: "coconut_stage0_train", label: "Coconut stage0 · train" },
+      { key: "coconut_stage2_train", label: "Coconut stage2 · train" },
+      { key: "coconut_test", label: "Coconut · test stage6" },
+    ];
+    let activePrompt = "cot_train";
+    function renderPromptTabs() {
+      promptFilters.innerHTML = promptTabs
+        .map(
+          (t) => `
+        <button type="button" class="filter-btn" data-prompt="${t.key}"
+          aria-selected="${t.key === activePrompt}">${t.label}</button>`
+        )
+        .join("");
+      promptFull.textContent = promptEx.prompts[activePrompt] || "";
+    }
+    promptFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-prompt]");
+      if (!btn) return;
+      activePrompt = btn.dataset.prompt;
+      renderPromptTabs();
+    });
+    renderPromptTabs();
+  }
+
   // Train / validation example browser
   const examples = data.examples || {};
   const exFilters = document.getElementById("example-filters");
