@@ -1,0 +1,23 @@
+Tiêu đề gợi ý:
+[HTTM 22Nh15] Chia sẻ GitHub đồ án Coconut – Đào Hữu Quý & Nguyễn Hồng Nhung
+
+Nội dung gợi ý gửi ninhkhanhduy@gmail.com (TRƯỚC khi submit sản phẩm):
+
+---
+Kính gửi Thầy Ninh Khánh Duy,
+
+Nhóm em xin phép chia sẻ repository GitHub đồ án cuối kỳ học phần Các hệ thống thông minh (lớp 22Nh15):
+
+Link: https://github.com/daoquy123/Coconut
+
+Thành viên:
+- Đào Hữu Quý (daoquy123)
+- Nguyễn Hồng Nhung (shun2195)
+
+Repo gồm mã nguồn train/eval, dataset budget ProsQA (data/budget_3k), results predictions, demo web và README hướng dẫn sử dụng. File github_link.txt trong repo cũng ghi link này.
+
+Em xin cảm ơn Thầy.
+
+Trân trọng,
+Đào Hữu Quý / Nguyễn Hồng Nhung
+---
