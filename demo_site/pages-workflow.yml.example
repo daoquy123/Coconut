@@ -1,0 +1,38 @@
+name: Deploy Coconut Lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['demo_site/**', 'results/**', 'demo_site/data.js', '.github/workflows/frontend-pages.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: coconut-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node demo_site/build-data.cjs
+      - run: node demo_site/test.cjs
+      - run: mkdir -p site && cp demo_site/{index.html,styles.css,app.js,logic.js,research-data.js} site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,9 @@
+(function(root){
+const norm=s=>String(s??'').trim().replace(/\s+/g,' ').replace(/[.]+$/,'').toLowerCase();
+function parse(s){const t=norm(s);let m=t.match(/^every (\w+) is (?:an? )?(\w+)$/);if(m)return {kind:'rule',from:m[1],to:m[2],text:s};m=t.match(/^(\w+) is (?:an? )?(\w+)$/);if(m)return {kind:'fact',from:m[1],to:m[2],text:s};return null;}
+function knowledge(q){return String(q).split(/(?<=[.?!])\s+/).map(parse).filter(Boolean);}
+function pathTo(k,subject,target,kind='fact'){const edges=k.filter(x=>x.kind==='rule');const starts=kind==='rule'?[{to:subject,chain:[]}]:k.filter(x=>x.kind==='fact'&&x.from===subject).map(x=>({to:x.to,chain:[x]}));const seen=new Set();while(starts.length){const a=starts.shift();if(seen.has(a.to))continue;seen.add(a.to);if(a.to===target&&a.chain.length)return a.chain;for(const e of edges.filter(e=>e.from===a.to))starts.push({to:e.to,chain:[...a.chain,e]});}return null;}
+function inspect(sample){const k=knowledge(sample.question),p=sample.predictions.cot;let raw=String(p.raw??'');if(raw.startsWith(sample.question))raw=raw.slice(sample.question.length);else return {steps:[],warning:'Không xác định được ranh giới prompt/output.'};const lines=raw.split('###')[0].trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);return {steps:lines.map(text=>{const a=parse(text);if(!a)return {text,status:'unknown'};const direct=k.some(x=>x.kind===a.kind&&x.from===a.from&&x.to===a.to);return {text,status:direct?'direct':pathTo(k,a.from,a.to,a.kind)?'derived':'unsupported'};}),warning:null};}
+function group(s){let a=s.predictions.cot.correct,b=s.predictions.coconut.correct;return a&&b?'both':a?'cot':b?'coconut':'wrong';}
+const api={parse,knowledge,pathTo,inspect,group};if(typeof module!=='undefined')module.exports=api;else root.Logic=api;
+})(typeof window==='undefined'?globalThis:window);

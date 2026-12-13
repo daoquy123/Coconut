@@ -1,300 +1,54 @@
-(() => {
-  const data = window.DEMO_DATA;
-  if (!data) {
-    document.body.insertAdjacentHTML(
-      "afterbegin",
-      "<p style='padding:2rem;font-family:sans-serif'>Thiếu data.js. Mở lại từ thư mục demo_site.</p>"
-    );
-    return;
-  }
-
-  const t = data.table;
-  const testN = data.meta.test_n || 500;
-  const methods = data.methods || {};
-  const nocotCorrect = methods.nocot?.correct ?? 0;
-  const cotCorrect = methods.cot?.correct ?? t.cot_correct_total;
-  const coconutCorrect = methods.coconut?.correct ?? t.coconut_correct_total;
-  const nocotAcc = (nocotCorrect / testN) * 100;
-  const cotAcc = (cotCorrect / testN) * 100;
-  const coconutAcc = (coconutCorrect / testN) * 100;
-
-  const pct = (x) =>
-    x.toLocaleString("vi-VN", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + "%";
-
-  document.getElementById("nocot-acc").textContent = pct(nocotAcc);
-  document.getElementById("cot-acc").textContent = pct(cotAcc);
-  document.getElementById("coconut-acc").textContent = pct(coconutAcc);
-  document.getElementById("nocot-frac").textContent = `${nocotCorrect} / ${testN}`;
-  document.getElementById("cot-frac").textContent = `${cotCorrect} / ${testN}`;
-  document.getElementById("coconut-frac").textContent =
-    `${coconutCorrect} / ${testN}`;
-
-  requestAnimationFrame(() => {
-    document.getElementById("bar-nocot").style.width = `${nocotAcc}%`;
-    document.getElementById("bar-cot").style.width = `${cotAcc}%`;
-    document.getElementById("bar-coconut").style.width = `${coconutAcc}%`;
-  });
-
-  document.getElementById("delta-line").textContent =
-    `Thứ tự trên cùng test 500: Cơ bản ${pct(nocotAcc)} < CoT ${pct(cotAcc)} < Coconut ${pct(coconutAcc)}. Coconut hơn CoT ${coconutCorrect - cotCorrect} câu (+${(coconutAcc - cotAcc).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} pp); CoT hơn cơ bản ${cotCorrect - nocotCorrect} câu.`;
-
-  const groups = [
-    { key: "both_correct", label: "Cả hai đúng", n: t.both_correct },
-    { key: "only_cot", label: "Chỉ CoT đúng", n: t.only_cot_correct },
-    { key: "only_coconut", label: "Chỉ Coconut đúng", n: t.only_coconut_correct },
-    { key: "both_wrong", label: "Cả hai sai", n: t.both_wrong },
-  ];
-
-  const grid = document.getElementById("group-grid");
-  grid.innerHTML = groups
-    .map(
-      (g, i) => `
-      <div class="group-cell ${g.key}" style="animation-delay:${0.08 + i * 0.06}s">
-        <p class="label">${g.label}</p>
-        <p class="n">${g.n}</p>
-        <p class="label">${((g.n / t.total) * 100).toLocaleString("vi-VN", { maximumFractionDigits: 1 })}% test</p>
-      </div>`
-    )
-    .join("");
-
-  document.getElementById("mcnemar-line").textContent =
-    `McNemar exact two-sided: p = ${t.mcnemar_exact_two_sided_p.toFixed(3)} (discordant n = ${t.mcnemar_discordant_n}). Chênh lệch có hướng thuận Coconut nhưng chưa đạt ngưỡng 0,05 trên 500 câu.`;
-
-  const m = data.meta;
-  document.getElementById("repo-link").href = m.repo;
-
-  const filterLabels = {
-    only_coconut: "Chỉ Coconut đúng",
-    only_cot: "Chỉ CoT đúng",
-    both_correct: "Cả hai đúng",
-    both_wrong: "Cả hai sai",
-  };
-
-  const filterOrder = ["only_coconut", "only_cot", "both_correct", "both_wrong"];
-  const filtersEl = document.getElementById("filters");
-  const idList = document.getElementById("id-list");
-  const panel = document.getElementById("sample-panel");
-
-  let activeGroup = "only_coconut";
-  let activeId = null;
-
-  function renderFilters() {
-    filtersEl.innerHTML = filterOrder
-      .map(
-        (key) => `
-      <button type="button" class="filter-btn" role="tab" data-group="${key}"
-        aria-selected="${key === activeGroup}">${filterLabels[key]}</button>`
-      )
-      .join("");
-  }
-
-  function renderIds() {
-    const samples = data.samples[activeGroup] || [];
-    if (!samples.length) {
-      idList.innerHTML = "<p class='section-note'>Không có mẫu trong nhóm này.</p>";
-      panel.hidden = true;
-      return;
-    }
-    if (!samples.some((s) => s.id === activeId)) {
-      activeId = samples[0].id;
-    }
-    idList.innerHTML = samples
-      .map((s) => {
-        const current = s.id === activeId ? ' aria-current="true"' : "";
-        return `<button type="button" class="id-btn" data-id="${s.id}"${current}>${s.id}</button>`;
-      })
-      .join("");
-    showSample(samples.find((s) => s.id === activeId));
-  }
-
-  function mark(ok) {
-    return ok ? "ok" : "bad";
-  }
-
-  function showSample(s) {
-    if (!s) {
-      panel.hidden = true;
-      return;
-    }
-    panel.hidden = false;
-    document.getElementById("sample-id").textContent = s.id;
-    const verdict =
-      s.cot_correct && s.coconut_correct
-        ? "Cả hai đúng"
-        : s.cot_correct && !s.coconut_correct
-          ? "Chỉ CoT đúng"
-          : !s.cot_correct && s.coconut_correct
-            ? "Chỉ Coconut đúng"
-            : "Cả hai sai";
-    document.getElementById("sample-verdict").textContent = verdict;
-    document.getElementById("sample-question").textContent = s.question;
-    document.getElementById("sample-question-vi").textContent =
-      s.question_vi || "(chưa có bản dịch)";
-    document.getElementById("sample-gold").textContent = s.gold;
-    document.getElementById("sample-gold-vi").textContent = s.gold_vi
-      ? `Tiếng Việt: ${s.gold_vi}`
-      : "";
-
-    const cotPred = document.getElementById("sample-cot-pred");
-    const cotExtra = s.cot_pred_vi ? ` · ${s.cot_pred_vi}` : "";
-    cotPred.textContent =
-      s.cot_pred + (s.cot_correct ? " (đúng)" : " (sai)") + cotExtra;
-    cotPred.className = "pred " + mark(s.cot_correct);
-
-    const cocoPred = document.getElementById("sample-coconut-pred");
-    const cocoExtra = s.coconut_pred_vi ? ` · ${s.coconut_pred_vi}` : "";
-    cocoPred.textContent =
-      s.coconut_pred +
-      (s.coconut_correct ? " (đúng)" : " (sai)") +
-      cocoExtra;
-    cocoPred.className = "pred " + mark(s.coconut_correct);
-
-    document.getElementById("sample-cot-raw").textContent = s.cot_raw;
-    document.getElementById("sample-coconut-raw").textContent = s.coconut_raw;
-  }
-
-  filtersEl.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-group]");
-    if (!btn) return;
-    activeGroup = btn.dataset.group;
-    activeId = null;
-    renderFilters();
-    renderIds();
-  });
-
-  idList.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-id]");
-    if (!btn) return;
-    activeId = btn.dataset.id;
-    renderIds();
-  });
-
-  renderFilters();
-  renderIds();
-
-  // Real prompt browser (full text, not placeholders)
-  const promptEx = data.prompt_example;
-  const promptFilters = document.getElementById("prompt-filters");
-  const promptFull = document.getElementById("prompt-full");
-  const promptMeta = document.getElementById("prompt-sample-meta");
-  if (promptEx && promptFilters && promptFull) {
-    if (promptMeta) {
-      promptMeta.textContent =
-        `Mẫu ${promptEx.id} từ data/budget_3k. Dưới đây là chuỗi text thật (decode logic dataset). Chọn tab để xem từng prompt.`;
-    }
-    const promptTabs = [
-      { key: "nocot_train", label: "Cơ bản · train" },
-      { key: "nocot_test", label: "Cơ bản · test" },
-      { key: "cot_train", label: "CoT · train" },
-      { key: "cot_test", label: "CoT · test" },
-      { key: "coconut_stage0_train", label: "Coconut stage0 · train" },
-      { key: "coconut_stage2_train", label: "Coconut stage2 · train" },
-      { key: "coconut_test", label: "Coconut · test stage6" },
-    ];
-    let activePrompt = "cot_train";
-    function renderPromptTabs() {
-      promptFilters.innerHTML = promptTabs
-        .map(
-          (t) => `
-        <button type="button" class="filter-btn" data-prompt="${t.key}"
-          aria-selected="${t.key === activePrompt}">${t.label}</button>`
-        )
-        .join("");
-      promptFull.textContent = promptEx.prompts[activePrompt] || "";
-    }
-    promptFilters.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-prompt]");
-      if (!btn) return;
-      activePrompt = btn.dataset.prompt;
-      renderPromptTabs();
-    });
-    renderPromptTabs();
-  }
-
-  // Train / validation example browser
-  const examples = data.examples || {};
-  const exFilters = document.getElementById("example-filters");
-  const exIds = document.getElementById("example-ids");
-  const exPanel = document.getElementById("example-panel");
-  let activeExSplit = examples.train ? "train" : Object.keys(examples)[0];
-  let activeExId = null;
-
-  const splitLabels = { train: "Train", valid: "Validation" };
-
-  function renderExFilters() {
-    if (!exFilters) return;
-    exFilters.innerHTML = Object.keys(examples)
-      .map(
-        (key) => `
-      <button type="button" class="filter-btn" data-ex-split="${key}"
-        aria-selected="${key === activeExSplit}">${splitLabels[key] || key}</button>`
-      )
-      .join("");
-  }
-
-  function renderExIds() {
-    if (!exIds || !exPanel) return;
-    const items = examples[activeExSplit] || [];
-    if (!items.length) {
-      exIds.innerHTML = "<p class='section-note'>Không có ví dụ.</p>";
-      exPanel.hidden = true;
-      return;
-    }
-    if (!items.some((x) => x.id === activeExId)) {
-      activeExId = items[0].id;
-    }
-    exIds.innerHTML = items
-      .map((x) => {
-        const current = x.id === activeExId ? ' aria-current="true"' : "";
-        return `<button type="button" class="id-btn" data-ex-id="${x.id}"${current}>${x.id}</button>`;
-      })
-      .join("");
-    showExample(items.find((x) => x.id === activeExId));
-  }
-
-  function showExample(x) {
-    if (!x) {
-      exPanel.hidden = true;
-      return;
-    }
-    exPanel.hidden = false;
-    document.getElementById("example-id").textContent = x.id;
-    document.getElementById("example-meta").textContent =
-      `${splitLabels[activeExSplit] || activeExSplit} · ${x.n_steps} bước giải`;
-    document.getElementById("example-question").textContent = x.question;
-    document.getElementById("example-question-vi").textContent =
-      x.question_vi || "";
-    document.getElementById("example-answer").textContent = x.answer;
-    document.getElementById("example-answer-vi").textContent = x.answer_vi
-      ? `Tiếng Việt: ${x.answer_vi}`
-      : "";
-    const stepsEl = document.getElementById("example-steps");
-    const steps = x.steps || [];
-    const stepsVi = x.steps_vi || [];
-    stepsEl.innerHTML = steps
-      .map((step, i) => {
-        const vi = stepsVi[i] ? `<span class="step-vi">${stepsVi[i]}</span>` : "";
-        return `<li>${step}${vi}</li>`;
-      })
-      .join("");
-  }
-
-  if (exFilters && exIds) {
-    exFilters.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-ex-split]");
-      if (!btn) return;
-      activeExSplit = btn.dataset.exSplit;
-      activeExId = null;
-      renderExFilters();
-      renderExIds();
-    });
-    exIds.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-ex-id]");
-      if (!btn) return;
-      activeExId = btn.dataset.exId;
-      renderExIds();
-    });
-    renderExFilters();
-    renderExIds();
-  }
+(function app(){
+'use strict';
+const D=window.RESEARCH_DATA,L=window.Logic,main=document.querySelector('#main'),nav=document.querySelector('#nav');
+if(!D||!L){main.textContent='Thiếu dữ liệu. Chạy node build-data.cjs trước.';return;}
+const M=['nocot','cot','coconut'],names={nocot:'No-CoT',cot:'CoT',coconut:'Coconut'},colors={nocot:'var(--nocot)',cot:'var(--cot)',coconut:'var(--coconut)'},G={both:'Cả hai đúng',coconut:'Chỉ Coconut đúng',cot:'Chỉ CoT đúng',wrong:'Cả hai sai'},GC={both:'var(--both)',coconut:'var(--coconut)',cot:'var(--cot)',wrong:'var(--bothwrong)'};
+const count=D.samples.length,fmt=(n,d=1)=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d}),pct=n=>fmt(n/count*100)+'%',num=n=>Number(n).toLocaleString('vi-VN'),safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),el=id=>document.getElementById(id);
+const groups=Object.fromEntries(Object.keys(G).map(g=>[g,D.samples.filter(s=>L.group(s)===g).length]));
+const byId=new Map(D.samples.map(s=>[s.id,s]));
+const pages=[['overview','Tổng quan','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],['architecture','Kiến trúc & Curriculum','M12 3l9 5v8l-9 5-9-5V8z M12 3v18 M3 8l18 8 M21 8L3 16'],['dataset','Dataset ProsQA','M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0z M4 6c0 4 16 4 16 0 M4 12c0 4 16 4 16 0'],['explorer','Prediction Explorer','M15 15l6 6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0'],['reasoning','Logic Graph & Inspector','M5 4h4v4H5z M15 16h4v4h-4z M15 4h4v4h-4z M9 6h6 M7 8v10h8 M17 8v8'],['analytics','Phân tích kết quả','M3 3v18h18 M7 17v-5 M12 17V7 M17 17v-9'],['presentation','Trình chiếu','M3 4h18v12H3z M12 16v5 M8 21h8 M9 8l6 2-6 2z'],['about','Thông tin & đóng góp','M12 10v7 M12 6v1 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0']];
+nav.innerHTML=pages.map(([id,n,p])=>`<a class="nav-link" href="#${id}" data-route="${id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${n}</a>`).join('');
+let route='',stage=0,stageTimer=null,graphStep=0,selected='test-478',filter='all',query='',modelFilter='all',page=0,slide=0,exampleSplit='train',exampleId='',promptKey='cot_train',graphTarget='gold';
+const title=(label,h,desc)=>`<section class="page-head"><p class="eyebrow">${label}</p><h1>${h}</h1><p class="sub">${desc}</p></section>`;
+const panel=(h,body,tag='')=>`<section class="panel"><div class="panel-title"><h2>${h}</h2>${tag}</div>${body}</section>`;
+const badge=(ok)=>`<span class="badge ${ok?'good':'bad'}">${ok?'✓ Đúng':'× Sai'}</span>`;
+const kpi=(l,v,n,c='')=>`<div class="panel kpi"><span class="label">${l}</span><strong class="${c}">${v}</strong><small>${n}</small></div>`;
+const bar=(label,value,max,color,display)=>`<div class="bar-row"><span>${label}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,Math.min(100,value/max*100))}%;background:${color}"></div></div><strong>${display}</strong></div>`;
+const accuracy=()=>M.map(m=>bar(names[m],D.summary[m].correct,count,colors[m],pct(D.summary[m].correct))).join('');
+const donut=()=>{let x=0;const stops=Object.keys(G).map(g=>{let start=x;x+=groups[g]/count*100;return `${GC[g]} ${start}% ${x}%`});return `<div class="donut-layout"><div class="donut" role="img" aria-label="Phân bố bốn nhóm" style="background:conic-gradient(${stops.join(',')})"><div>${count}<small>câu test</small></div></div><div class="legend-stack">${Object.keys(G).map(g=>`<div class="legend-item"><i style="background:${GC[g]}"></i>${G[g]}<strong>${groups[g]}</strong></div>`).join('')}</div></div>`};
+const statsNote=()=>`<p class="sub" style="margin:12px 0 0">McNemar exact two-sided: p = ${fmt(D.table.mcnemar_exact_two_sided_p,3)}. Chưa đạt ngưỡng ý nghĩa 0,05.</p>`;
+const graphArt=`<svg viewBox="0 0 170 170" aria-hidden="true"><g stroke="currentColor" fill="none" opacity=".5"><circle cx="85" cy="85" r="67" stroke-dasharray="3 5"/><path d="M85 17 146 53v64l-61 36-61-36V53z M85 17v136 M24 53l122 64 M146 53 24 117 M24 53h122 M24 117h122"/></g><g fill="currentColor">${[[85,17],[146,53],[146,117],[85,153],[24,117],[24,53],[85,85]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${x===85&&y===85?10:5}"/>`).join('')}</g></svg>`;
+function overview(){main.innerHTML=`<div class="hero"><div><p class="eyebrow">HTTM · 22Nh15 / Thực nghiệm tái lập</p><h1>Suy luận trong không gian <span class="accent">latent</span></h1><p class="sub">Cùng GPT-2, 3.000 mẫu train và 16 epoch. So sánh No-CoT, CoT và Coconut trên ProsQA.</p><div class="actions"><a class="button primary" href="#explorer">Khám phá 500 kết quả →</a><a class="button" href="#architecture">Xem kiến trúc</a></div></div><div class="hero-art">${graphArt}</div></div><div class="grid four">${kpi('Accuracy Coconut',pct(D.summary.coconut.correct),'367 / 500 câu đúng','accent')}${kpi('Cải thiện so với CoT','+4,0 pp','+20 câu đúng ròng','green')}${kpi('Mẫu huấn luyện',num(D.meta.train_n),'Seed 0 · 16 epoch')}${kpi('Thời gian pipeline','3h 32m','RTX 4070 Ti SUPER')}</div><div class="grid">${panel('Độ chính xác theo mô hình',accuracy()+'<p class="sub">Nguồn: results/summary.csv</p>','<span class="badge">Accuracy</span>')}${panel('So sánh ghép cặp',donut()+statsNote(),'<span class="badge">500 ID</span>')}</div><div class="grid three">${panel('01 / Kiến trúc','<p class="sub">Thay thế bước chữ bằng biểu diễn liên tục qua curriculum.</p><a href="#architecture">Mở simulator →</a>')}${panel('02 / Prediction Explorer','<p class="sub">Tìm kiếm, lọc và so sánh output của ba mô hình.</p><a href="#explorer">Xem dữ liệu →</a>')}${panel('03 / Logic Inspector','<p class="sub">Kiểm tra mệnh đề CoT và truy vết đường suy luận hợp lệ.</p><a href="#reasoning">Mở đồ thị →</a>')}</div>`;}
+const flow=items=>`<div class="flow">${items.map((x,i)=>`${i?'<span class="arrow">→</span>':''}<span class="node ${x.cls??''}">${x.label}</span>`).join('')}</div>`;
+function architecture(){main.innerHTML=title('01 / MODEL ARCHITECTURE','Từ suy luận chữ đến latent thought','So sánh chuỗi đầu vào và các bước suy luận.')+`<div class="grid three">${panel('No-CoT',flow([{label:'Question'},{label:'Answer',cls:'gold'}])+'<p class="sub">Dự đoán trực tiếp đáp án.</p>')}${panel('Chain of Thought',flow([{label:'Question'},{label:'Text steps'},{label:'Answer',cls:'gold'}])+'<p class="sub">Sinh các bước bằng token văn bản.</p>')}${panel('Coconut',flow([{label:'Question'},{label:'h₁ … h₆',cls:'latent'},{label:'Answer',cls:'gold'}])+'<p class="sub">Tái sử dụng hidden state làm input embedding cho bước tiếp theo.</p>')}</div>${panel('Curriculum stage simulator','<p class="sub">Mô phỏng curriculum trên ví dụ 6 bước.</p><div id="stage-box"></div><div class="stage-controls"><button id="stage-prev" class="button">←</button><input id="stage-range" type="range" min="0" max="6" value="'+stage+'" aria-label="Curriculum stage"><button id="stage-next" class="button">→</button><button id="stage-play" class="button primary">▶ Play</button></div><div id="stage-detail"></div>')}${panel('Prompt thực tế từ train-10356',`<label for="prompt-select">Chọn phương pháp / giai đoạn</label><div class="controls"><select id="prompt-select">${Object.keys(D.prompt.prompts).map(k=>`<option value="${safe(k)}"${k===promptKey?' selected':''}>${safe(k.replaceAll('_',' · '))}</option>`).join('')}</select></div><pre id="prompt-output"></pre><p class="sub">Nguồn: demo_site/data.js · Mẫu ${safe(D.prompt.id)}</p>`)} `;
+function update(){el('stage-box').innerHTML=`<div class="timeline">${Array.from({length:7},(_,i)=>`<button class="stage ${i===stage?'active':''}" data-stage="${i}" aria-pressed="${i===stage}">Stage <strong>${i}</strong>${D.stages[i]} epoch</button>`).join('')}</div>`;el('stage-range').value=stage;el('stage-prev').disabled=stage===0;el('stage-next').disabled=stage===6;el('stage-detail').innerHTML=`<h3>Stage ${stage} · ${stage} latent slot (minh họa)</h3>${flow([{label:'Question'},...Array.from({length:6},(_,i)=>({label:i<stage?`h${i+1}`:`S${i+1}`,cls:i<stage?'latent':''})),{label:'Answer',cls:'gold'}])}<p class="sub">${stage===0?'Suy luận chữ.':stage===6?'Minh họa toàn bộ 6 slot latent.':`Thay ${stage} bước đầu bằng latent representation; các bước còn lại là chữ.`}</p>`;el('stage-box').querySelectorAll('button').forEach(b=>b.onclick=()=>{stage=+b.dataset.stage;update()});}
+el('stage-range').oninput=e=>{stage=+e.target.value;update()};el('stage-prev').onclick=()=>{stage--;update()};el('stage-next').onclick=()=>{stage++;update()};el('stage-play').onclick=()=>{if(stageTimer){stopTimer();el('stage-play').textContent='▶ Play';return}stage=0;update();el('stage-play').textContent='Ⅱ Pause';stageTimer=setInterval(()=>{if(stage===6){stopTimer();el('stage-play').textContent='▶ Play';return}stage++;update()},1000)};el('prompt-select').onchange=e=>{promptKey=e.target.value;el('prompt-output').textContent=D.prompt.prompts[promptKey]};el('prompt-output').textContent=D.prompt.prompts[promptKey];update();}
+function dataset(){main.innerHTML=title('02 / DATASET','Khám phá ProsQA','Các bài toán suy luận từ mệnh đề logic, sử dụng tập chia chính thức.')+`<div class="grid three">${kpi('Train budget','3.000','16,8% của 17.886 mẫu train')}${kpi('Validation','300','Giữ nguyên split gốc')}${kpi('Test','500','Giữ nguyên split gốc')}</div>${panel('Quy trình chia dữ liệu',flow([{label:'Upstream 17.886 train'},{label:'Seed 0 · lấy 3.000',cls:'latent'},{label:'CoT / Coconut · 16 epoch',cls:'gold'}])+bar('Train',3000,3800,'var(--coconut)','78,9%')+bar('Valid',300,3800,'var(--both)','7,9%')+bar('Test',500,3800,'var(--cot)','13,2%')+'<p class="sub">Nguồn: data/budget_3k/manifest.json (seed 0).</p>')}${panel('Mẫu train / validation',`<div class="controls"><select id="split" aria-label="Chọn tập"><option value="train">Train</option><option value="valid">Validation</option></select><select id="example" aria-label="Chọn mẫu"></select></div><div id="example-detail"></div>`)} `;
+el('split').value=exampleSplit;function options(){let a=D.examples[exampleSplit];if(!a.some(x=>x.id===exampleId))exampleId=a[0].id;el('example').innerHTML=a.map(x=>`<option value="${safe(x.id)}"${x.id===exampleId?' selected':''}>${safe(x.id)}</option>`).join('');show()}function show(){let x=D.examples[exampleSplit].find(x=>x.id===exampleId);el('example-detail').innerHTML=`<h3>${safe(x.id)} · ${x.n_steps} bước chuẩn</h3><div class="question">${safe(x.question)}</div>${x.question_vi?`<details><summary>Bản dịch tiếng Việt</summary><p class="question">${safe(x.question_vi)}</p></details>`:''}<h3 style="margin-top:14px">Đáp án: <span class="green">${safe(x.answer)}</span></h3><ol>${x.steps.map((s,i)=>`<li>${safe(s)}${x.steps_vi?.[i]?`<br><small>${safe(x.steps_vi[i])}</small>`:''}</li>`).join('')}</ol>`}el('split').onchange=e=>{exampleSplit=e.target.value;options()};el('example').onchange=e=>{exampleId=e.target.value;show()};options();}
+function filtered(){return D.samples.filter(s=>(filter==='all'||L.group(s)===filter)&&(modelFilter==='all'||!s.predictions[modelFilter].correct)&&(!query||[s.id,s.question,s.gold,s.vi].some(x=>String(x??'').toLowerCase().includes(query.toLowerCase()))));}
+const modelCards=s=>`<div class="grid three">${M.map(m=>{const p=s.predictions[m];return `<div class="model-card"><h3><span style="color:${colors[m]}">${names[m]}</span>${badge(p.correct)}</h3><p class="answer">${safe(p.answer)}</p><small>${p.tokens} token sinh · ${p.latent} latent step</small>${p.error?`<p class="wrong">${safe(p.error)}</p>`:''}<details><summary>Output thô</summary><pre>${safe(p.raw)}</pre></details></div>`}).join('')}</div>`;
+function sampleDetail(s){return `<div class="panel-title"><h2>${safe(s.id)}</h2><span class="badge">${G[L.group(s)]}</span></div><div class="question">${safe(s.question)}</div>${s.vi?`<details><summary>Bản dịch</summary><p class="question">${safe(s.vi)}</p></details>`:''}<h3 style="margin-top:15px">Đáp án chuẩn <span class="green">${safe(s.gold)}</span></h3><details><summary>Chuỗi suy luận chuẩn từ dataset (${s.goldSteps.length} mệnh đề)</summary><ol>${s.goldSteps.map(x=>`<li>${safe(x)}</li>`).join('')}</ol></details><div style="height:14px"></div>${modelCards(s)}<div class="actions"><button class="button" id="inspect-sample">↗ Mở Logic Inspector</button><button class="button" id="copy-output">Sao chép output</button></div><p class="sub" id="copy-status" role="status"></p>`}
+function csvExport(rows){const cols=['id','question','gold','group',...M.flatMap(m=>[m+'_answer',m+'_correct',m+'_tokens',m+'_latent'])];const encode=x=>'"'+String(x??'').replaceAll('"','""')+'"';const content=[cols,...rows.map(s=>[s.id,s.question,s.gold,G[L.group(s)],...M.flatMap(m=>{let p=s.predictions[m];return [p.answer,p.correct,p.tokens,p.latent]})])].map(a=>a.map(encode).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+content],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='coconut-predictions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);}
+function explorer(){main.innerHTML=title('03 / PREDICTIONS','Prediction Explorer','Chọn nhóm hoặc tìm ID. Nguồn: results/predictions_*.jsonl.')+panel('Danh sách kết quả',`<div class="controls"><input id="search" type="search" placeholder="Tìm ID, câu hỏi hoặc đáp án…" aria-label="Tìm câu hỏi" value="${safe(query)}"><select id="group-filter" aria-label="Nhóm kết quả"><option value="all">Tất cả nhóm</option>${Object.keys(G).map(g=>`<option value="${g}">${G[g]}</option>`).join('')}</select><select id="model-filter" aria-label="Lọc dự đoán sai"><option value="all">Tất cả mô hình</option>${M.map(m=>`<option value="${m}">${names[m]} sai</option>`).join('')}</select><button class="button" id="export">↓ CSV</button></div><div id="rows"></div><div id="pagination" class="pagination"></div>`)+`<section class="panel" id="sample-detail"></section>`;
+el('group-filter').value=filter;el('model-filter').value=modelFilter;
+function drawDetail(){const s=byId.get(selected);if(!s){el('sample-detail').innerHTML='<p class="empty">Chọn câu hỏi để xem chi tiết.</p>';return}el('sample-detail').innerHTML=sampleDetail(s);el('inspect-sample').onclick=()=>{graphStep=0;graphTarget='gold';location.hash='reasoning'};el('copy-output').onclick=async()=>{const output=M.map(m=>names[m]+'\n'+s.predictions[m].raw).join('\n\n');try{await navigator.clipboard.writeText(output);el('copy-status').textContent='Đã sao chép.'}catch{const a=document.createElement('textarea');a.value=output;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();el('copy-status').textContent=ok?'Đã sao chép.':'Không thể sao chép tự động; mở Output thô.'}};}
+function draw(){const a=filtered(),max=Math.max(0,Math.ceil(a.length/12)-1);page=Math.min(page,max);let rows=a.slice(page*12,page*12+12);if(!a.some(s=>s.id===selected))selected=rows[0]?.id??null;el('rows').innerHTML=a.length?`<div class="table-wrap"><table><thead><tr><th>ID</th><th>Câu hỏi (phần truy vấn)</th>${M.map(m=>`<th>${names[m]}</th>`).join('')}<th>Nhóm</th></tr></thead><tbody>${rows.map(s=>`<tr data-id="${safe(s.id)}" class="${s.id===selected?'selected':''}"><td><button class="link-btn" data-select="${safe(s.id)}">${safe(s.id)}</button></td><td>${safe(s.question.match(/[^.?!]+\?$/)?.[0]?.trim()??s.question.slice(-75))}</td>${M.map(m=>`<td>${badge(s.predictions[m].correct)}</td>`).join('')}<td>${G[L.group(s)]}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Không tìm thấy câu hỏi phù hợp.</div>';el('pagination').innerHTML=`<span>${a.length?`${page*12+1}–${Math.min(a.length,(page+1)*12)} / ${a.length}`:'0 kết quả'}</span><div><button class="button small" id="prev-page" ${page===0?'disabled':''}>←</button><span>Trang ${page+1}/${max+1}</span><button class="button small" id="next-page" ${page===max?'disabled':''}>→</button></div>`;el('prev-page').onclick=()=>{page--;draw()};el('next-page').onclick=()=>{page++;draw()};el('rows').querySelectorAll('[data-id]').forEach(tr=>tr.onclick=()=>{selected=tr.dataset.id;draw();el('sample-detail').scrollIntoView({block:'nearest'})});drawDetail()}
+el('search').oninput=e=>{query=e.target.value;page=0;draw()};el('group-filter').onchange=e=>{filter=e.target.value;page=0;draw()};el('model-filter').onchange=e=>{modelFilter=e.target.value;page=0;draw()};el('export').onclick=()=>csvExport(filtered());draw();}
+function getPath(s){const text=graphTarget==='gold'?s.gold:s.predictions[graphTarget].answer;const a=L.parse(text);return a?L.pathTo(L.knowledge(s.question),a.from,a.to,a.kind):null}
+function graphSVG(path){const nodes=[path[0].from,...path.map(x=>x.to)];const width=760,spacing=Math.min(116,(width-110)/Math.max(1,nodes.length-1)),left=(width-spacing*(nodes.length-1))/2;return `<svg class="graph-svg" viewBox="0 0 ${width} 120" role="img" aria-label="${safe(nodes.join(' → '))}"><defs><marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 7 3 0 6" fill="var(--muted)"/></marker></defs>${nodes.slice(1).map((_,i)=>`<path class="edge ${i<graphStep?'lit':''}" d="M${left+i*spacing+38} 59 H${left+(i+1)*spacing-39}" marker-end="url(#arrowhead)"/>`).join('')}${nodes.map((n,i)=>`<rect class="vertex ${i<=graphStep?'lit':''}" x="${left+i*spacing-38}" y="41" width="76" height="36" rx="8"/><text x="${left+i*spacing}" y="63" text-anchor="middle">${safe(n)}</text>`).join('')}</svg>`}
+function reasoning(){if(!byId.has(selected))selected='test-478';main.innerHTML=title('04 / EXPLAINABILITY','Logic Graph & Reasoning Inspector','Đường suy luận từ dữ kiện và đối chiếu output CoT.')+panel('Chọn câu hỏi',`<div class="controls"><label for="graph-id">Test ID</label><select id="graph-id">${D.samples.map(s=>`<option value="${safe(s.id)}"${s.id===selected?' selected':''}>${safe(s.id)} · ${G[L.group(s)]}</option>`).join('')}</select><button class="button" id="graph-478">test-478</button><button class="button" id="graph-303">test-303</button></div><div id="graph-question"></div>`)+panel('Đồ thị suy luận hợp lệ',`<div class="controls"><label for="graph-target">Đích</label><select id="graph-target"><option value="gold">Đáp án chuẩn</option>${M.map(m=>`<option value="${m}">${names[m]}</option>`).join('')}</select></div><div id="graph-view"></div><div class="stage-controls"><button class="button" id="graph-reset">Reset</button><button class="button" id="graph-prev">←</button><input type="range" min="0" max="1" value="0" id="graph-range" aria-label="Bước suy luận"><button class="button" id="graph-next">Bước tiếp →</button></div><div id="graph-step"></div><p class="sub">Đường suy luận từ dữ kiện (BFS), không phải hidden state của Coconut.</p>`)+panel('Kiểm tra output CoT','<div id="inspector"></div><p class="sub">Đối chiếu từng mệnh đề theo dữ kiện và luật bắc cầu.</p>');el('graph-target').value=graphTarget;
+function updateGraph(){const s=byId.get(selected),p=getPath(s),n=p?.length??0;graphStep=Math.min(graphStep,n);el('graph-view').innerHTML=p?graphSVG(p):'<p class="empty">Không tìm thấy chứng minh bằng các luật hỗ trợ.</p>';el('graph-range').max=n;el('graph-range').value=graphStep;el('graph-prev').disabled=graphStep===0;el('graph-next').disabled=graphStep===n;el('graph-reset').disabled=!p;el('graph-step').innerHTML=p?`<p class="sub">Bước ${graphStep}/${n}</p>${p.map((a,i)=>`<div class="step-line" style="opacity:${i<graphStep?1:.5}"><span class="step-num">${i+1}</span><span>${safe(a.text)}</span>${i<graphStep?'<span class="badge good">✓</span>':''}</div>`).join('')}`:'';}
+function updateSample(){let s=byId.get(selected);el('graph-id').value=selected;el('graph-question').innerHTML=`<div class="question">${safe(s.question)}</div><p style="margin-top:10px">Đáp án chuẩn: <strong class="green">${safe(s.gold)}</strong> · CoT ${badge(s.predictions.cot.correct)} · Coconut ${badge(s.predictions.coconut.correct)}</p><details><summary>Chuỗi gold từ dataset</summary><ol>${s.goldSteps.map(x=>`<li>${safe(x)}</li>`).join('')}</ol></details>`;const r=L.inspect(s),status={direct:['good','Có trong đề'],derived:['good','Suy ra được'],unsupported:['bad','Không được hỗ trợ'],unknown:['warn','Không phân tích được']};el('inspector').innerHTML=`<p>CoT trả lời <strong>${safe(s.predictions.cot.answer)}</strong> ${badge(s.predictions.cot.correct)}</p>${r.warning?`<p class="note">${safe(r.warning)}</p>`:''}${r.steps.length?r.steps.map((x,i)=>`<div class="step-line"><span class="step-num">${i+1}</span><span>${safe(x.text)}</span><span class="badge ${status[x.status][0]}">${status[x.status][1]}</span></div>`).join(''):'<p class="sub">Không có bước phân tích được.</p>'}<details><summary>Output gốc CoT</summary><pre>${safe(s.predictions.cot.raw)}</pre></details>`;updateGraph()}
+el('graph-id').onchange=e=>{selected=e.target.value;graphStep=0;updateSample()};el('graph-478').onclick=()=>{selected='test-478';graphStep=0;updateSample()};el('graph-303').onclick=()=>{selected='test-303';graphStep=0;updateSample()};el('graph-target').onchange=e=>{graphTarget=e.target.value;graphStep=0;updateGraph()};el('graph-range').oninput=e=>{graphStep=+e.target.value;updateGraph()};el('graph-next').onclick=()=>{graphStep++;updateGraph()};el('graph-prev').onclick=()=>{graphStep--;updateGraph()};el('graph-reset').onclick=()=>{graphStep=0;updateGraph()};updateSample();}
+function analytics(){const buckets=[...new Set(D.samples.map(s=>s.goldSteps.length))].sort((a,b)=>a-b).map(n=>({n,a:D.samples.filter(s=>s.goldSteps.length===n)}));const paper={nocot:76.7,cot:77.5,coconut:97};main.innerHTML=title('05 / ANALYTICS','Phân tích thực nghiệm','Nguồn: results/summary.csv và results/predictions_*.jsonl.')+`<div class="grid">${panel('Accuracy',accuracy()+statsNote())}${panel('So sánh ghép cặp',donut())}</div><div class="grid">${panel('So với bài báo gốc',M.map(m=>`<h3>${names[m]}</h3>${bar('Nhóm',D.summary[m].correct/count*100,100,colors[m],pct(D.summary[m].correct))}${bar('Paper',paper[m],100,'#8491a7',fmt(paper[m])+'%')}`).join('')+'<p class="sub">Nhóm: budget 3K, 1 seed. Paper: ngân sách khác.</p>')}${panel('Token sinh trung bình',M.map(m=>bar(names[m],D.summary[m].avgTokens,60,colors[m],fmt(D.summary[m].avgTokens,2))).join('')+'<p class="sub">Coconut: thêm 6 latent step.</p>')}</div>${panel('Accuracy theo độ dài gold chain',`<div class="table-wrap"><table><thead><tr><th>Số mệnh đề chuẩn</th><th>Mẫu</th>${M.map(m=>`<th>${names[m]}</th>`).join('')}</tr></thead><tbody>${buckets.map(b=>`<tr><td>${b.n}</td><td>${b.a.length}</td>${M.map(m=>`<td>${fmt(b.a.filter(s=>s.predictions[m].correct).length/b.a.length*100)}%</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="sub">Phân nhóm theo số mệnh đề trong gold_cot.</p>`)}${panel('Số liệu hiệu suất đã ghi',`<div class="table-wrap"><table><thead><tr><th>Phương pháp</th><th>Avg token sinh</th><th>Latent step TB</th><th>Peak VRAM MB</th><th>Samples/s</th><th>Seconds (run)</th></tr></thead><tbody>${M.map(m=>{let s=D.summary[m];return `<tr><td>${names[m]}</td><td>${fmt(s.avgTokens,2)}</td><td>${fmt(s.avgLatent)}</td><td>${fmt(s.vramMB)}</td><td>${fmt(s.samplesPerSec,2)}</td><td>${fmt(s.seconds,2)}</td></tr>`}).join('')}</tbody></table></div><p class="sub">Nguồn: các dòng budget trong results/summary.csv.</p>`)}<p class="sub">Nguồn: results/predictions_*.jsonl, results/summary.csv, results/contingency_four_groups.json, README.md và <a href="https://arxiv.org/html/2412.06769v3" target="_blank" rel="noopener">paper v3</a>.</p>`;}
+const slides=[['01 / ĐỀ TÀI','Reasoning in Continuous Latent Space','Tái lập Coconut trên ProsQA · Đào Hữu Quý & Nguyễn Hồng Nhung','Coconut Lab'],['02 / PHƯƠNG PHÁP','Text reasoning → Latent reasoning','CoT sinh các bước văn bản; Coconut tái sử dụng hidden state làm input cho bước latent tiếp theo.','h₁ … h₆'],['03 / DỮ LIỆU','Cùng dữ liệu, cùng ngân sách','3.000 train · 300 validation · 500 test. GPT-2, seed 0, 16 epoch mỗi nhánh.','3.000'],['04 / CURRICULUM','Huấn luyện 7 giai đoạn','Stage 0–5: 2 epoch mỗi stage; stage 6: 4 epoch.','0 → 6'],['05 / KẾT QUẢ','Accuracy trên cùng 500 câu','No-CoT 62,6% · CoT 69,4% · Coconut 73,4%.','73,4%'],['06 / DEMO','Khám phá từng lời giải','test-478: chỉ Coconut đúng. test-303: chỉ CoT đúng nhưng có mệnh đề không được hỗ trợ.','500 ID'],['07 / HẠN CHẾ','Chưa có ưu thế thống kê','McNemar p ≈ 0,179 > 0,05. Một seed, ngân sách train giới hạn.','p = 0,179'],['08 / KẾT LUẬN','Kết quả cùng hướng paper gốc','Coconut tăng 4,0 điểm phần trăm so với CoT trong thực nghiệm này; cần nhiều seed để củng cố kết luận.','+4,0 pp']];
+function presentation(){main.innerHTML=title('06 / PRESENTATION','Chế độ bảo vệ','Dùng phím ← / → để chuyển trang. Fullscreen phù hợp máy chiếu.')+`<div id="present-root"><section class="present" id="slide"></section><div class="present-controls"><button class="button" id="slide-prev">← Trước</button><span id="slide-index"></span><button class="button" id="fullscreen">⛶ Fullscreen</button><button class="button primary" id="slide-next">Tiếp →</button></div></div>`;drawSlide();el('slide-prev').onclick=()=>changeSlide(-1);el('slide-next').onclick=()=>changeSlide(1);el('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await el('present-root').requestFullscreen()}catch{el('fullscreen').textContent='Fullscreen không khả dụng'}};}
+function drawSlide(){const s=slides[slide];el('slide').innerHTML=`<p class="eyebrow">${s[0]}</p><span class="big">${s[3]}</span><h1>${s[1]}</h1><p class="sub">${s[2]}</p>${slide===5?'<div class="actions"><button class="button primary" id="open-demo">Mở test-478 →</button></div>':''}`;el('slide-index').textContent=`${slide+1} / ${slides.length}`;el('slide-prev').disabled=slide===0;el('slide-next').disabled=slide===slides.length-1;if(el('open-demo'))el('open-demo').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();selected='test-478';filter='all';query='test-478';modelFilter='all';page=0;location.hash='explorer'}}
+function changeSlide(n){slide=Math.max(0,Math.min(slides.length-1,slide+n));drawSlide()}
+function about(){main.innerHTML=title('07 / ABOUT','Thông tin nghiên cứu','HTTM · Lớp 22Nh15 · Tái lập bài báo Hao et al.')+`<div class="grid">${panel('Đào Hữu Quý','<p>Model, dataset, training pipeline và kết quả thực nghiệm gốc.</p><a href="https://github.com/daoquy123" target="_blank" rel="noopener">GitHub · daoquy123 ↗</a>')}${panel('Nguyễn Hồng Nhung','<p>Frontend, trực quan hóa kết quả, Logic Graph và Reasoning Inspector.</p><a href="https://github.com/shun2195" target="_blank" rel="noopener">GitHub · shun2195 ↗</a>')}</div>${panel('Phạm vi & tính tái lập','<p>Website sử dụng prediction đã chạy. Curriculum là mô phỏng; Logic Graph tìm đường suy luận từ dữ kiện, không đọc hidden state.</p><p>Inspector đối chiếu từng mệnh đề, không kiểm định toàn chuỗi. Bản dịch: 16 mẫu test từ demo gốc.</p><div class="actions"><a class="button" href="https://github.com/daoquy123/Coconut" target="_blank" rel="noopener">Repo gốc ↗</a><a class="button" href="https://arxiv.org/abs/2412.06769" target="_blank" rel="noopener">Paper ↗</a></div>')}${panel('Dữ liệu sử dụng','<p>results/predictions_nocot.jsonl · predictions_cot.jsonl · predictions_coconut.jsonl</p><p>results/summary.csv · run_config_extract.json · demo_site/data.js</p><p class="sub">500 ID ghép cặp. Tạo dữ liệu: node build-data.cjs.</p>')}`;}
+const renderers={overview,architecture,dataset,explorer,reasoning,analytics,presentation,about};
+function stopTimer(){if(stageTimer){clearInterval(stageTimer);stageTimer=null}}
+function render(){stopTimer();let next=location.hash.slice(1);if(!renderers[next])next='overview';route=next;el('crumb').textContent=pages.find(p=>p[0]===next)[1];nav.querySelectorAll('a').forEach(a=>{a.classList.toggle('active',a.dataset.route===next);if(a.dataset.route===next)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});el('sidebar').classList.remove('open');el('menu').setAttribute('aria-expanded','false');renderers[next]();window.scrollTo(0,0);}
+el('theme').onclick=()=>{let t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;el('theme').textContent=t==='dark'?'☀':'☾';try{localStorage.setItem('coconut-heritage-theme',t)}catch{}};try{let t=localStorage.getItem('coconut-heritage-theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;el('theme').textContent=t==='dark'?'☀':'☾'}}catch{}
+el('menu').onclick=()=>{let open=el('sidebar').classList.toggle('open');el('menu').setAttribute('aria-expanded',String(open))};document.addEventListener('keydown',e=>{if(e.key==='Escape'){el('sidebar').classList.remove('open');el('menu').setAttribute('aria-expanded','false')}if(route==='presentation'&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){if(e.key==='ArrowRight'){e.preventDefault();changeSlide(1)}if(e.key==='ArrowLeft'){e.preventDefault();changeSlide(-1)}}});document.addEventListener('fullscreenchange',()=>{const r=el('present-root');if(r){r.classList.toggle('presentation-full',!!document.fullscreenElement);el('fullscreen').textContent=document.fullscreenElement?'⛶ Thoát':'⛶ Fullscreen'}});window.addEventListener('hashchange',render);render();
 })();
