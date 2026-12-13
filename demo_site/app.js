@@ -111,6 +111,71 @@
     return ok ? "ok" : "bad";
   }
 
+  /** Dịch câu ProsQA kiểu cố định sang tiếng Việt (giữ tên thực thể/lớp). */
+  function translateProsQALine(line) {
+    const t = line.trim();
+    if (!t) return "";
+
+    if (/^#{1,3}\s*/.test(t)) {
+      const rest = t.replace(/^#{1,3}\s*/, "");
+      return "### " + translateProsQALine(rest);
+    }
+
+    let m = t.match(/^Every (\w+) is an? (\w+)\.?$/i);
+    if (m) return `Mọi ${m[1]} đều là một ${m[2]}.`;
+
+    m = t.match(/^Is (\w+) an? (\w+) or (\w+)\??$/i);
+    if (m) return `${m[1]} là ${m[2]} hay ${m[3]}?`;
+
+    m = t.match(/^(\w+) is an? (\w+)\.?$/i);
+    if (m) return `${m[1]} là một ${m[2]}.`;
+
+    return t;
+  }
+
+  function translateProsQAText(text, { nLatent = 6 } = {}) {
+    if (!text) return "";
+    // Gộp cụm latent thành một dòng chú thích tiếng Việt
+    let s = text.replace(
+      /<\|start-latent\|>(?:<\|latent\|>)+<\|end-latent\|>/g,
+      `\n[ ${nLatent} bước suy nghĩ ẩn <|latent|> — không phải đáp án chữ ]\n`
+    );
+    s = s.replace(/<\|start-latent\|>/g, "[bắt đầu latent]");
+    s = s.replace(/<\|end-latent\|>/g, "[hết latent]");
+    s = s.replace(/<\|latent\|>/g, "·");
+
+    return s
+      .split(/\n/)
+      .map((line) => {
+        // Dòng đề có nhiều câu cùng một dòng
+        if (line.includes(". ") && !line.includes("<|") && !line.startsWith("[")) {
+          return line
+            .split(/(?<=[.?!])\s+/)
+            .map(translateProsQALine)
+            .filter(Boolean)
+            .join(" ");
+        }
+        if (line.trim().startsWith("[")) return line.trim();
+        return translateProsQALine(line);
+      })
+      .filter((x, i, arr) => !(x === "" && arr[i - 1] === ""))
+      .join("\n")
+      .trim();
+  }
+
+  /** File prediction lưu raw = prompt (đề) + phần generate. Demo chỉ hiện phần model sinh. */
+  function generationOnly(raw, question) {
+    if (!raw) return "";
+    let out = raw;
+    if (question && raw.startsWith(question)) {
+      out = raw.slice(question.length);
+    } else if (question) {
+      const i = raw.indexOf(question);
+      if (i >= 0) out = raw.slice(i + question.length);
+    }
+    return out.replace(/^\s*\n?/, "").trim();
+  }
+
   function showSample(s) {
     if (!s) {
       panel.hidden = true;
@@ -131,26 +196,45 @@
     document.getElementById("sample-question-vi").textContent =
       s.question_vi || "(chưa có bản dịch)";
     document.getElementById("sample-gold").textContent = s.gold;
-    document.getElementById("sample-gold-vi").textContent = s.gold_vi
-      ? `Tiếng Việt: ${s.gold_vi}`
-      : "";
+    document.getElementById("sample-gold-vi").textContent =
+      s.gold_vi || "(chưa có bản dịch)";
 
     const cotPred = document.getElementById("sample-cot-pred");
-    const cotExtra = s.cot_pred_vi ? ` · ${s.cot_pred_vi}` : "";
     cotPred.textContent =
-      s.cot_pred + (s.cot_correct ? " (đúng)" : " (sai)") + cotExtra;
+      s.cot_pred + (s.cot_correct ? " (đúng)" : " (sai)");
     cotPred.className = "pred " + mark(s.cot_correct);
+    document.getElementById("sample-cot-pred-vi").textContent = s.cot_pred_vi
+      ? `Bản dịch: ${s.cot_pred_vi}`
+      : "Bản dịch: (chưa có)";
 
     const cocoPred = document.getElementById("sample-coconut-pred");
-    const cocoExtra = s.coconut_pred_vi ? ` · ${s.coconut_pred_vi}` : "";
     cocoPred.textContent =
-      s.coconut_pred +
-      (s.coconut_correct ? " (đúng)" : " (sai)") +
-      cocoExtra;
+      s.coconut_pred + (s.coconut_correct ? " (đúng)" : " (sai)");
     cocoPred.className = "pred " + mark(s.coconut_correct);
+    document.getElementById("sample-coconut-pred-vi").textContent =
+      s.coconut_pred_vi
+        ? `Bản dịch: ${s.coconut_pred_vi}`
+        : "Bản dịch: (chưa có)";
 
-    document.getElementById("sample-cot-raw").textContent = s.cot_raw;
-    document.getElementById("sample-coconut-raw").textContent = s.coconut_raw;
+    const nLatent = s.coconut_latent_steps || 6;
+    document.getElementById("sample-latent-explain").innerHTML =
+      `<strong>&lt;|latent|&gt; không phải đáp án.</strong> ` +
+      `Đó là ${nLatent} chỗ trống Coconut gắn sau đề để model “nghĩ” bằng vector ẩn (không viết chữ). ` +
+      `Đáp án chữ thật nằm sau <code>###</code>: <em>${s.coconut_pred}</em>` +
+      (s.coconut_pred_vi ? ` — <em>${s.coconut_pred_vi}</em>` : "") +
+      `.`;
+
+    const cotGen = generationOnly(s.cot_raw, s.question);
+    const cocoGen = generationOnly(s.coconut_raw, s.question);
+
+    document.getElementById("sample-cot-raw").textContent = cotGen;
+    document.getElementById("sample-cot-raw-vi").textContent =
+      translateProsQAText(cotGen);
+    document.getElementById("sample-coconut-raw").textContent = cocoGen;
+    document.getElementById("sample-coconut-raw-vi").textContent =
+      translateProsQAText(cocoGen, {
+        nLatent: s.coconut_latent_steps || 6,
+      });
   }
 
   filtersEl.addEventListener("click", (e) => {
@@ -268,9 +352,8 @@
     document.getElementById("example-question-vi").textContent =
       x.question_vi || "";
     document.getElementById("example-answer").textContent = x.answer;
-    document.getElementById("example-answer-vi").textContent = x.answer_vi
-      ? `Tiếng Việt: ${x.answer_vi}`
-      : "";
+    document.getElementById("example-answer-vi").textContent =
+      x.answer_vi || "(chưa có bản dịch)";
     const stepsEl = document.getElementById("example-steps");
     const steps = x.steps || [];
     const stepsVi = x.steps_vi || [];
@@ -300,4 +383,5 @@
     renderExFilters();
     renderExIds();
   }
+
 })();

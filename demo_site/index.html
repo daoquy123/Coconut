@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -31,8 +31,14 @@
     <section id="compare" class="section">
       <h2>So sánh rõ 3 phiên bản</h2>
       <p class="section-note">
-        Đề giống nhau. Khác duy nhất phần <strong>sau đề</strong> khi train, và prompt lúc test.
+        Đề giống nhau (facts + câu hỏi trong ProsQA). Phần <strong>sau đề</strong> do từng phương pháp gắn:
+        CoT thêm bước chữ; Coconut gắn token latent (không có sẵn trong đề gốc).
         Ví dụ dưới lấy từ mẫu <code id="compare-sample-id">train-10356</code>.
+      </p>
+      <p class="source-line">
+        <strong>Nguồn:</strong>
+        <code>demo_site/prompt_examples.json</code> ·
+        điểm test từ <code>results/summary.csv</code> (313 / 347 / 367 trên 500)
       </p>
 
       <div class="compare-table-wrap">
@@ -53,12 +59,6 @@
               <td>Thay bước chữ bằng bước ẩn (latent) trong không gian liên tục</td>
             </tr>
             <tr>
-              <th scope="row">Config</th>
-              <td><code>no_cot: True</code></td>
-              <td><code>cot: True</code></td>
-              <td><code>coconut: True</code>, stage 0→6</td>
-            </tr>
-            <tr>
               <th scope="row">Sau đề khi train</th>
               <td>
                 <pre class="tail-box">### Rex is a shumpus.</pre>
@@ -77,7 +77,7 @@ Every yerpus is a shumpus.
 &lt;|end-latent|&gt;
 Every yerpus is a shumpus.
 ### Rex is a shumpus.</pre>
-                <p class="tail-hint">Stage 2: 2 latent thay 2 bước đầu</p>
+                <p class="tail-hint">Token do Coconut gắn — stage 2: 2 latent thay 2 bước chữ đầu</p>
               </td>
             </tr>
             <tr>
@@ -94,7 +94,7 @@ Every yerpus is a shumpus.
 &lt;|start-latent|&gt;
 &lt;|latent|&gt; × 6
 &lt;|end-latent|&gt;</pre>
-                <p class="tail-hint">6 bước ẩn rồi sinh đáp án</p>
+                <p class="tail-hint">Đề + 6 slot <code>&lt;|latent|&gt;</code> (không phải đáp án — chỗ để suy nghĩ ẩn), rồi mới sinh chữ đáp án</p>
               </td>
             </tr>
             <tr>
@@ -108,7 +108,8 @@ Every yerpus is a shumpus.
       </div>
 
       <p class="delta">
-        Cùng đề → cơ bản không bước · CoT thêm bước chữ · Coconut thay bước chữ bằng <code>&lt;|latent|&gt;</code>.
+        Cùng đề → cơ bản không bước · CoT thêm bước chữ · Coconut gắn <code>&lt;|latent|&gt;</code>
+        (slot suy nghĩ ẩn, <strong>không phải đáp án</strong>; đáp án chữ nằm sau <code>###</code>).
         Kết quả: cơ bản &lt; CoT &lt; Coconut.
       </p>
 
@@ -120,7 +121,13 @@ Every yerpus is a shumpus.
 
     <section id="data-split" class="section">
       <h2>Chia tập dữ liệu ProsQA</h2>
-      <p class="section-note">Nguồn data/prosqa_*.json và data/budget_3k/manifest.json (seed 0). Script scripts/prepare_budget_data.py</p>
+      <p class="section-note">Budget 3 000 mẫu train, giữ nguyên valid 300 và test 500 (seed 0).</p>
+      <p class="source-line">
+        <strong>Nguồn:</strong>
+        <code>data/prosqa_*.json</code> ·
+        <code>data/budget_3k/manifest.json</code> ·
+        <code>scripts/prepare_budget_data.py</code>
+      </p>
 
       <div class="split-flow" aria-label="Luồng chia dữ liệu">
         <div class="flow-box">
@@ -185,7 +192,13 @@ Every yerpus is a shumpus.
 
     <section id="examples" class="section">
       <h2>Ví dụ train và validation</h2>
-      <p class="section-note">Mẫu thật từ data/budget_3k (kèm đáp án và các bước giải dùng khi train CoT). Test demo nằm ở phần dưới.</p>
+      <p class="section-note">Mẫu thật kèm đáp án và gold steps dùng khi train CoT. Test demo nằm ở phần dưới.</p>
+      <p class="source-line">
+        <strong>Nguồn:</strong>
+        <code>data/budget_3k/prosqa_train.json</code> ·
+        <code>data/budget_3k/prosqa_valid.json</code> ·
+        (nhúng trong <code>demo_site/data.js</code>)
+      </p>
       <div class="filters" id="example-filters" role="tablist" aria-label="Train hoặc validation"></div>
       <div class="id-list" id="example-ids"></div>
       <article class="sample" id="example-panel" hidden>
@@ -200,8 +213,9 @@ Every yerpus is a shumpus.
           <pre id="example-question-vi" class="vi"></pre>
         </div>
         <div class="sample-block gold">
-          <h4>Đáp án</h4>
+          <h4>Đáp án (tiếng Anh)</h4>
           <p id="example-answer"></p>
+          <h4 class="vi-label">Bản dịch đáp án</h4>
           <p id="example-answer-vi" class="vi-inline"></p>
         </div>
         <div class="sample-block">
@@ -213,7 +227,13 @@ Every yerpus is a shumpus.
 
     <section id="scores" class="section">
       <h2>Độ chính xác trên test</h2>
-      <p class="section-note">Nguồn results/summary.csv và results/contingency_four_groups.json</p>
+      <p class="section-note">Accuracy trên cùng 500 câu test sau khi chọn checkpoint theo validation.</p>
+      <p class="source-line">
+        <strong>Nguồn:</strong>
+        <code>results/summary.csv</code> ·
+        <code>results/predictions_{nocot,cot,coconut}.jsonl</code> ·
+        chi tiết trong <code>report_evidence.md</code>
+      </p>
 
       <div class="score-stage" id="score-stage">
         <div class="score-row">
@@ -247,7 +267,12 @@ Every yerpus is a shumpus.
 
     <section id="groups" class="section">
       <h2>Bốn nhóm khi ghép theo ID (CoT vs Coconut)</h2>
-      <p class="section-note">McNemar exact two-sided ghi dưới đây. Nguồn results/contingency_four_groups.json</p>
+      <p class="section-note">Ghép theo ID giữa CoT và Coconut; McNemar exact two-sided ghi dưới bảng.</p>
+      <p class="source-line">
+        <strong>Nguồn:</strong>
+        <code>results/contingency_four_groups.json</code> ·
+        script <code>scripts/analyze_paired_predictions.py</code>
+      </p>
       <div class="group-grid" id="group-grid"></div>
       <p class="mcnemar" id="mcnemar-line"></p>
     </section>
@@ -255,6 +280,12 @@ Every yerpus is a shumpus.
     <section id="explorer" class="section">
       <h2>So đáp án thật trên từng câu</h2>
       <p class="section-note">Chọn nhóm rồi chọn ID. Đề và output lấy từ predictions đã chạy, không sinh lại trên trình duyệt.</p>
+      <p class="source-line">
+        <strong>Nguồn:</strong>
+        <code>results/predictions_cot.jsonl</code> ·
+        <code>results/predictions_coconut.jsonl</code> ·
+        nhóm từ <code>results/contingency_four_groups.json</code>
+      </p>
 
       <div class="filters" id="filters" role="tablist" aria-label="Lọc theo nhóm"></div>
       <div class="id-list" id="id-list"></div>
@@ -271,25 +302,35 @@ Every yerpus is a shumpus.
           <pre id="sample-question-vi" class="vi"></pre>
         </div>
         <div class="sample-block gold">
-          <h4>Đáp án chuẩn</h4>
+          <h4>Đáp án chuẩn (tiếng Anh)</h4>
           <p id="sample-gold"></p>
+          <h4 class="vi-label">Bản dịch đáp án</h4>
           <p id="sample-gold-vi" class="vi-inline"></p>
         </div>
         <div class="compare">
           <div class="col cot-col">
             <h4>CoT</h4>
             <p class="pred" id="sample-cot-pred"></p>
-            <details>
-              <summary>Output thô</summary>
+            <p id="sample-cot-pred-vi" class="vi-inline"></p>
+            <p class="output-note">Khi test chỉ đưa <strong>đề</strong> vào model. Dưới đây là phần model <strong>sinh thêm</strong> (không lặp lại đề).</p>
+            <details open>
+              <summary>Phần model sinh (bước chữ + đáp án)</summary>
               <pre id="sample-cot-raw"></pre>
+              <h4 class="vi-label">Bản dịch</h4>
+              <pre id="sample-cot-raw-vi" class="vi"></pre>
             </details>
           </div>
           <div class="col coconut-col">
             <h4>Coconut</h4>
             <p class="pred" id="sample-coconut-pred"></p>
-            <details>
-              <summary>Output thô (có latent)</summary>
+            <p id="sample-coconut-pred-vi" class="vi-inline"></p>
+            <p class="latent-explain" id="sample-latent-explain"></p>
+            <p class="output-note">Khi test: đề + 6 slot latent. Dưới đây chỉ phần sau đề (slot + đáp án sau <code>###</code>).</p>
+            <details open>
+              <summary>Phần sau đề (latent + đáp án)</summary>
               <pre id="sample-coconut-raw"></pre>
+              <h4 class="vi-label">Bản dịch</h4>
+              <pre id="sample-coconut-raw-vi" class="vi"></pre>
             </details>
           </div>
         </div>
@@ -302,7 +343,7 @@ Every yerpus is a shumpus.
     <p>Repo <a id="repo-link" href="https://github.com/daoquy123/Coconut">daoquy123/Coconut</a> · Bài gốc Hao et al. arXiv:2412.06769v3</p>
   </footer>
 
-  <script src="data.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="data.js?v=19"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

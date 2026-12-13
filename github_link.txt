@@ -1,0 +1,14 @@
+HTTM – Các hệ thống thông minh (22Nh15)
+Đồ án cuối kỳ: Tái lập Coconut trên ProsQA (Hao et al., arXiv:2412.06769v3)
+
+GitHub repository (mã nguồn + dataset budget + kết quả predictions):
+https://github.com/daoquy123/Coconut
+
+Thành viên nhóm (GitHub ID):
+- Đào Hữu Quý – daoquy123 – https://github.com/daoquy123
+- Nguyễn Hồng Nhung – shun2195 – https://github.com/shun2195
+
+Liên hệ nộp / chia sẻ repo với GV:
+ninhkhanhduy@gmail.com
+
+Ghi chú: checkpoint huấn luyện (runs/) không đẩy lên GitHub vì dung lượng lớn; cấu hình, data/budget_3k, results/predictions_*.jsonl và mã nguồn train/eval/demo đủ để tái lập và chấm theo README.md.
