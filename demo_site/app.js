@@ -177,10 +177,13 @@
   const promptFilters = document.getElementById("prompt-filters");
   const promptFull = document.getElementById("prompt-full");
   const promptMeta = document.getElementById("prompt-sample-meta");
+  const compareId = document.getElementById("compare-sample-id");
+  if (promptEx && compareId) compareId.textContent = promptEx.id;
+
   if (promptEx && promptFilters && promptFull) {
     if (promptMeta) {
       promptMeta.textContent =
-        `Mẫu ${promptEx.id} từ data/budget_3k. Dưới đây là chuỗi text thật (decode logic dataset). Chọn tab để xem từng prompt.`;
+        `Chuỗi đầy đủ mẫu ${promptEx.id}. Tab chỉ đổi phần sau đề — đề giữ nguyên.`;
     }
     const promptTabs = [
       { key: "nocot_train", label: "Cơ bản · train" },
