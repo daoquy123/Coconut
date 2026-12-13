@@ -1,0 +1,2623 @@
+{
+  "id": "test-478",
+  "ks": {
+    "0": {
+      "official_generation": "### Bob is a gerpus.",
+      "traced_generation": "### Bob is a gerpus.",
+      "greedy_steps": [
+        {
+          "pos": 0,
+          "token_id": 21017,
+          "token": "###",
+          "text": "###",
+          "prob": 0.7613770961761475,
+          "logprob": -0.27262648940086365,
+          "source": "after_latent_block_via_Coconut.forward"
+        },
+        {
+          "pos": 1,
+          "token_id": 5811,
+          "token": "ĠBob",
+          "text": " Bob",
+          "prob": 0.9999997615814209,
+          "logprob": -2.3841855067985307e-07,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 2,
+          "token_id": 318,
+          "token": "Ġis",
+          "text": " is",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 3,
+          "token_id": 257,
+          "token": "Ġa",
+          "text": " a",
+          "prob": 0.9999551773071289,
+          "logprob": -4.482168878894299e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 4,
+          "token_id": 27602,
+          "token": "Ġger",
+          "text": " ger",
+          "prob": 0.7981396317481995,
+          "logprob": -0.22547172009944916,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 5,
+          "token_id": 79,
+          "token": "p",
+          "text": "p",
+          "prob": 0.9999914169311523,
+          "logprob": -8.583032467868179e-06,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 6,
+          "token_id": 385,
+          "token": "us",
+          "text": "us",
+          "prob": 0.9999997615814209,
+          "logprob": -2.3841855067985307e-07,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 7,
+          "token_id": 13,
+          "token": ".",
+          "text": ".",
+          "prob": 0.999974250793457,
+          "logprob": -2.5748875486897305e-05,
+          "source": "base_causallm_greedy"
+        }
+      ],
+      "greedy_path_seq_logprob": -0.4981778399341579,
+      "teacher_force_same_ids_seq_logprob": -0.4981778399341579,
+      "abs_delta_generate_vs_tf_same_ids": 0.0,
+      "option_scores": [
+        {
+          "option": "gerpus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            27602,
+            79,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġger",
+            "p",
+            "us",
+            "."
+          ],
+          "n_tokens": 4,
+          "token_rows": [
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.0001501346123404801,
+              "logprob": -8.803977966308594,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999896287918091,
+              "logprob": -1.0371154530730564e-05,
+              "argmax_id": 79,
+              "argmax_token": "p",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999996423721313,
+              "logprob": -3.576278118089249e-07,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.999896764755249,
+              "logprob": -0.00010322991875000298,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -8.804091925009686,
+          "length_normalized_logprob": -2.2010229812524216,
+          "normalized_prob": 0.34277235805957323
+        },
+        {
+          "option": "impus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            848,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġimp",
+            "us",
+            "."
+          ],
+          "n_tokens": 3,
+          "token_rows": [
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.00028784622554667294,
+              "logprob": -8.153083801269531,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999903440475464,
+              "logprob": -9.65590606938349e-06,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999654293060303,
+              "logprob": -3.45700973412022e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -8.153128027272942,
+          "length_normalized_logprob": -2.717709342424314,
+          "normalized_prob": 0.6572276419404268
+        }
+      ],
+      "full_answer_scores": [
+        {
+          "text": "### Bob is a gerpus.",
+          "n_tokens": 8,
+          "seq_logprob": -0.4981778399341579,
+          "length_normalized_logprob": -0.062272229991769734,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.7613770961761475,
+              "logprob": -0.27262648940086365,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 0.9999997615814209,
+              "logprob": -2.3841855067985307e-07,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999551773071289,
+              "logprob": -4.482168878894299e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.7981396317481995,
+              "logprob": -0.22547172009944916,
+              "argmax_id": 27602,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999914169311523,
+              "logprob": -8.583032467868179e-06,
+              "argmax_id": 79,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999997615814209,
+              "logprob": -2.3841855067985307e-07,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.999974250793457,
+              "logprob": -2.5748875486897305e-05,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        },
+        {
+          "text": "### Bob is a impus.",
+          "n_tokens": 7,
+          "seq_logprob": -1.8870659757407964,
+          "length_normalized_logprob": -0.26958085367725665,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.7613770961761475,
+              "logprob": -0.27262648940086365,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 0.9999997615814209,
+              "logprob": -2.3841855067985307e-07,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999551773071289,
+              "logprob": -4.482168878894299e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.19901476800441742,
+              "logprob": -1.6143763065338135,
+              "argmax_id": 27602,
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.999996542930603,
+              "logprob": -3.4570634852570947e-06,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999853372573853,
+              "logprob": -1.4662635294371285e-05,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        }
+      ]
+    },
+    "1": {
+      "official_generation": "### Bob is a gerpus.",
+      "traced_generation": "### Bob is a gerpus.",
+      "greedy_steps": [
+        {
+          "pos": 0,
+          "token_id": 21017,
+          "token": "###",
+          "text": "###",
+          "prob": 0.9999618530273438,
+          "logprob": -3.814624506048858e-05,
+          "source": "after_latent_block_via_Coconut.forward"
+        },
+        {
+          "pos": 1,
+          "token_id": 5811,
+          "token": "ĠBob",
+          "text": " Bob",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 2,
+          "token_id": 318,
+          "token": "Ġis",
+          "text": " is",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 3,
+          "token_id": 257,
+          "token": "Ġa",
+          "text": " a",
+          "prob": 0.9999308586120605,
+          "logprob": -6.913899414939806e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 4,
+          "token_id": 27602,
+          "token": "Ġger",
+          "text": " ger",
+          "prob": 0.7572281360626221,
+          "logprob": -0.2780907154083252,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 5,
+          "token_id": 79,
+          "token": "p",
+          "text": "p",
+          "prob": 0.9999877214431763,
+          "logprob": -1.2278481335670222e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 6,
+          "token_id": 385,
+          "token": "us",
+          "text": "us",
+          "prob": 0.9999997615814209,
+          "logprob": -2.3841855067985307e-07,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 7,
+          "token_id": 13,
+          "token": ".",
+          "text": ".",
+          "prob": 0.9999973773956299,
+          "logprob": -2.622600959512056e-06,
+          "source": "base_causallm_greedy"
+        }
+      ],
+      "greedy_path_seq_logprob": -0.27821314014838094,
+      "teacher_force_same_ids_seq_logprob": -0.27821314014838094,
+      "abs_delta_generate_vs_tf_same_ids": 0.0,
+      "option_scores": [
+        {
+          "option": "gerpus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            27602,
+            79,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġger",
+            "p",
+            "us",
+            "."
+          ],
+          "n_tokens": 4,
+          "token_rows": [
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 7.471870048902929e-05,
+              "logprob": -9.50178050994873,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999842643737793,
+              "logprob": -1.5735502529423684e-05,
+              "argmax_id": 79,
+              "argmax_token": "p",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999996423721313,
+              "logprob": -3.576278118089249e-07,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999895095825195,
+              "logprob": -1.0490362910786644e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -9.501807093441982,
+          "length_normalized_logprob": -2.3754517733604956,
+          "normalized_prob": 0.26234575035497465
+        },
+        {
+          "option": "impus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            848,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġimp",
+            "us",
+            "."
+          ],
+          "n_tokens": 3,
+          "token_rows": [
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.00021009004558436573,
+              "logprob": -8.467974662780762,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999938011169434,
+              "logprob": -6.198863957251888e-06,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999856948852539,
+              "logprob": -1.4305012882687151e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -8.467995166657602,
+          "length_normalized_logprob": -2.822665055552534,
+          "normalized_prob": 0.7376542496450254
+        }
+      ],
+      "full_answer_scores": [
+        {
+          "text": "### Bob is a gerpus.",
+          "n_tokens": 8,
+          "seq_logprob": -0.27821314014838094,
+          "length_normalized_logprob": -0.03477664251854762,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999618530273438,
+              "logprob": -3.814624506048858e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999308586120605,
+              "logprob": -6.913899414939806e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.7572281360626221,
+              "logprob": -0.2780907154083252,
+              "argmax_id": 27602,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999877214431763,
+              "logprob": -1.2278481335670222e-05,
+              "argmax_id": 79,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999997615814209,
+              "logprob": -2.3841855067985307e-07,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999973773956299,
+              "logprob": -2.622600959512056e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        },
+        {
+          "text": "### Bob is a impus.",
+          "n_tokens": 7,
+          "seq_logprob": -1.4308433501330455,
+          "length_normalized_logprob": -0.20440619287614936,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999618530273438,
+              "logprob": -3.814624506048858e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999308586120605,
+              "logprob": -6.913899414939806e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.23913472890853882,
+              "logprob": -1.4307281970977783,
+              "argmax_id": 27602,
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999972581863403,
+              "logprob": -2.7418097943154862e-06,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999948740005493,
+              "logprob": -5.125986263010418e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        }
+      ]
+    },
+    "2": {
+      "official_generation": "### Bob is a gerpus.",
+      "traced_generation": "### Bob is a gerpus.",
+      "greedy_steps": [
+        {
+          "pos": 0,
+          "token_id": 21017,
+          "token": "###",
+          "text": "###",
+          "prob": 0.9999626874923706,
+          "logprob": -3.731181277544238e-05,
+          "source": "after_latent_block_via_Coconut.forward"
+        },
+        {
+          "pos": 1,
+          "token_id": 5811,
+          "token": "ĠBob",
+          "text": " Bob",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 2,
+          "token_id": 318,
+          "token": "Ġis",
+          "text": " is",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 3,
+          "token_id": 257,
+          "token": "Ġa",
+          "text": " a",
+          "prob": 0.9999344348907471,
+          "logprob": -6.55629628454335e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 4,
+          "token_id": 27602,
+          "token": "Ġger",
+          "text": " ger",
+          "prob": 0.7597757577896118,
+          "logprob": -0.27473196387290955,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 5,
+          "token_id": 79,
+          "token": "p",
+          "text": "p",
+          "prob": 0.9999874830245972,
+          "logprob": -1.2516897186287679e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 6,
+          "token_id": 385,
+          "token": "us",
+          "text": "us",
+          "prob": 0.9999997615814209,
+          "logprob": -2.3841855067985307e-07,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 7,
+          "token_id": 13,
+          "token": ".",
+          "text": ".",
+          "prob": 0.9999972581863403,
+          "logprob": -2.7418097943154862e-06,
+          "source": "base_causallm_greedy"
+        }
+      ],
+      "greedy_path_seq_logprob": -0.2748503357740617,
+      "teacher_force_same_ids_seq_logprob": -0.2748503357740617,
+      "abs_delta_generate_vs_tf_same_ids": 0.0,
+      "option_scores": [
+        {
+          "option": "gerpus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            27602,
+            79,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġger",
+            "p",
+            "us",
+            "."
+          ],
+          "n_tokens": 4,
+          "token_rows": [
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 9.262064122594893e-05,
+              "logprob": -9.286998748779297,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999823570251465,
+              "logprob": -1.764281842042692e-05,
+              "argmax_id": 79,
+              "argmax_token": "p",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999995231628418,
+              "logprob": -4.768370445162873e-07,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999892711639404,
+              "logprob": -1.07287787614041e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -9.287027597213523,
+          "length_normalized_logprob": -2.321756899303381,
+          "normalized_prob": 0.28582033939963164
+        },
+        {
+          "option": "impus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            848,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġimp",
+            "us",
+            "."
+          ],
+          "n_tokens": 3,
+          "token_rows": [
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.00023142962891142815,
+              "logprob": -8.371234893798828,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999932050704956,
+              "logprob": -6.794906312279636e-06,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999852180480957,
+              "logprob": -1.4781842764932662e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -8.371256470547905,
+          "length_normalized_logprob": -2.7904188235159686,
+          "normalized_prob": 0.7141796606003684
+        }
+      ],
+      "full_answer_scores": [
+        {
+          "text": "### Bob is a gerpus.",
+          "n_tokens": 8,
+          "seq_logprob": -0.2748503357740617,
+          "length_normalized_logprob": -0.03435629197175771,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999626874923706,
+              "logprob": -3.731181277544238e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999344348907471,
+              "logprob": -6.55629628454335e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.7597757577896118,
+              "logprob": -0.27473196387290955,
+              "argmax_id": 27602,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999874830245972,
+              "logprob": -1.2516897186287679e-05,
+              "argmax_id": 79,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999997615814209,
+              "logprob": -2.3841855067985307e-07,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999972581863403,
+              "logprob": -2.7418097943154862e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        },
+        {
+          "text": "### Bob is a impus.",
+          "n_tokens": 7,
+          "seq_logprob": -1.441744205473242,
+          "length_normalized_logprob": -0.20596345792474885,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999626874923706,
+              "logprob": -3.731181277544238e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999344348907471,
+              "logprob": -6.55629628454335e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.2365412712097168,
+              "logprob": -1.441632628440857,
+              "argmax_id": 27602,
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999971389770508,
+              "logprob": -2.861018856492592e-06,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.999994158744812,
+              "logprob": -5.8412379075889476e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        }
+      ]
+    },
+    "3": {
+      "official_generation": "### Bob is a gerpus.",
+      "traced_generation": "### Bob is a gerpus.",
+      "greedy_steps": [
+        {
+          "pos": 0,
+          "token_id": 21017,
+          "token": "###",
+          "text": "###",
+          "prob": 0.9999634027481079,
+          "logprob": -3.659658250398934e-05,
+          "source": "after_latent_block_via_Coconut.forward"
+        },
+        {
+          "pos": 1,
+          "token_id": 5811,
+          "token": "ĠBob",
+          "text": " Bob",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 2,
+          "token_id": 318,
+          "token": "Ġis",
+          "text": " is",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 3,
+          "token_id": 257,
+          "token": "Ġa",
+          "text": " a",
+          "prob": 0.9999477863311768,
+          "logprob": -5.221230458118953e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 4,
+          "token_id": 27602,
+          "token": "Ġger",
+          "text": " ger",
+          "prob": 0.7638763785362244,
+          "logprob": -0.26934927701950073,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 5,
+          "token_id": 79,
+          "token": "p",
+          "text": "p",
+          "prob": 0.9999876022338867,
+          "logprob": -1.2397689715726301e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 6,
+          "token_id": 385,
+          "token": "us",
+          "text": "us",
+          "prob": 0.9999997615814209,
+          "logprob": -2.3841855067985307e-07,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 7,
+          "token_id": 13,
+          "token": ".",
+          "text": ".",
+          "prob": 0.9999969005584717,
+          "logprob": -3.099436753473128e-06,
+          "source": "base_causallm_greedy"
+        }
+      ],
+      "greedy_path_seq_logprob": -0.2694538214516058,
+      "teacher_force_same_ids_seq_logprob": -0.2694538214516058,
+      "abs_delta_generate_vs_tf_same_ids": 0.0,
+      "option_scores": [
+        {
+          "option": "gerpus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            27602,
+            79,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġger",
+            "p",
+            "us",
+            "."
+          ],
+          "n_tokens": 4,
+          "token_rows": [
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.00011385758261894807,
+              "logprob": -9.080562591552734,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999815225601196,
+              "logprob": -1.847726889536716e-05,
+              "argmax_id": 79,
+              "argmax_token": "p",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999995231628418,
+              "logprob": -4.768370445162873e-07,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999885559082031,
+              "logprob": -1.1444026313256472e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -9.080592989684988,
+          "length_normalized_logprob": -2.270148247421247,
+          "normalized_prob": 0.29761410674467437
+        },
+        {
+          "option": "impus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            848,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġimp",
+            "us",
+            "."
+          ],
+          "n_tokens": 3,
+          "token_rows": [
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.00026870801229961216,
+              "logprob": -8.221885681152344,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999932050704956,
+              "logprob": -6.794906312279636e-06,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999847412109375,
+              "logprob": -1.5258672647178173e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -8.221907734731303,
+          "length_normalized_logprob": -2.740635911577101,
+          "normalized_prob": 0.7023858932553256
+        }
+      ],
+      "full_answer_scores": [
+        {
+          "text": "### Bob is a gerpus.",
+          "n_tokens": 8,
+          "seq_logprob": -0.2694538214516058,
+          "length_normalized_logprob": -0.033681727681450724,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999634027481079,
+              "logprob": -3.659658250398934e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999477863311768,
+              "logprob": -5.221230458118953e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.7638763785362244,
+              "logprob": -0.26934927701950073,
+              "argmax_id": 27602,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999876022338867,
+              "logprob": -1.2397689715726301e-05,
+              "argmax_id": 79,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999997615814209,
+              "logprob": -2.3841855067985307e-07,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999969005584717,
+              "logprob": -3.099436753473128e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        },
+        {
+          "text": "### Bob is a impus.",
+          "n_tokens": 7,
+          "seq_logprob": -1.4592862108606823,
+          "length_normalized_logprob": -0.2084694586943832,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999634027481079,
+              "logprob": -3.659658250398934e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999477863311768,
+              "logprob": -5.221230458118953e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.23242498934268951,
+              "logprob": -1.4591877460479736,
+              "argmax_id": 27602,
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999970197677612,
+              "logprob": -2.9802276912960224e-06,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999933242797852,
+              "logprob": -6.6756979322235566e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "official_generation": "### Bob is a gerpus.",
+      "traced_generation": "### Bob is a gerpus.",
+      "greedy_steps": [
+        {
+          "pos": 0,
+          "token_id": 21017,
+          "token": "###",
+          "text": "###",
+          "prob": 0.9999639987945557,
+          "logprob": -3.6000557884108275e-05,
+          "source": "after_latent_block_via_Coconut.forward"
+        },
+        {
+          "pos": 1,
+          "token_id": 5811,
+          "token": "ĠBob",
+          "text": " Bob",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 2,
+          "token_id": 318,
+          "token": "Ġis",
+          "text": " is",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 3,
+          "token_id": 257,
+          "token": "Ġa",
+          "text": " a",
+          "prob": 0.9999507665634155,
+          "logprob": -4.9232225137529895e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 4,
+          "token_id": 27602,
+          "token": "Ġger",
+          "text": " ger",
+          "prob": 0.7629835605621338,
+          "logprob": -0.27051883935928345,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 5,
+          "token_id": 79,
+          "token": "p",
+          "text": "p",
+          "prob": 0.9999878406524658,
+          "logprob": -1.2159273865108844e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 6,
+          "token_id": 385,
+          "token": "us",
+          "text": "us",
+          "prob": 0.9999997615814209,
+          "logprob": -2.3841855067985307e-07,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 7,
+          "token_id": 13,
+          "token": ".",
+          "text": ".",
+          "prob": 0.9999967813491821,
+          "logprob": -3.2186455882765586e-06,
+          "source": "base_causallm_greedy"
+        }
+      ],
+      "greedy_path_seq_logprob": -0.27061968848030915,
+      "teacher_force_same_ids_seq_logprob": -0.27061968848030915,
+      "abs_delta_generate_vs_tf_same_ids": 0.0,
+      "option_scores": [
+        {
+          "option": "gerpus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            27602,
+            79,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġger",
+            "p",
+            "us",
+            "."
+          ],
+          "n_tokens": 4,
+          "token_rows": [
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.0001272275549126789,
+              "logprob": -8.96953296661377,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999802112579346,
+              "logprob": -1.9788545614574105e-05,
+              "argmax_id": 79,
+              "argmax_token": "p",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999995231628418,
+              "logprob": -4.768370445162873e-07,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.99998939037323,
+              "logprob": -1.0609570381348021e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -8.96956384156681,
+          "length_normalized_logprob": -2.2423909603917025,
+          "normalized_prob": 0.2872229537774041
+        },
+        {
+          "option": "impus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            848,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġimp",
+            "us",
+            "."
+          ],
+          "n_tokens": 3,
+          "token_rows": [
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.00031572720035910606,
+              "logprob": -8.06063175201416,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.999993085861206,
+              "logprob": -6.9141146923357155e-06,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999847412109375,
+              "logprob": -1.5258672647178173e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -8.0606539248015,
+          "length_normalized_logprob": -2.6868846416005,
+          "normalized_prob": 0.712777046222596
+        }
+      ],
+      "full_answer_scores": [
+        {
+          "text": "### Bob is a gerpus.",
+          "n_tokens": 8,
+          "seq_logprob": -0.27061968848030915,
+          "length_normalized_logprob": -0.033827461060038644,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999639987945557,
+              "logprob": -3.6000557884108275e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999507665634155,
+              "logprob": -4.9232225137529895e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.7629835605621338,
+              "logprob": -0.27051883935928345,
+              "argmax_id": 27602,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999878406524658,
+              "logprob": -1.2159273865108844e-05,
+              "argmax_id": 79,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999997615814209,
+              "logprob": -2.3841855067985307e-07,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999967813491821,
+              "logprob": -3.2186455882765586e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        },
+        {
+          "text": "### Bob is a impus.",
+          "n_tokens": 7,
+          "seq_logprob": -1.4556308965852622,
+          "length_normalized_logprob": -0.20794727094075174,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999639987945557,
+              "logprob": -3.6000557884108275e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999507665634155,
+              "logprob": -4.9232225137529895e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.2332754284143448,
+              "logprob": -1.4555354118347168,
+              "argmax_id": 27602,
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999971389770508,
+              "logprob": -2.861018856492592e-06,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999926090240479,
+              "logprob": -7.390948667307384e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        }
+      ]
+    },
+    "5": {
+      "official_generation": "### Bob is a gerpus.",
+      "traced_generation": "### Bob is a gerpus.",
+      "greedy_steps": [
+        {
+          "pos": 0,
+          "token_id": 21017,
+          "token": "###",
+          "text": "###",
+          "prob": 0.9999642372131348,
+          "logprob": -3.576214658096433e-05,
+          "source": "after_latent_block_via_Coconut.forward"
+        },
+        {
+          "pos": 1,
+          "token_id": 5811,
+          "token": "ĠBob",
+          "text": " Bob",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 2,
+          "token_id": 318,
+          "token": "Ġis",
+          "text": " is",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 3,
+          "token_id": 257,
+          "token": "Ġa",
+          "text": " a",
+          "prob": 0.9999597072601318,
+          "logprob": -4.029192859889008e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 4,
+          "token_id": 27602,
+          "token": "Ġger",
+          "text": " ger",
+          "prob": 0.7636886239051819,
+          "logprob": -0.26959511637687683,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 5,
+          "token_id": 79,
+          "token": "p",
+          "text": "p",
+          "prob": 0.9999877214431763,
+          "logprob": -1.2278481335670222e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 6,
+          "token_id": 385,
+          "token": "us",
+          "text": "us",
+          "prob": 0.9999997615814209,
+          "logprob": -2.3841855067985307e-07,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 7,
+          "token_id": 13,
+          "token": ".",
+          "text": ".",
+          "prob": 0.9999967813491821,
+          "logprob": -3.2186455882765586e-06,
+          "source": "base_causallm_greedy"
+        }
+      ],
+      "greedy_path_seq_logprob": -0.2696869059975313,
+      "teacher_force_same_ids_seq_logprob": -0.2696869059975313,
+      "abs_delta_generate_vs_tf_same_ids": 0.0,
+      "option_scores": [
+        {
+          "option": "gerpus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            27602,
+            79,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġger",
+            "p",
+            "us",
+            "."
+          ],
+          "n_tokens": 4,
+          "token_rows": [
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.0001349240046693012,
+              "logprob": -8.910799026489258,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999805688858032,
+              "logprob": -1.9430925021879375e-05,
+              "argmax_id": 79,
+              "argmax_token": "p",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999995231628418,
+              "logprob": -4.768370445162873e-07,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999889135360718,
+              "logprob": -1.1086402082582936e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -8.910830020653407,
+          "length_normalized_logprob": -2.2277075051633517,
+          "normalized_prob": 0.2985685060630695
+        },
+        {
+          "option": "impus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            848,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġimp",
+            "us",
+            "."
+          ],
+          "n_tokens": 3,
+          "token_rows": [
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.0003169760457240045,
+              "logprob": -8.056684494018555,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999938011169434,
+              "logprob": -6.198863957251888e-06,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999845027923584,
+              "logprob": -1.549708758830093e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -8.0567061899701,
+          "length_normalized_logprob": -2.6855687299900333,
+          "normalized_prob": 0.7014314939369305
+        }
+      ],
+      "full_answer_scores": [
+        {
+          "text": "### Bob is a gerpus.",
+          "n_tokens": 8,
+          "seq_logprob": -0.2696869059975313,
+          "length_normalized_logprob": -0.033710863249691414,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999642372131348,
+              "logprob": -3.576214658096433e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999597072601318,
+              "logprob": -4.029192859889008e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.7636886239051819,
+              "logprob": -0.26959511637687683,
+              "argmax_id": 27602,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999877214431763,
+              "logprob": -1.2278481335670222e-05,
+              "argmax_id": 79,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999997615814209,
+              "logprob": -2.3841855067985307e-07,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999967813491821,
+              "logprob": -3.2186455882765586e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        },
+        {
+          "text": "### Bob is a impus.",
+          "n_tokens": 7,
+          "seq_logprob": -1.4586240038302094,
+          "length_normalized_logprob": -0.20837485769002992,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999642372131348,
+              "logprob": -3.576214658096433e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999597072601318,
+              "logprob": -4.029192859889008e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.23257625102996826,
+              "logprob": -1.4585371017456055,
+              "argmax_id": 27602,
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999971389770508,
+              "logprob": -2.861018856492592e-06,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999920129776001,
+              "logprob": -7.986990567587782e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        }
+      ]
+    },
+    "6": {
+      "official_generation": "### Bob is a gerpus.",
+      "traced_generation": "### Bob is a gerpus.",
+      "greedy_steps": [
+        {
+          "pos": 0,
+          "token_id": 21017,
+          "token": "###",
+          "text": "###",
+          "prob": 0.9999648332595825,
+          "logprob": -3.516612196108326e-05,
+          "source": "after_latent_block_via_Coconut.forward"
+        },
+        {
+          "pos": 1,
+          "token_id": 5811,
+          "token": "ĠBob",
+          "text": " Bob",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 2,
+          "token_id": 318,
+          "token": "Ġis",
+          "text": " is",
+          "prob": 1.0,
+          "logprob": 0.0,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 3,
+          "token_id": 257,
+          "token": "Ġa",
+          "text": " a",
+          "prob": 0.9999656677246094,
+          "logprob": -3.433168603805825e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 4,
+          "token_id": 27602,
+          "token": "Ġger",
+          "text": " ger",
+          "prob": 0.7605480551719666,
+          "logprob": -0.27371594309806824,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 5,
+          "token_id": 79,
+          "token": "p",
+          "text": "p",
+          "prob": 0.9999874830245972,
+          "logprob": -1.2516897186287679e-05,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 6,
+          "token_id": 385,
+          "token": "us",
+          "text": "us",
+          "prob": 0.9999997615814209,
+          "logprob": -2.3841855067985307e-07,
+          "source": "base_causallm_greedy"
+        },
+        {
+          "pos": 7,
+          "token_id": 13,
+          "token": ".",
+          "text": ".",
+          "prob": 0.9999967813491821,
+          "logprob": -3.2186455882765586e-06,
+          "source": "base_causallm_greedy"
+        }
+      ],
+      "greedy_path_seq_logprob": -0.2738014148673926,
+      "teacher_force_same_ids_seq_logprob": -0.2738014148673926,
+      "abs_delta_generate_vs_tf_same_ids": 0.0,
+      "option_scores": [
+        {
+          "option": "gerpus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            27602,
+            79,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġger",
+            "p",
+            "us",
+            "."
+          ],
+          "n_tokens": 4,
+          "token_rows": [
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.00015703252574894577,
+              "logprob": -8.759057998657227,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999802112579346,
+              "logprob": -1.9788545614574105e-05,
+              "argmax_id": 79,
+              "argmax_token": "p",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999995231628418,
+              "logprob": -4.768370445162873e-07,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999899864196777,
+              "logprob": -1.0013530300057027e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -8.759088277570186,
+          "length_normalized_logprob": -2.1897720693925464,
+          "normalized_prob": 0.3110246624864693
+        },
+        {
+          "option": "impus",
+          "prefix_ids": [
+            21017,
+            5811,
+            318,
+            257,
+            220
+          ],
+          "prefix_tokens": [
+            "###",
+            "ĠBob",
+            "Ġis",
+            "Ġa",
+            "Ġ"
+          ],
+          "option_ids": [
+            848,
+            385,
+            13
+          ],
+          "option_tokens": [
+            "Ġimp",
+            "us",
+            "."
+          ],
+          "n_tokens": 3,
+          "token_rows": [
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.0003478513681329787,
+              "logprob": -7.963735103607178,
+              "argmax_id": 21017,
+              "argmax_token": "###",
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.999994158744812,
+              "logprob": -5.8412379075889476e-06,
+              "argmax_id": 385,
+              "argmax_token": "us",
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.999985933303833,
+              "logprob": -1.4066597032069694e-05,
+              "argmax_id": 13,
+              "argmax_token": ".",
+              "chose_greedy": true
+            }
+          ],
+          "seq_logprob": -7.963755011442117,
+          "length_normalized_logprob": -2.6545850038140393,
+          "normalized_prob": 0.6889753375135307
+        }
+      ],
+      "full_answer_scores": [
+        {
+          "text": "### Bob is a gerpus.",
+          "n_tokens": 8,
+          "seq_logprob": -0.2738014148673926,
+          "length_normalized_logprob": -0.03422517685842408,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999648332595825,
+              "logprob": -3.516612196108326e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999656677246094,
+              "logprob": -3.433168603805825e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 27602,
+              "token": "Ġger",
+              "text": " ger",
+              "prob": 0.7605480551719666,
+              "logprob": -0.27371594309806824,
+              "argmax_id": 27602,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 79,
+              "token": "p",
+              "text": "p",
+              "prob": 0.9999874830245972,
+              "logprob": -1.2516897186287679e-05,
+              "argmax_id": 79,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999997615814209,
+              "logprob": -2.3841855067985307e-07,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999967813491821,
+              "logprob": -3.2186455882765586e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        },
+        {
+          "text": "### Bob is a impus.",
+          "n_tokens": 7,
+          "seq_logprob": -1.4453386055959072,
+          "length_normalized_logprob": -0.20647694365655817,
+          "rows": [
+            {
+              "token_id": 21017,
+              "token": "###",
+              "text": "###",
+              "prob": 0.9999648332595825,
+              "logprob": -3.516612196108326e-05,
+              "argmax_id": 21017,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 5811,
+              "token": "ĠBob",
+              "text": " Bob",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 5811,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 318,
+              "token": "Ġis",
+              "text": " is",
+              "prob": 1.0,
+              "logprob": 0.0,
+              "argmax_id": 318,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 257,
+              "token": "Ġa",
+              "text": " a",
+              "prob": 0.9999656677246094,
+              "logprob": -3.433168603805825e-05,
+              "argmax_id": 257,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 848,
+              "token": "Ġimp",
+              "text": " imp",
+              "prob": 0.23568502068519592,
+              "logprob": -1.4452590942382812,
+              "argmax_id": 27602,
+              "chose_greedy": false
+            },
+            {
+              "token_id": 385,
+              "token": "us",
+              "text": "us",
+              "prob": 0.9999973773956299,
+              "logprob": -2.622600959512056e-06,
+              "argmax_id": 385,
+              "chose_greedy": true
+            },
+            {
+              "token_id": 13,
+              "token": ".",
+              "text": ".",
+              "prob": 0.9999926090240479,
+              "logprob": -7.390948667307384e-06,
+              "argmax_id": 13,
+              "chose_greedy": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

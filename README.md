@@ -49,6 +49,29 @@ python -m http.server 18080
 
 Mở http://127.0.0.1:18080
 
+- **Demo 1** (`#explorer`): so CoT vs Coconut trên predictions đã lưu.
+- **Demo 2** (`#demo2`): Latent Inspector trên `checkpoint_best_stage6` (không train lại). Dữ liệu tĩnh `demo_site/latent_inspector.json`.
+
+### Demo 2 — phương pháp đo
+
+Script: `scripts/analyze_latent_inspector.py` (GPU khi precompute; website offline không cần GPU).
+
+1. **Free generation** với k = 0…6 latent slots → đáp án tự sinh.
+2. **Answer probability (teacher forcing)** sau cùng prompt đã fill latent (embeds từ `Coconut.forward`, giống generate):
+   - Tiền tố = **longest common BPE** của hai chuỗi `### {entity} is a {option}.` (không `encode('… is a ')` riêng — GPT-2 sẽ chèn token `Ġ` đơn làm lệch điểm).
+   - `seq_logprob` = Σ log P(y_t | …) trên đuôi option
+   - `length_normalized_logprob` = seq_logprob / n_tokens(đuôi)
+   - `normalized_prob` = softmax trên `seq_logprob` giữa hai lựa chọn
+   - Greedy generate vs TF cùng token IDs khớp trong sai số số học; nếu khác lựa chọn “tốt nhất” thì đó là tham lam cục bộ ≠ tối ưu chuỗi (không ép số liệu).
+3. **Logit lens / heatmap**: hᵢ (continuous thought) → softmax(W hᵢ); điểm khái niệm = trung bình nhân xác suất các mảnh BPE (không phải P tuần tự đầy đủ). Latent i **không** giả định = mệnh đề i.
+4. **Logic graph**: BFS trên luật ProsQA + đường gold steps — chứng minh biểu tượng, **không** phải trajectory Coconut.
+
+Can thiệp đổi k trên checkpoint stage 6 khác lịch train; không suy ra “bước sai” chỉ từ Logit Lens. Kiểm tra k=6 khớp `results/predictions_coconut.jsonl` nằm trong `meta.consistency_k6_vs_predictions`.
+
+```powershell
+python scripts/analyze_latent_inspector.py
+```
+
 ## Train / eval lại (nếu cần)
 
 ```powershell
