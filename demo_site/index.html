@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo CoT vs Coconut · ProsQA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="brand">HTTM · CoT vs Coconut · ProsQA</p>
+    <h1>Coconut đúng hơn CoT <em>+20 câu</em> trên cùng 500 mẫu test</h1>
+    <p class="lede">
+      Cùng GPT-2, cùng 3000 mẫu train, cùng 16 epoch. Coconut suy luận bằng latent thought thay vì viết từng bước chữ như CoT.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#explorer">Xem câu demo</a>
+      <a class="btn ghost" href="#prompts">Khác nhau đầu vào</a>
+      <a class="btn ghost" href="#examples">Ví dụ train / val</a>
+      <a class="btn ghost" href="#data-split">Chia tập dữ liệu</a>
+      <a class="btn ghost" href="#scores">Xem số liệu</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="data-split" class="section">
+      <h2>Chia tập dữ liệu ProsQA</h2>
+      <p class="section-note">Nguồn data/prosqa_*.json và data/budget_3k/manifest.json (seed 0). Script scripts/prepare_budget_data.py</p>
+
+      <div class="split-flow" aria-label="Luồng chia dữ liệu">
+        <div class="flow-box">
+          <p class="flow-title">Upstream ProsQA</p>
+          <p class="flow-num">Train 17 886</p>
+          <p class="flow-num">Valid 300</p>
+          <p class="flow-num">Test 500</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-box accent">
+          <p class="flow-title">Budget chạy chính</p>
+          <p class="flow-num">Train <strong>3 000</strong></p>
+          <p class="flow-num">Valid <strong>300</strong></p>
+          <p class="flow-num">Test <strong>500</strong></p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-box">
+          <p class="flow-title">Hai nhánh</p>
+          <p class="flow-num">CoT 16 epoch</p>
+          <p class="flow-num">Coconut 16 epoch</p>
+          <p class="flow-num">Cùng ID train</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">Train full so với train dùng</h3>
+      <div class="usage-wrap">
+        <div class="usage-labels">
+          <span>Dùng 3 000 (16,8%)</span>
+          <span>Không dùng 14 886</span>
+        </div>
+        <div class="usage-bar" role="img" aria-label="3000 trên 17886 mẫu train">
+          <div class="usage-used" style="width:16.8%"></div>
+        </div>
+      </div>
+
+      <h3 class="subhead">Tỷ lệ mẫu trong pipeline budget</h3>
+      <div class="pie-row">
+        <svg class="pie" viewBox="0 0 120 120" aria-hidden="true">
+          <!-- 3000/3800=78.95%, 300/3800=7.89%, 500/3800=13.16% -->
+          <circle cx="60" cy="60" r="40" fill="transparent" stroke="#0f6b5c" stroke-width="20"
+            stroke-dasharray="198.0 251.3" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
+          <circle cx="60" cy="60" r="40" fill="transparent" stroke="#2f5d8c" stroke-width="20"
+            stroke-dasharray="19.8 251.3" stroke-dashoffset="-198.0" transform="rotate(-90 60 60)"></circle>
+          <circle cx="60" cy="60" r="40" fill="transparent" stroke="#c45c26" stroke-width="20"
+            stroke-dasharray="33.1 251.3" stroke-dashoffset="-217.8" transform="rotate(-90 60 60)"></circle>
+        </svg>
+        <ul class="pie-legend">
+          <li><span class="swatch sw-train"></span>Train 3 000 (78,9%)</li>
+          <li><span class="swatch sw-val"></span>Valid 300 (7,9%)</li>
+          <li><span class="swatch sw-test"></span>Test 500 (13,2%)</li>
+        </ul>
+      </div>
+
+      <ol class="split-steps">
+        <li>Lấy split chính thức ProsQA từ upstream Coconut.</li>
+        <li>Shuffle index train bằng seed 0, lấy 3 000 index đầu, sort lại.</li>
+        <li>Giữ nguyên toàn bộ valid 300 và test 500 (không subsample).</li>
+        <li>Gán stable_id dạng train-i / valid-i / test-i. Overlap câu hỏi giữa các split = 0.</li>
+        <li>CoT và Coconut train trên cùng file data/budget_3k/prosqa_train.json.</li>
+      </ol>
+    </section>
+
+    <section id="examples" class="section">
+      <h2>Ví dụ train và validation</h2>
+      <p class="section-note">Mẫu thật từ data/budget_3k (kèm đáp án và các bước giải dùng khi train CoT). Test demo nằm ở phần dưới.</p>
+      <div class="filters" id="example-filters" role="tablist" aria-label="Train hoặc validation"></div>
+      <div class="id-list" id="example-ids"></div>
+      <article class="sample" id="example-panel" hidden>
+        <header class="sample-head">
+          <h3 id="example-id"></h3>
+          <p class="sample-verdict" id="example-meta"></p>
+        </header>
+        <div class="sample-block">
+          <h4>Đề (tiếng Anh)</h4>
+          <pre id="example-question"></pre>
+          <h4 class="vi-label">Bản dịch</h4>
+          <pre id="example-question-vi" class="vi"></pre>
+        </div>
+        <div class="sample-block gold">
+          <h4>Đáp án</h4>
+          <p id="example-answer"></p>
+          <p id="example-answer-vi" class="vi-inline"></p>
+        </div>
+        <div class="sample-block">
+          <h4>Các bước giải (gold steps)</h4>
+          <ol id="example-steps" class="step-list"></ol>
+        </div>
+      </article>
+    </section>
+
+    <section id="scores" class="section">
+      <h2>Độ chính xác trên test</h2>
+      <p class="section-note">Nguồn results/summary.csv và results/contingency_four_groups.json</p>
+
+      <div class="score-stage" id="score-stage">
+        <div class="score-row">
+          <div class="score-label">
+            <span class="method nocot">Cơ bản</span>
+            <span class="score-num" id="nocot-acc">—</span>
+          </div>
+          <div class="bar-track"><div class="bar fill-nocot" id="bar-nocot"></div></div>
+          <span class="score-frac" id="nocot-frac">—</span>
+        </div>
+        <div class="score-row">
+          <div class="score-label">
+            <span class="method cot">CoT</span>
+            <span class="score-num" id="cot-acc">—</span>
+          </div>
+          <div class="bar-track"><div class="bar fill-cot" id="bar-cot"></div></div>
+          <span class="score-frac" id="cot-frac">—</span>
+        </div>
+        <div class="score-row">
+          <div class="score-label">
+            <span class="method coconut">Coconut</span>
+            <span class="score-num" id="coconut-acc">—</span>
+          </div>
+          <div class="bar-track"><div class="bar fill-coconut" id="bar-coconut"></div></div>
+          <span class="score-frac" id="coconut-frac">—</span>
+        </div>
+      </div>
+
+      <p class="delta" id="delta-line"></p>
+    </section>
+
+    <section id="prompts" class="section">
+      <h2>Prompt / chuỗi đầu vào thật</h2>
+      <p class="section-note" id="prompt-sample-meta">
+        Dưới đây là chuỗi text thật ghép từ mẫu budget (không phải khung giả). Code ghép nằm trong coconut/dataset.py.
+      </p>
+
+      <h3 class="subhead">Code ghép chuỗi train (dataset.py)</h3>
+      <pre class="prompt-box code-snip"># coconut/dataset.py → get_cot_latent_dataset
+if configs.no_cot:
+    n_skip_steps = 100   # bỏ hết steps
+    n_latent_tokens = 0
+
+tokens = (
+    sample["question_tokenized"]
+    + ([] if no_special_marker else [start_id])   # &lt;|start-latent|&gt;
+    + [latent_id] * n_latent_tokens               # &lt;|latent|&gt; × k
+    + ([] if no_special_marker else [end_id])     # &lt;|end-latent|&gt;
+    + list(itertools.chain.from_iterable(
+          sample["steps_tokenized"][n_skip_steps:]
+      ))
+    + sample["answer_tokenized"]
+)
+# CoT / no-CoT: no_special_marker=True → không có start/latent/end
+# Coconut: no_special_marker=False, k = stage</pre>
+
+      <h3 class="subhead">Code prompt lúc test</h3>
+      <pre class="prompt-box code-snip"># coconut/dataset.py → get_question_latent_dataset
+tokens = (
+    sample["question_tokenized"]
+    + ([] if no_special_marker else [start_id])
+    + [latent_id] * k
+    + ([] if no_special_marker else [end_id])
+)
+# Cơ bản / CoT: chỉ question
+# Coconut stage 6: question + start + 6×latent + end</pre>
+
+      <div class="filters" id="prompt-filters" role="tablist" aria-label="Chọn loại prompt"></div>
+      <pre class="prompt-box prompt-full" id="prompt-full"></pre>
+    </section>
+
+    <section id="groups" class="section">
+      <h2>Bốn nhóm khi ghép theo ID (CoT vs Coconut)</h2>
+      <p class="section-note">McNemar exact two-sided ghi dưới đây. Nguồn results/contingency_four_groups.json</p>
+      <div class="group-grid" id="group-grid"></div>
+      <p class="mcnemar" id="mcnemar-line"></p>
+    </section>
+
+    <section id="explorer" class="section">
+      <h2>So đáp án thật trên từng câu</h2>
+      <p class="section-note">Chọn nhóm rồi chọn ID. Đề và output lấy từ predictions đã chạy, không sinh lại trên trình duyệt.</p>
+
+      <div class="filters" id="filters" role="tablist" aria-label="Lọc theo nhóm"></div>
+      <div class="id-list" id="id-list"></div>
+
+      <article class="sample" id="sample-panel" hidden>
+        <header class="sample-head">
+          <h3 id="sample-id"></h3>
+          <p class="sample-verdict" id="sample-verdict"></p>
+        </header>
+        <div class="sample-block">
+          <h4>Đề (tiếng Anh)</h4>
+          <pre id="sample-question"></pre>
+          <h4 class="vi-label">Bản dịch</h4>
+          <pre id="sample-question-vi" class="vi"></pre>
+        </div>
+        <div class="sample-block gold">
+          <h4>Đáp án chuẩn</h4>
+          <p id="sample-gold"></p>
+          <p id="sample-gold-vi" class="vi-inline"></p>
+        </div>
+        <div class="compare">
+          <div class="col cot-col">
+            <h4>CoT</h4>
+            <p class="pred" id="sample-cot-pred"></p>
+            <details>
+              <summary>Output thô</summary>
+              <pre id="sample-cot-raw"></pre>
+            </details>
+          </div>
+          <div class="col coconut-col">
+            <h4>Coconut</h4>
+            <p class="pred" id="sample-coconut-pred"></p>
+            <details>
+              <summary>Output thô (có latent)</summary>
+              <pre id="sample-coconut-raw"></pre>
+            </details>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Repo <a id="repo-link" href="https://github.com/daoquy123/Coconut">daoquy123/Coconut</a> · Bài gốc Hao et al. arXiv:2412.06769v3</p>
+  </footer>
+
+  <script src="data.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>

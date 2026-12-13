@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.pt
+checkpoint_*
+wandb/
+upstream_coconut/
+.DS_Store
+Thumbs.db
+runs/
+
+# Local / temp
+results/_tmp*
+results/predictions_pilot*
+results/predictions_coconut_stage0.jsonl
+configs/_budget_*_resolved.yaml
+data/smoke/
+data/prosqa_*.json
