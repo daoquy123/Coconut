@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -23,7 +23,6 @@
       <a class="btn primary" href="#compare">So 3 dạng</a>
       <a class="btn ghost" href="#scores">Độ chính xác</a>
       <a class="btn ghost" href="#explorer">Demo 1 · So câu</a>
-      <a class="btn ghost" href="#demo2">Demo 2 · Latent</a>
       <a class="btn ghost" href="#data-split">Chia dữ liệu</a>
     </div>
   </header>
@@ -34,14 +33,7 @@
       <p class="section-note">
         Đề giống nhau (facts + câu hỏi trong ProsQA). Phần <strong>sau đề</strong> do từng phương pháp gắn:
         CoT thêm bước chữ; Coconut gắn token latent (không có sẵn trong đề gốc).
-        Ví dụ dưới lấy từ mẫu <code id="compare-sample-id">train-10356</code>.
       </p>
-      <p class="source-line">
-        <strong>Nguồn:</strong>
-        <code>demo_site/prompt_examples.json</code> ·
-        điểm test từ <code>results/summary.csv</code> (313 / 347 / 367 trên 500)
-      </p>
-
       <div class="compare-table-wrap">
         <table class="compare-table">
           <thead>
@@ -109,8 +101,7 @@ Every yerpus is a shumpus.
       </div>
 
       <p class="delta">
-        Cùng đề → cơ bản không bước · CoT thêm bước chữ · Coconut gắn <code>&lt;|latent|&gt;</code>
-        (slot suy nghĩ ẩn, <strong>không phải đáp án</strong>; đáp án chữ nằm sau <code>###</code>).
+        Cùng đề → cơ bản không bước · CoT thêm bước chữ · Coconut gắn <code>&lt;|latent|&gt;</code>.
         Kết quả: cơ bản &lt; CoT &lt; Coconut.
       </p>
 
@@ -229,12 +220,6 @@ Every yerpus is a shumpus.
     <section id="scores" class="section">
       <h2>Độ chính xác trên test</h2>
       <p class="section-note">Accuracy trên cùng 500 câu test sau khi chọn checkpoint theo validation.</p>
-      <p class="source-line">
-        <strong>Nguồn:</strong>
-        <code>results/summary.csv</code> ·
-        <code>results/predictions_{nocot,cot,coconut}.jsonl</code> ·
-        chi tiết trong <code>report_evidence.md</code>
-      </p>
 
       <div class="score-stage" id="score-stage">
         <div class="score-row">
@@ -269,11 +254,6 @@ Every yerpus is a shumpus.
     <section id="groups" class="section">
       <h2>Bốn nhóm khi ghép theo ID (CoT vs Coconut)</h2>
       <p class="section-note">Ghép theo ID giữa CoT và Coconut; McNemar exact two-sided ghi dưới bảng.</p>
-      <p class="source-line">
-        <strong>Nguồn:</strong>
-        <code>results/contingency_four_groups.json</code> ·
-        script <code>scripts/analyze_paired_predictions.py</code>
-      </p>
       <div class="group-grid" id="group-grid"></div>
       <p class="mcnemar" id="mcnemar-line"></p>
     </section>
@@ -326,7 +306,6 @@ Every yerpus is a shumpus.
             <h4>Coconut</h4>
             <p class="pred" id="sample-coconut-pred"></p>
             <p id="sample-coconut-pred-vi" class="vi-inline"></p>
-            <p class="latent-explain" id="sample-latent-explain"></p>
             <p class="output-note">Khi test: đề + 6 slot latent. Dưới đây chỉ phần sau đề (slot + đáp án sau <code>###</code>).</p>
             <details open>
               <summary>Phần sau đề (latent + đáp án)</summary>
@@ -339,116 +318,13 @@ Every yerpus is a shumpus.
       </article>
     </section>
 
-    <section id="demo2" class="section">
-      <p class="demo-badge">Demo 2</p>
-      <h2>Latent Inspector</h2>
-      <p class="section-note">
-        Phân tích diễn giải trên <strong>cùng checkpoint stage 6</strong> (không train lại).
-        Phân biệt: (1) đáp án tự sinh, (2) xác suất đáp án có điều kiện (teacher forcing),
-        (3) tín hiệu Logit Lens trên hidden state. Không khẳng định đây là đường suy luận thật của Coconut.
-      </p>
-      <p class="source-line">
-        <strong>Nguồn đo:</strong>
-        <code>demo_site/latent_inspector.json</code> ·
-        <code>checkpoint_best_stage6</code> ·
-        <code>scripts/analyze_latent_inspector.py</code>
-      </p>
-
-      <div class="filters" id="d2-ids" role="tablist" aria-label="Chọn mẫu Demo 2"></div>
-
-      <article class="sample" id="d2-panel" hidden>
-        <header class="sample-head">
-          <h3 id="d2-id"></h3>
-          <p class="sample-verdict" id="d2-meta"></p>
-        </header>
-
-        <div class="sample-block">
-          <h4>1. Câu hỏi &amp; đáp án chuẩn</h4>
-          <pre id="d2-question"></pre>
-          <h4 class="vi-label">Bản dịch</h4>
-          <pre id="d2-question-vi" class="vi"></pre>
-          <p id="d2-gold" class="pred ok"></p>
-          <p id="d2-gold-vi" class="vi-inline"></p>
-          <p class="output-note" id="d2-path"></p>
-        </div>
-
-        <div class="sample-block">
-          <h4>2. Đổi số latent k rồi generate</h4>
-          <p class="section-note"><span id="d2-k-label">k = 6 / 6</span> · can thiệp trên checkpoint stage 6</p>
-          <div class="k-slider-row">
-            <input type="range" id="d2-k" min="0" max="6" step="1" value="6" />
-            <div class="k-ticks" aria-hidden="true">
-              <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
-            </div>
-          </div>
-          <p class="pred" id="d2-pred"></p>
-          <p id="d2-pred-vi" class="vi-inline"></p>
-          <pre id="d2-gen"></pre>
-          <h4 class="vi-label">Bản dịch phần sinh</h4>
-          <pre id="d2-gen-vi" class="vi"></pre>
-        </div>
-
-        <div class="sample-block">
-          <h4>3. Xác suất đáp án (teacher forcing)</h4>
-          <p class="section-note">
-            Tiền tố BPE chung (không tách riêng dấu cách cuối): <code id="d2-prefix">### … is a</code>.
-            Đường trên biểu đồ = <code>normalized_prob</code> (softmax của seq_logprob).
-          </p>
-          <div class="chart-wrap">
-            <svg id="d2-ans-chart" viewBox="0 0 640 220" role="img" aria-label="Biểu đồ xác suất đáp án theo k"></svg>
-          </div>
-          <div class="chart-legend" id="d2-ans-legend"></div>
-          <div class="ans-table-wrap" id="d2-ans-table"></div>
-          <p class="output-note" id="d2-ans-at-k"></p>
-          <p class="output-note" id="d2-ans-explain"></p>
-        </div>
-
-        <div class="sample-block">
-          <h4>4. Heatmap khái niệm (Logit Lens, k = 6)</h4>
-          <p class="section-note">
-            Hàng = khái niệm trong đề · Cột = latent 1–6 · Màu = geo-mean BPE.
-            Viền đậm = nằm trên đường chứng minh chuẩn (BFS/gold steps).
-            <em>Latent i ≠ mệnh đề i.</em>
-          </p>
-          <div class="heat-wrap" id="d2-heat"></div>
-        </div>
-
-        <div class="sample-block">
-          <h4>5. Logic Graph</h4>
-          <p class="section-note">
-            Viền đậm + mũi tên = đường chứng minh chuẩn (BFS). Màu nền = điểm Logit Lens tại latent đang chọn — chỉ overlay tín hiệu, không phải lộ trình Coconut.
-          </p>
-          <div class="lens-step-row">
-            <label for="d2-lens-step">Latent tô màu</label>
-            <input type="range" id="d2-lens-step" min="1" max="6" step="1" value="6" />
-            <span id="d2-lens-step-label">6</span>
-          </div>
-          <div class="logic-wrap">
-            <svg id="d2-graph" viewBox="0 0 720 420"></svg>
-          </div>
-          <p class="output-note" id="d2-node-info">Chọn / hover một nút để xem điểm.</p>
-        </div>
-
-        <div class="sample-block">
-          <h4>6. Nhận xét từ số liệu</h4>
-          <ul class="auto-notes" id="d2-notes"></ul>
-        </div>
-
-        <details class="tech-details">
-          <summary>Technical details · top token Logit Lens</summary>
-          <div class="lens-grid" id="d2-lens"></div>
-          <p class="output-note" id="d2-consistency"></p>
-        </details>
-      </article>
-    </section>
-
   </main>
 
   <footer class="footer">
     <p>Repo <a id="repo-link" href="https://github.com/daoquy123/Coconut">daoquy123/Coconut</a> · Bài gốc Hao et al. arXiv:2412.06769v3</p>
   </footer>
 
-  <script src="data.js?v=18"></script>
-  <script src="app.js?v=18"></script>
+  <script src="data.js?v=19"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>
